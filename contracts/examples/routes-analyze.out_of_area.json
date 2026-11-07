@@ -1,0 +1,7 @@
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.21",
+  "title": "The route is outside Greece.",
+  "status": 422,
+  "detail": "At least one point is outside the supported area.",
+  "code": "route.out_of_area"
+}

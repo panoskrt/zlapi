@@ -1,0 +1,15 @@
+{
+  "id": "olympus-mytikas",
+  "names": {
+    "el": "Μύτικας",
+    "en": "Mytikas"
+  },
+  "altM": 2918,
+  "lat": 40.08564,
+  "lon": 22.35862,
+  "region": {
+    "el": "Όλυμπος · Πιερία",
+    "en": "Olympus · Pieria"
+  },
+  "featured": true
+}

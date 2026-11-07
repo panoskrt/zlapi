@@ -1,0 +1,183 @@
+{
+  "summit": {
+    "id": "olympus-mytikas",
+    "names": {
+      "el": "Μύτικας",
+      "en": "Mytikas"
+    },
+    "altM": 2918,
+    "lat": 40.08564,
+    "lon": 22.35862,
+    "region": {
+      "el": "Όλυμπος · Πιερία",
+      "en": "Olympus · Pieria"
+    },
+    "featured": true
+  },
+  "date": "2026-11-14",
+  "kind": "forecast",
+  "score": 52,
+  "verdict": "caution",
+  "headline": "summit.marginal_ice_wind",
+  "factors": [
+    {
+      "code": "freezing_level",
+      "value": 2250,
+      "unit": "m",
+      "status": "bad",
+      "penalty": 25
+    },
+    {
+      "code": "wind_chill",
+      "value": -14,
+      "unit": "°C",
+      "status": "caution",
+      "penalty": 15
+    },
+    {
+      "code": "gusts",
+      "value": 68,
+      "unit": "km/h",
+      "status": "caution",
+      "penalty": 15
+    },
+    {
+      "code": "storm",
+      "value": 5,
+      "unit": "%",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "fire",
+      "value": null,
+      "unit": "",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "visibility",
+      "value": 8000,
+      "unit": "m",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "precip",
+      "value": 0.2,
+      "unit": "mm/h",
+      "status": "ok",
+      "penalty": 0
+    }
+  ],
+  "hourly": [
+    {
+      "time": "2026-11-14T08:00:00+02:00",
+      "tempC": -7,
+      "windChillC": -16.2,
+      "windKmh": 35,
+      "gustKmh": 48,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-11-14T09:00:00+02:00",
+      "tempC": -6,
+      "windChillC": -14.5,
+      "windKmh": 32,
+      "gustKmh": 45,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-11-14T10:00:00+02:00",
+      "tempC": -4,
+      "windChillC": -11.4,
+      "windKmh": 28,
+      "gustKmh": 40,
+      "precipMm": 0,
+      "stormPct": 2
+    },
+    {
+      "time": "2026-11-14T11:00:00+02:00",
+      "tempC": -3,
+      "windChillC": -10.4,
+      "windKmh": 30,
+      "gustKmh": 42,
+      "precipMm": 0,
+      "stormPct": 3
+    },
+    {
+      "time": "2026-11-14T12:00:00+02:00",
+      "tempC": -3,
+      "windChillC": -11.2,
+      "windKmh": 38,
+      "gustKmh": 52,
+      "precipMm": 0,
+      "stormPct": 5
+    },
+    {
+      "time": "2026-11-14T13:00:00+02:00",
+      "tempC": -5,
+      "windChillC": -14.8,
+      "windKmh": 48,
+      "gustKmh": 62,
+      "precipMm": 0,
+      "stormPct": 5
+    },
+    {
+      "time": "2026-11-14T14:00:00+02:00",
+      "tempC": -6,
+      "windChillC": -16.5,
+      "windKmh": 52,
+      "gustKmh": 68,
+      "precipMm": 0,
+      "stormPct": 4
+    },
+    {
+      "time": "2026-11-14T15:00:00+02:00",
+      "tempC": -7,
+      "windChillC": -17.7,
+      "windKmh": 50,
+      "gustKmh": 66,
+      "precipMm": 0,
+      "stormPct": 2
+    },
+    {
+      "time": "2026-11-14T16:00:00+02:00",
+      "tempC": -8,
+      "windChillC": -18.7,
+      "windKmh": 46,
+      "gustKmh": 60,
+      "precipMm": 0,
+      "stormPct": 1
+    }
+  ],
+  "bestWindow": {
+    "start": "2026-11-14T10:00:00+02:00",
+    "end": "2026-11-14T12:00:00+02:00"
+  },
+  "climatology": null,
+  "forecastIssuedAt": "2026-11-13T17:00:00+02:00",
+  "stale": true,
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "EFFIS",
+        "url": "https://forest-fire.emergency.copernicus.eu/",
+        "licence": "Copernicus licence"
+      }
+    ],
+    "attribution": "© Open-Meteo; © EFFIS",
+    "warnings": [
+      "forecast.stale"
+    ],
+    "provisional": true
+  }
+}

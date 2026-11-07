@@ -1,0 +1,7 @@
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.14",
+  "title": "The route is too large.",
+  "status": 413,
+  "detail": "The route has more than 50,000 points.",
+  "code": "route.too_large"
+}

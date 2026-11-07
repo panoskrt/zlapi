@@ -1,0 +1,26 @@
+{
+  "provisional": true,
+  "rules": [
+    {
+      "code": "T5",
+      "minGrade100Pct": 60
+    },
+    {
+      "code": "T4",
+      "minGrade100Pct": 45,
+      "minAltitudeM": 2500,
+      "minGradeAtAltitudePct": 30
+    },
+    {
+      "code": "T3",
+      "minGrade100Pct": 30
+    },
+    {
+      "code": "T2",
+      "minGrade100Pct": 15
+    },
+    {
+      "code": "T1"
+    }
+  ]
+}

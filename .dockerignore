@@ -1,0 +1,11 @@
+.git
+.env*
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/.vite
+**/playwright-report
+**/test-results
+frontend/public/tiles/*
+!frontend/public/tiles/.gitkeep

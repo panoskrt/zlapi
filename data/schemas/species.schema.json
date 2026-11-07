@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "provisional",
+    "species"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "provisional": {
+      "type": "boolean"
+    },
+    "species": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scientificName",
+          "names",
+          "gbifTaxonKey",
+          "regions",
+          "altBandM",
+          "months",
+          "baseLikelihood",
+          "risk",
+          "guidance",
+          "protection",
+          "sensitive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "scientificName": {
+            "type": "string"
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "el",
+              "en"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "el": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "gbifTaxonKey": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "regions": {
+            "type": "object",
+            "description": "Coarse GeoJSON MultiPolygon of the species range in Greece",
+            "required": [
+              "type",
+              "coordinates"
+            ],
+            "properties": {
+              "type": {
+                "const": "MultiPolygon"
+              },
+              "coordinates": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          },
+          "altBandM": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "uniqueItems": true
+          },
+          "baseLikelihood": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "risk": {
+            "enum": [
+              "low",
+              "moderate",
+              "high",
+              "high_if_close",
+              "rockfall"
+            ]
+          },
+          "guidance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "el": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "protection": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "Protected species: locations only as 5 km cells"
+          }
+        }
+      }
+    }
+  }
+}

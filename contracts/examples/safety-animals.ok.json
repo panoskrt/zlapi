@@ -1,0 +1,69 @@
+{
+  "cell": {
+    "id": "E66N887",
+    "sizeKm": 5,
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            20.7712,
+            39.931
+          ],
+          [
+            20.8297,
+            39.9322
+          ],
+          [
+            20.8282,
+            39.9772
+          ],
+          [
+            20.7697,
+            39.976
+          ],
+          [
+            20.7712,
+            39.931
+          ]
+        ]
+      ]
+    }
+  },
+  "herdZone": {
+    "active": true,
+    "risk": "moderate",
+    "season": {
+      "fromMonth": 5,
+      "toMonth": 10
+    },
+    "confidence": "low"
+  },
+  "guidance": [
+    {
+      "el": "Σταμάτα. Μην τρέχεις και μην κουνάς τα μπατόν.",
+      "en": "Stop. Don't run, don't wave poles."
+    },
+    {
+      "el": "Μείνε ήρεμος και περίμενε τον βοσκό.",
+      "en": "Keep calm and wait for the shepherd."
+    },
+    {
+      "el": "Κάνε μεγάλο κύκλο γύρω από το κοπάδι.",
+      "en": "Walk a wide arc around the flock."
+    }
+  ],
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "zlAPI reference data",
+        "url": "https://github.com/panoskrt/zlapi",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© zlAPI reference data",
+    "warnings": [],
+    "provisional": true
+  }
+}

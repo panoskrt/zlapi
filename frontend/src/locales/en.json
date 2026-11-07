@@ -1,0 +1,24 @@
+{
+  "navigation": {
+    "home": "Home",
+    "primary": "Primary navigation",
+    "plan": "Plan",
+    "decide": "Decide",
+    "safety": "Safety",
+    "help": "Help",
+    "changeLanguage": "Change language"
+  },
+  "pages": {
+    "plan": "Route planning",
+    "summits": "Summits and forecast",
+    "briefing": "Trip briefing",
+    "safety": "Wildlife and herds",
+    "help": "Emergency help",
+    "report": "Report a sighting",
+    "saved": "Saved trips",
+    "about": "Methodology",
+    "data": "Data sources",
+    "disclaimer": "Important information",
+    "notFound": "Page not found"
+  }
+}

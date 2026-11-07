@@ -1,0 +1,12 @@
+{
+  "features": {
+    "sightings": false,
+    "calibratedTimeModel": false
+  },
+  "client": {
+    "mapStyleUrl": "/tiles/style.json",
+    "supportedLanguages": ["el", "en"],
+    "forecastHorizonDays": 14,
+    "staleAfterHours": 6
+  }
+}

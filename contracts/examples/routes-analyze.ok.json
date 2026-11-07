@@ -1,0 +1,167 @@
+{
+  "routeKey": "3f1c2a9b7e4d5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8",
+  "polyline": "ka|sFuqhgCnBfi@`Dpb@~Gdd@hBzZjBzRbFvV`EnQzBnN`BnL",
+  "inputPoints": 1284,
+  "simplifiedPoints": 212,
+  "distanceKm": 10.4,
+  "ascentM": 1840,
+  "descentM": 22,
+  "minAltM": 1100,
+  "maxAltM": 2918,
+  "profile": [
+    {
+      "km": 0,
+      "altM": 1100,
+      "gradePct": 15.0
+    },
+    {
+      "km": 1,
+      "altM": 1250,
+      "gradePct": 15.0
+    },
+    {
+      "km": 2,
+      "altM": 1420,
+      "gradePct": 17.0
+    },
+    {
+      "km": 3,
+      "altM": 1600,
+      "gradePct": 18.0
+    },
+    {
+      "km": 4,
+      "altM": 1800,
+      "gradePct": 20.0
+    },
+    {
+      "km": 5,
+      "altM": 1980,
+      "gradePct": 18.0
+    },
+    {
+      "km": 6,
+      "altM": 2100,
+      "gradePct": 12.0
+    },
+    {
+      "km": 6.5,
+      "altM": 2150,
+      "gradePct": 10.0
+    },
+    {
+      "km": 7,
+      "altM": 2350,
+      "gradePct": 40.0
+    },
+    {
+      "km": 8,
+      "altM": 2600,
+      "gradePct": 25.0
+    },
+    {
+      "km": 9,
+      "altM": 2750,
+      "gradePct": 15.0
+    },
+    {
+      "km": 9.5,
+      "altM": 2850,
+      "gradePct": 20.0
+    },
+    {
+      "km": 10.4,
+      "altM": 2918,
+      "gradePct": 7.6
+    }
+  ],
+  "time": {
+    "naismithMin": 309.8,
+    "toblerMin": 515.0,
+    "calibratedMin": null,
+    "rangeMin": [
+      310,
+      515
+    ]
+  },
+  "steepness": [
+    {
+      "band": "lt10",
+      "sharePct": 22.0
+    },
+    {
+      "band": "10to25",
+      "sharePct": 41.0
+    },
+    {
+      "band": "25to40",
+      "sharePct": 27.0
+    },
+    {
+      "band": "gt40",
+      "sharePct": 10.0
+    }
+  ],
+  "segments": [
+    {
+      "fromKm": 0,
+      "toKm": 3.1,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 3.1,
+      "toKm": 6.4,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 6.4,
+      "toKm": 9.0,
+      "band": "25to40"
+    },
+    {
+      "fromKm": 9.0,
+      "toKm": 10.4,
+      "band": "gt40"
+    }
+  ],
+  "exposed": [
+    {
+      "fromKm": 7.8,
+      "toKm": 9.1,
+      "reason": "sustained_steep",
+      "severity": "caution"
+    },
+    {
+      "fromKm": 9.6,
+      "toKm": 10.4,
+      "reason": "steep",
+      "severity": "high"
+    }
+  ],
+  "grade": {
+    "code": "T4",
+    "reasons": [
+      "max_grade_100m",
+      "high_altitude",
+      "exposed_sections"
+    ]
+  },
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "Copernicus DEM GLO-90 (via Open-Meteo)",
+        "url": "https://open-meteo.com/en/docs/elevation-api",
+        "licence": "Copernicus DEM licence"
+      },
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      }
+    ],
+    "attribution": "© Copernicus DEM GLO-90 (via Open-Meteo); © OpenStreetMap",
+    "warnings": [],
+    "provisional": true
+  }
+}

@@ -1,0 +1,25 @@
+# Environment and secrets
+.env*
+!.env.example
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# Node.js
+**/node_modules/
+**/dist/
+**/.vite/
+**/playwright-report/
+**/test-results/
+
+# Build-generated intermediate OpenAPI document (the canonical file is tracked)
+contracts/Zlapi.Bff.json
+
+# Generated map tiles (keep the directory placeholder)
+frontend/public/tiles/*
+!frontend/public/tiles/.gitkeep
+
+# Local tooling
+.DS_Store

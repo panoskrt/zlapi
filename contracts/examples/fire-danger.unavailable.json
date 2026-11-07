@@ -1,0 +1,19 @@
+{
+  "level": "unavailable",
+  "fwi": null,
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "EFFIS",
+        "url": "https://forest-fire.emergency.copernicus.eu/",
+        "licence": "Copernicus licence"
+      }
+    ],
+    "attribution": "© EFFIS",
+    "warnings": [
+      "fire.unavailable"
+    ],
+    "provisional": false
+  }
+}

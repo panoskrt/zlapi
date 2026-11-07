@@ -1,0 +1,107 @@
+{
+  "position": {
+    "lat": 40.08391,
+    "lon": 22.3627,
+    "altM": 2410,
+    "formats": {
+      "decimal": "40.08391, 22.36270",
+      "dms": "40°05′02″N 22°21′46″E",
+      "egsa87": {
+        "x": 384870,
+        "y": 4437520,
+        "text": "X 384 870 · Y 4 437 520"
+      },
+      "utm": {
+        "zone": "34N",
+        "e": 615604,
+        "n": 4437694,
+        "text": "34N 615604 4437694"
+      }
+    }
+  },
+  "nearest": [
+    {
+      "kind": "refuge",
+      "id": "refuge-spilios-agapitos",
+      "names": {
+        "el": "Σπήλιος Αγαπητός (Α)",
+        "en": "Spilios Agapitos (A)"
+      },
+      "distanceKm": 1.2,
+      "bearingDeg": 135,
+      "estMinutes": 40,
+      "staffed": true
+    },
+    {
+      "kind": "water",
+      "id": "spring-refuge-a",
+      "names": {
+        "el": "Πηγή καταφυγίου Α",
+        "en": "Refuge A spring"
+      },
+      "distanceKm": 1.2,
+      "bearingDeg": 136,
+      "estMinutes": 40,
+      "staffed": null
+    },
+    {
+      "kind": "helipad",
+      "id": "helipad-refuge-a",
+      "names": {
+        "el": "Ελικοδρόμιο καταφυγίου Α",
+        "en": "Refuge A helipad"
+      },
+      "distanceKm": 1.3,
+      "bearingDeg": 132,
+      "estMinutes": 45,
+      "staffed": null
+    },
+    {
+      "kind": "roadhead",
+      "id": "trailhead-prionia",
+      "names": {
+        "el": "Πριόνια",
+        "en": "Prionia trailhead"
+      },
+      "distanceKm": 5.8,
+      "bearingDeg": 95,
+      "estMinutes": 150,
+      "staffed": null
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "rescueEstimate": {
+    "groundHours": [
+      3.5,
+      5.5
+    ],
+    "helicopter": "unlikely_at_night",
+    "provisional": true
+  },
+  "emergencyNumber": "112",
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://github.com/panoskrt/zlapi",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "Copernicus DEM GLO-90 (via Open-Meteo)",
+        "url": "https://open-meteo.com/en/docs/elevation-api",
+        "licence": "Copernicus DEM licence"
+      }
+    ],
+    "attribution": "© OpenStreetMap; © zlAPI reference data; © Copernicus DEM GLO-90 (via Open-Meteo)",
+    "warnings": [],
+    "provisional": true
+  }
+}

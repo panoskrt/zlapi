@@ -1,0 +1,52 @@
+{
+  "summit": {
+    "id": "olympus-mytikas",
+    "names": {
+      "el": "Μύτικας",
+      "en": "Mytikas"
+    },
+    "altM": 2918,
+    "lat": 40.08564,
+    "lon": 22.35862,
+    "region": {
+      "el": "Όλυμπος · Πιερία",
+      "en": "Olympus · Pieria"
+    },
+    "featured": true
+  },
+  "date": "2026-12-20",
+  "kind": "climatology",
+  "score": null,
+  "verdict": "unknown",
+  "headline": "summit.seasonal_outlook",
+  "factors": [],
+  "hourly": [],
+  "bestWindow": null,
+  "climatology": {
+    "tempMaxC": [
+      -11.2,
+      -5.4,
+      0.8
+    ],
+    "windMaxKmh": [
+      22.0,
+      41.0,
+      74.0
+    ]
+  },
+  "forecastIssuedAt": null,
+  "stale": false,
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "Open-Meteo Historical (ERA5)",
+        "url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© Open-Meteo Historical (ERA5)",
+    "warnings": [],
+    "provisional": true
+  }
+}

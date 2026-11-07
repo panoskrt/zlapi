@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "olympus-mytikas",
+      "names": {
+        "el": "Μύτικας",
+        "en": "Mytikas"
+      },
+      "altM": 2918,
+      "lat": 40.08564,
+      "lon": 22.35862,
+      "region": {
+        "el": "Όλυμπος · Πιερία",
+        "en": "Olympus · Pieria"
+      },
+      "featured": true
+    },
+    {
+      "id": "smolikas",
+      "names": {
+        "el": "Σμόλικας",
+        "en": "Smolikas"
+      },
+      "altM": 2637,
+      "lat": 40.0885,
+      "lon": 20.9201,
+      "region": {
+        "el": "Πίνδος · Ιωάννινα",
+        "en": "Pindus · Ioannina"
+      },
+      "featured": true
+    },
+    {
+      "id": "tymfi-gamila",
+      "names": {
+        "el": "Γκαμήλα",
+        "en": "Gamila"
+      },
+      "altM": 2497,
+      "lat": 39.9653,
+      "lon": 20.813,
+      "region": {
+        "el": "Τύμφη · Ιωάννινα",
+        "en": "Tymfi · Ioannina"
+      },
+      "featured": true
+    },
+    {
+      "id": "taygetus-profitis-ilias",
+      "names": {
+        "el": "Προφήτης Ηλίας",
+        "en": "Profitis Ilias"
+      },
+      "altM": 2404,
+      "lat": 36.953,
+      "lon": 22.353,
+      "region": {
+        "el": "Ταΰγετος · Λακωνία",
+        "en": "Taygetus · Laconia"
+      },
+      "featured": true
+    }
+  ],
+  "meta": {
+    "dataUpdatedAt": "2026-11-14T07:00:00+02:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://github.com/panoskrt/zlapi",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© OpenStreetMap; © zlAPI reference data",
+    "warnings": [],
+    "provisional": false
+  }
+}

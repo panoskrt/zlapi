@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>zlAPI — Route analysis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#155E4B}a:hover{color:#0E4436}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F3F4F0; color: #16201A; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45;">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #D6DBD3;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 12px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;">
+      <a href="#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #16201A;">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#155E4B" stroke-width="1.6" stroke-dasharray="3 3"></circle><path d="M7 25 L14 13 L18 19 L21 15 L27 25 Z" fill="#155E4B"></path><circle cx="27" cy="9" r="2.4" fill="#C2410C"></circle></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.05;">
+          <span style="font-weight: 800; font-size: 20px; letter-spacing: -0.02em;">zlAPI</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55605A;">ζλάπι · mountain intelligence</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1;">
+        <a href="#explore" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #3E4943; font-weight: 500;">Explore</a>
+        <a href="#plan" aria-current="page" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #155E4B; font-weight: 700; background: #E4EFEA;">Plan</a>
+        <a href="#summits" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #3E4943; font-weight: 500;">Summits</a>
+        <a href="#safety" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #3E4943; font-weight: 500;">Safety</a>
+        <a href="#help" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #3E4943; font-weight: 500;">Help</a>
+        <a href="#saved" style="padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #3E4943; font-weight: 500;">Saved on this device</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div role="group" aria-label="Language" style="display: flex; border: 1px solid #D6DBD3; border-radius: 8px; overflow: hidden;">
+          <button type="button" style="min-height: 40px; padding: 0 12px; border: 0; background: #FFFFFF; color: #3E4943; font: inherit; font-weight: 600; cursor: pointer;">ΕΛ</button>
+          <button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 12px; border: 0; background: #16201A; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer;">EN</button>
+        </div>
+        <a href="#report" style="min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 10px; background: #155E4B; color: #FFFFFF; text-decoration: none; font-weight: 600;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Report sighting
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; box-sizing: border-box;">
+
+    <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em;">Route analysis</h1>
+        <p style="margin: 0; color: #55605A;">Upload a track or pick two points. We analyse a simplified copy. Your original file never leaves this device.</p>
+      </div>
+
+      <div role="group" aria-label="Route input" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E4E7E0; border-radius: 10px;">
+        <button type="button" aria-pressed="true" style="min-height: 40px; border: 0; border-radius: 8px; background: #FFFFFF; color: #16201A; font: inherit; font-weight: 600; box-shadow: 0 1px 2px rgba(22,32,26,0.12); cursor: pointer;">GPX / KML file</button>
+        <button type="button" style="min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: #3E4943; font: inherit; font-weight: 500; cursor: pointer;">Two waypoints</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 8px; background: #E4EFEA; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#155E4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 3-3 6 5"></path><path d="M3 21h18"></path></svg>
+        </div>
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">olympus-prionia-mytikas.gpx</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55605A;">1,284 pts → 212 simplified · 10.4 km</div>
+        </div>
+        <button type="button" style="min-height: 40px; padding: 0 12px; border: 1px solid #D6DBD3; border-radius: 8px; background: #FFFFFF; color: #16201A; font: inherit; font-weight: 600; cursor: pointer;">Replace</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <div style="padding: 12px 14px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px;">
+          <div style="font-size: 12px; font-weight: 600; color: #55605A; text-transform: uppercase; letter-spacing: 0.06em;">Distance</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;">10.4 km</div>
+        </div>
+        <div style="padding: 12px 14px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px;">
+          <div style="font-size: 12px; font-weight: 600; color: #55605A; text-transform: uppercase; letter-spacing: 0.06em;">Ascent</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;">+1,840 m</div>
+        </div>
+        <div style="padding: 12px 14px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px;">
+          <div style="font-size: 12px; font-weight: 600; color: #55605A; text-transform: uppercase; letter-spacing: 0.06em;">Max altitude</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;">2,918 m</div>
+        </div>
+        <div style="padding: 12px 14px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px;">
+          <div style="font-size: 12px; font-weight: 600; color: #55605A; text-transform: uppercase; letter-spacing: 0.06em;">Descent</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;">−22 m</div>
+        </div>
+      </div>
+
+      <section style="padding: 16px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #55605A; font-size: 13px; font-weight: 600;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          Estimated moving time · ascent
+        </div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 600; letter-spacing: -0.02em;">7 h 20 – 8 h 40</div>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 128px;">Naismith (1892)</span><span style="flex-grow: 1; height: 6px; background: #E4E7E0; border-radius: 3px;"><span style="display: block; width: 74%; height: 6px; background: #8FB7A5; border-radius: 3px;"></span></span><span style="font-family: 'JetBrains Mono', monospace; width: 48px; text-align: right;">7:25</span></div>
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 128px;">Tobler (1993)</span><span style="flex-grow: 1; height: 6px; background: #E4E7E0; border-radius: 3px;"><span style="display: block; width: 86%; height: 6px; background: #8FB7A5; border-radius: 3px;"></span></span><span style="font-family: 'JetBrains Mono', monospace; width: 48px; text-align: right;">8:35</span></div>
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 128px; font-weight: 600;">Calibrated <span style="font-size: 11px; font-weight: 700; color: #155E4B; background: #E4EFEA; padding: 1px 6px; border-radius: 4px;">BETA</span></span><span style="flex-grow: 1; height: 6px; background: #E4E7E0; border-radius: 3px;"><span style="display: block; width: 79%; height: 6px; background: #155E4B; border-radius: 3px;"></span></span><span style="font-family: 'JetBrains Mono', monospace; width: 48px; text-align: right; font-weight: 600;">7:55</span></div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #55605A;">Add 1–1.5 h for breaks. Not valid on snow or ice.</p>
+      </section>
+
+      <section style="padding: 16px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; display: flex; gap: 14px; align-items: flex-start;">
+        <div style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 10px; background: #16201A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px;">T4</div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <div style="font-weight: 700;">Alpine hiking · demanding</div>
+          <div style="font-size: 14px; color: #3E4943;">Long 25–40 % grades above Refuge A, and an exposed scramble (grade II) on the final ridge.</div>
+        </div>
+      </section>
+
+      <section style="padding: 16px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-weight: 700;">Steepness distribution</div>
+        <div role="img" aria-label="Steepness: under 10 percent 22 percent of route, 10 to 25 percent 41 percent, 25 to 40 percent 27 percent, over 40 percent 10 percent" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px;">
+          <span style="width: 22%; background: #B9D8C2;"></span>
+          <span style="width: 41%; background: #E9B949;"></span>
+          <span style="width: 27%; background: #D9621A;"></span>
+          <span style="width: 10%; background: #7A1B12;"></span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 13px; color: #3E4943;">
+          <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B9D8C2;"></span>&lt;10 % · 22 %</span>
+          <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E9B949;"></span>10–25 % · 41 %</span>
+          <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #D9621A;"></span>25–40 % · 27 %</span>
+          <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #7A1B12;"></span>&gt;40 % · 10 %</span>
+        </div>
+      </section>
+
+      <section style="padding: 16px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-weight: 700;">Exposed sections</div>
+        <div style="display: flex; gap: 10px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+          <div><div style="font-weight: 600;">Kaki Skala → Mytikas</div><div style="font-size: 13px; color: #55605A;"><span style="font-family: 'JetBrains Mono', monospace;">km 9.6–10.4</span> · exposed scramble, loose rock</div></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+          <div><div style="font-weight: 600;">Ridge above Refuge A</div><div style="font-size: 13px; color: #55605A;"><span style="font-family: 'JetBrains Mono', monospace;">km 7.8–9.1</span> · open to wind, no shelter</div></div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <a href="#summit-window" style="min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: #155E4B; color: #FFFFFF; text-decoration: none; font-weight: 600;">Check summit window for Mytikas
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="#briefing" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #FFFFFF; border: 1px solid #16201A; color: #16201A; text-decoration: none; font-weight: 600;">Build trip briefing</a>
+      </div>
+    </aside>
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span style="font-size: 13px; font-weight: 600; color: #55605A; margin-right: 4px;">Layers</span>
+        <button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #16201A; background: #16201A; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;">Steepness</button>
+        <button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #C5CCC3; background: #FFFFFF; color: #16201A; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Refuges &amp; water</button>
+        <button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #C5CCC3; background: #FFFFFF; color: #16201A; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Wildlife zones</button>
+        <button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #C5CCC3; background: #FFFFFF; color: #16201A; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Herds &amp; sheepdogs</button>
+        <button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #C5CCC3; background: #FFFFFF; color: #16201A; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Fire danger</button>
+      </div>
+
+      <div style="position: relative; height: 600px; border-radius: 14px; overflow: hidden; border: 1px solid #C5CCC3; background: #E7EBE1;">
+        <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Topographic map of the route from Prionia to Mytikas, coloured by steepness">
+          <rect width="900" height="600" fill="#E7EBE1"></rect>
+          <g fill="none" stroke="#B8C2AE" stroke-width="1">
+            <ellipse cx="700" cy="170" rx="430" ry="330" transform="rotate(-18 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="370" ry="280" transform="rotate(-16 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="310" ry="235" transform="rotate(-20 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="255" ry="190" transform="rotate(-14 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="200" ry="150" transform="rotate(-22 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="150" ry="110" transform="rotate(-12 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="100" ry="72" transform="rotate(-24 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="55" ry="40" transform="rotate(-10 700 170)"></ellipse>
+            <ellipse cx="220" cy="470" rx="170" ry="90" transform="rotate(10 220 470)"></ellipse>
+            <ellipse cx="220" cy="470" rx="110" ry="58" transform="rotate(14 220 470)"></ellipse>
+            <ellipse cx="220" cy="470" rx="55" ry="28" transform="rotate(8 220 470)"></ellipse>
+          </g>
+          <g fill="none" stroke="#9EAA93" stroke-width="1.6">
+            <ellipse cx="700" cy="170" rx="340" ry="258" transform="rotate(-18 700 170)"></ellipse>
+            <ellipse cx="700" cy="170" rx="178" ry="130" transform="rotate(-17 700 170)"></ellipse>
+          </g>
+          <path d="M0 560 C 90 540, 160 520, 230 500 S 360 430, 430 390 S 520 330, 560 300" fill="none" stroke="#6E9FC4" stroke-width="2.5"></path>
+          <rect x="320" y="420" width="150" height="150" fill="#155E4B" fill-opacity="0.06" stroke="#155E4B" stroke-opacity="0.35" stroke-dasharray="6 5"></rect>
+          <polyline points="110,505 230,462 330,410" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="330,410 420,350 480,315 545,272" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="545,272 615,225 668,190 700,170" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="110,505 230,462 330,410" fill="none" stroke="#7FB38F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="330,410 420,350 480,315" fill="none" stroke="#E9B949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="480,315 545,272 615,225" fill="none" stroke="#D9621A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="615,225 668,190 700,170" fill="none" stroke="#7A1B12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="110" cy="505" r="8" fill="#FFFFFF" stroke="#16201A" stroke-width="3"></circle>
+          <text x="124" y="530" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#16201A">Prionia · 1,100 m</text>
+          <rect x="471" y="306" width="18" height="18" rx="3" fill="#155E4B" stroke="#FFFFFF" stroke-width="2"></rect>
+          <path d="M475 320 L480 311 L485 320" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+          <text x="497" y="340" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#16201A">Refuge A · 2,100 m</text>
+          <circle cx="508" cy="290" r="5" fill="#2F7DBF" stroke="#FFFFFF" stroke-width="2"></circle>
+          <path d="M700 152 L712 172 L688 172 Z" fill="#16201A" stroke="#FFFFFF" stroke-width="2"></path>
+          <text x="718" y="160" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#16201A">Mytikas</text>
+          <text x="718" y="178" font-family="JetBrains Mono, monospace" font-size="13" fill="#16201A">2,918 m</text>
+          <circle cx="577" cy="252" r="9" fill="#16201A" fill-opacity="0.15"></circle>
+          <circle cx="577" cy="252" r="5" fill="#16201A"></circle>
+          <text x="340" y="590" font-family="Inter, sans-serif" font-size="11" fill="#155E4B">Wildlife zone · 5×5 km cell</text>
+          <text x="150" y="585" font-family="Inter, sans-serif" font-size="12" font-style="italic" fill="#3F6F92">Enipeas</text>
+        </svg>
+
+        <div style="position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 10px; border: 1px solid #C5CCC3; overflow: hidden;">
+          <button type="button" aria-label="Zoom in" style="width: 44px; height: 44px; border: 0; border-bottom: 1px solid #D6DBD3; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16201A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+          <button type="button" aria-label="Zoom out" style="width: 44px; height: 44px; border: 0; border-bottom: 1px solid #D6DBD3; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16201A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+          <button type="button" aria-label="Show my location" style="width: 44px; height: 44px; border: 0; border-bottom: 1px solid #D6DBD3; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16201A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+          <button type="button" aria-label="Toggle 3D terrain" style="width: 44px; height: 44px; border: 0; background: #FFFFFF; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; color: #16201A;">3D</button>
+        </div>
+
+        <div style="position: absolute; left: 14px; top: 14px; padding: 10px 12px; background: #FFFFFF; border-radius: 10px; border: 1px solid #C5CCC3; font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="font-weight: 700;">Steepness</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 18px; height: 4px; border-radius: 2px; background: #7FB38F;"></span>&lt;10 %</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 18px; height: 4px; border-radius: 2px; background: #E9B949;"></span>10–25 %</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 18px; height: 4px; border-radius: 2px; background: #D9621A;"></span>25–40 %</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 18px; height: 4px; border-radius: 2px; background: #7A1B12;"></span>&gt;40 %</div>
+        </div>
+
+        <div style="position: absolute; right: 0; bottom: 0; padding: 4px 8px; background: rgba(255,255,255,0.85); font-size: 11px; color: #3E4943;">© OpenStreetMap contributors · Copernicus DEM GLO-30</div>
+      </div>
+
+      <section style="padding: 16px 18px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline;">
+          <div style="font-weight: 700;">Elevation profile</div>
+          <div style="font-size: 13px; color: #55605A;">Hover the profile to find that point on the map</div>
+        </div>
+        <div style="position: relative; display: flex; gap: 8px;">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55605A; height: 200px; text-align: right; width: 52px; flex-shrink: 0;">
+            <span>3,000</span><span>2,000</span><span>1,000</span>
+          </div>
+          <div style="position: relative; flex-grow: 1; min-width: 0;">
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none" width="100%" height="200" role="img" aria-label="Elevation rises from 1,100 m at Prionia to 2,918 m at Mytikas over 10.4 km">
+              <line x1="0" y1="100" x2="1000" y2="100" stroke="#E4E7E0" stroke-width="1"></line>
+              <path d="M0,190 L96,175 L192,158 L288,140 L385,120 L481,102 L577,90 L625,85 L673,65 L769,40 L865,25 L913,15 L1000,8 L1000,200 L0,200 Z" fill="#155E4B" fill-opacity="0.12"></path>
+              <path d="M0,190 L96,175 L192,158 L288,140 L385,120 L481,102 L577,90 L625,85 L673,65 L769,40 L865,25 L913,15 L1000,8" fill="none" stroke="#155E4B" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+              <rect x="913" y="0" width="87" height="200" fill="#B42318" fill-opacity="0.08"></rect>
+              <line x1="577" y1="0" x2="577" y2="200" stroke="#16201A" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></line>
+            </svg>
+            <div style="position: absolute; left: 58%; top: 18px; padding: 8px 10px; background: #16201A; color: #FFFFFF; border-radius: 8px; font-size: 13px; line-height: 1.35; white-space: nowrap;">
+              <div style="font-weight: 700;">Refuge A</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">km 6.0 · 2,100 m · 28 %</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55605A; margin-top: 4px;">
+              <span>0 km</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10.4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
