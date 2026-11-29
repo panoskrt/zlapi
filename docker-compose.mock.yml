@@ -1,0 +1,19 @@
+# Offline override: every upstream points at WireMock.Net serving the recorded responses in
+# backend/tests/wiremock (T-007). Used by `make up-mock` and `make e2e-real`; no internet needed at runtime.
+services:
+  wiremock:
+    image: sheyenrath/wiremock.net:2.35.0
+    volumes:
+      - ./backend/tests/wiremock:/app/__admin:ro
+    ports:
+      - "9091:80"
+
+  bff:
+    depends_on:
+      - wiremock
+    environment:
+      Upstreams__OpenMeteo__BaseUrl: http://wiremock/openmeteo/
+      Upstreams__OpenRouteService__BaseUrl: http://wiremock/ors/
+      Upstreams__OpenRouteService__ApiKey: offline-placeholder
+      Upstreams__Effis__BaseUrl: http://wiremock/
+      Upstreams__Gbif__BaseUrl: http://wiremock/gbif/

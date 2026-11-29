@@ -7,8 +7,11 @@ SLN := backend/Zlapi.sln
 BFF := backend/src/Zlapi.Bff
 DATAGEN := backend/tools/Zlapi.DataGen
 FE := frontend
+COMPOSE := docker compose -f docker-compose.yml
+COMPOSE_MOCK := $(COMPOSE) -f docker-compose.mock.yml
+PORT ?= 8080
 
-.PHONY: help setup setup-ci dev verify verify-backend verify-frontend contract contract-drift e2e e2e-real data data-validate tiles docker
+.PHONY: help setup setup-ci dev up up-mock down logs verify verify-backend verify-frontend contract contract-drift e2e e2e-real data data-validate tiles docker
 
 help: ## List all targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -23,7 +26,7 @@ setup-ci: ## Restore .NET and pnpm dependencies (network)
 	cd $(FE) && pnpm install --frozen-lockfile
 
 dev: ## Run the BFF (WireMock upstreams via compose) and the Vite dev server
-	docker compose up -d wiremock
+	$(COMPOSE_MOCK) up -d wiremock
 	trap 'kill 0' EXIT; \
 	  dotnet watch --project $(BFF) run --launch-profile http & \
 	  (cd $(FE) && pnpm dev) & \
@@ -50,9 +53,8 @@ e2e: ## Playwright against Vite + MSW
 	cd $(FE) && pnpm e2e
 
 e2e-real: ## Playwright against docker compose (bff + wiremock)
-	docker compose up -d --build
-	for i in $$(seq 1 60); do curl -fsS http://localhost:8080/health/ready >/dev/null && break; sleep 2; done
-	cd $(FE) && E2E_BASE_URL=http://localhost:8080 pnpm e2e; status=$$?; cd .. && docker compose down; exit $$status
+	$(COMPOSE_MOCK) up -d --build --wait
+	cd $(FE) && E2E_BASE_URL=http://localhost:$(PORT) pnpm e2e; status=$$?; cd .. && $(COMPOSE_MOCK) down; exit $$status
 
 data: ## Rebuild /data with Zlapi.DataGen (network, never in CI)
 	dotnet run --project $(DATAGEN) -- all
@@ -65,3 +67,17 @@ tiles: ## Download and extract the Greece basemap (network)
 
 docker: ## Build the production image
 	docker build -t zlapi:local .
+
+up: ## Run the app in Docker against the live upstreams → http://localhost:8080
+	$(COMPOSE) up -d --build --wait
+	@echo "zlAPI is running at http://localhost:$(PORT)  (make logs, make down)"
+
+up-mock: ## Run the app in Docker offline, against recorded upstream responses
+	$(COMPOSE_MOCK) up -d --build --wait
+	@echo "zlAPI (offline mode) is running at http://localhost:$(PORT)  (make logs, make down)"
+
+down: ## Stop the Docker stack
+	$(COMPOSE_MOCK) down
+
+logs: ## Follow the app container logs
+	$(COMPOSE) logs -f bff

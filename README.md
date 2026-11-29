@@ -6,6 +6,31 @@ The guidance is **advisory only**. It does not replace official forecasts or eme
 
 The implementation plan, architecture, API contract, task board and acceptance criteria are in [PLAN.md](./PLAN.md). Agent rules are in [CLAUDE.md](./CLAUDE.md).
 
+## Quick start with Docker
+
+You only need Docker; no .NET or Node install is required.
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080.
+
+- **Upstreams:** this runs the production image against the live data sources (Open-Meteo, EFFIS, GBIF).
+- **Offline mode:** to run without internet, against the recorded upstream responses, use:
+
+  ```bash
+  docker compose -f docker-compose.yml -f docker-compose.mock.yml up --build
+  ```
+
+- **Make shortcuts:** `make up` runs the live stack, `make up-mock` runs offline mode, and `make logs` / `make down` follow the logs and stop it.
+- **Optional settings:** copy `.env.example` to `.env`. It sets:
+  - `ZLAPI_PORT`, the host port;
+  - the openrouteservice key, which only the two-waypoint mode on `/plan` needs;
+  - an OpenTelemetry endpoint.
+- **Health:** `GET /health/ready` reports readiness once the reference data has loaded. The container health check uses it.
+- **Basemap:** map tiles are not part of the image (size budget, human gate H6). Compose mounts `frontend/public/tiles`, so the map appears once `make tiles` has written `greece.pmtiles`. Until then the map shows its fallback, and everything else works.
+
 ## Requirements
 
 - .NET SDK 10 (pinned in `global.json`)
