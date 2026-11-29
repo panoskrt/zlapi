@@ -1,0 +1,194 @@
+{
+  "version": 8,
+  "name": "zlAPI light topo",
+  "metadata": {
+    "zlapi:palette": "PLAN §8",
+    "zlapi:note": "Protomaps basemap v4 schema; no glyphs/labels or hillshade in the pinned build (labels need a glyph server, hillshade a DEM source)."
+  },
+  "sources": {
+    "protomaps": {
+      "type": "vector",
+      "url": "pmtiles:///tiles/greece.pmtiles",
+      "attribution": "© OpenStreetMap contributors · Protomaps"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#F3F4F0"
+      }
+    },
+    {
+      "id": "earth",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "earth",
+      "paint": {
+        "fill-color": "#F3F4F0"
+      }
+    },
+    {
+      "id": "landcover-forest",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "#E3F1E8",
+        "fill-opacity": 0.8
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["forest", "wood"]]]
+    },
+    {
+      "id": "landcover-grass",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "#E4EFEA",
+        "fill-opacity": 0.6
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["grassland", "scrub", "farmland"]]]
+    },
+    {
+      "id": "landcover-rock",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "#D6DBD3",
+        "fill-opacity": 0.5
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["barren", "glacier"]]]
+    },
+    {
+      "id": "landuse-park",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "landuse",
+      "paint": {
+        "fill-color": "#E3F1E8",
+        "fill-opacity": 0.7
+      },
+      "filter": [
+        "in",
+        ["get", "kind"],
+        ["literal", ["park", "nature_reserve", "national_park", "protected_area", "wood", "forest"]]
+      ]
+    },
+    {
+      "id": "landuse-urban",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "landuse",
+      "paint": {
+        "fill-color": "#D6DBD3",
+        "fill-opacity": 0.5
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["residential", "industrial", "commercial"]]]
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#B9D3DC"
+      }
+    },
+    {
+      "id": "waterway",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "water",
+      "paint": {
+        "line-color": "#9DBFCB",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 14, 2]
+      },
+      "filter": ["==", ["geometry-type"], "LineString"],
+      "minzoom": 8
+    },
+    {
+      "id": "boundaries",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "boundaries",
+      "paint": {
+        "line-color": "#C5CCC3",
+        "line-width": 1,
+        "line-dasharray": [3, 2]
+      }
+    },
+    {
+      "id": "roads-path",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#9A5B00",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.6],
+        "line-dasharray": [2, 1.5]
+      },
+      "filter": ["==", ["get", "kind"], "path"],
+      "minzoom": 11
+    },
+    {
+      "id": "roads-minor",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FFFFFF",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.5, 16, 4]
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["minor_road", "other"]]],
+      "minzoom": 10
+    },
+    {
+      "id": "roads-major-casing",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#C5CCC3",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 16, 8]
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["major_road", "highway", "medium_road"]]]
+    },
+    {
+      "id": "roads-major",
+      "type": "line",
+      "source": "protomaps",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FFFFFF",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.5, 16, 6]
+      },
+      "filter": ["in", ["get", "kind"], ["literal", ["major_road", "highway", "medium_road"]]]
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "protomaps",
+      "source-layer": "buildings",
+      "paint": {
+        "fill-color": "#C5CCC3",
+        "fill-opacity": 0.7
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "peaks",
+      "type": "circle",
+      "source": "protomaps",
+      "source-layer": "pois",
+      "paint": {
+        "circle-color": "#3E4943",
+        "circle-radius": 2.5
+      },
+      "filter": ["==", ["get", "kind"], "peak"],
+      "minzoom": 10
+    }
+  ]
+}

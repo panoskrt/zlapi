@@ -1,0 +1,24 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "isSinglePageApplication": true,
+      "url": ["http://localhost/plan", "http://localhost/help", "http://localhost/summits"],
+      "numberOfRuns": 3,
+      "settings": {
+        "preset": "mobile",
+        "onlyCategories": ["performance", "accessibility", "best-practices", "pwa"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.85 }],
+        "categories:accessibility": ["error", { "minScore": 0.95 }],
+        "installable-manifest": "error",
+        "service-worker": "error",
+        "resource-summary:script:size": ["error", { "maxNumericValue": 204800 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": "./lighthouse-report" }
+  }
+}

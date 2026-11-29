@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+coverage
+playwright-report
+test-results
+src/api/schema.d.ts
+public/tiles/*.pmtiles
+pnpm-lock.yaml
+dist-e2e
+lighthouse-report

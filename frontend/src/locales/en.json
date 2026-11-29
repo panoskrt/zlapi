@@ -1,0 +1,617 @@
+{
+  "nav": {
+    "plan": "Plan",
+    "decide": "Decide",
+    "briefing": "Briefing",
+    "safety": "Safety",
+    "help": "Help",
+    "saved": "Saved",
+    "about": "Methodology",
+    "data": "Data & licences",
+    "disclaimer": "Disclaimer",
+    "main": "Main",
+    "tabs": "Sections",
+    "footer": "About zlAPI",
+    "skip": "Skip to content",
+    "language": "Language",
+    "breadcrumb": "Breadcrumb",
+    "lang": {
+      "el": "ΕΛ",
+      "en": "EN"
+    }
+  },
+  "actions": {
+    "retry": "Try again",
+    "cancel": "Cancel"
+  },
+  "state": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong"
+  },
+  "errors": {
+    "unknown": "The request could not be completed. Please try again.",
+    "network": {
+      "offline": "You appear to be offline. Saved data is still available."
+    },
+    "upstream": {
+      "unavailable": "A data service is temporarily unavailable. Please try again shortly.",
+      "quota_exhausted": "The daily data quota has been reached. Please try again later.",
+      "timeout": "A data service took too long to answer."
+    },
+    "route": {
+      "too_large": "The route has too many points (limit 50,000). Split it into stages.",
+      "too_short": "The route needs at least two points.",
+      "out_of_area": "Part of the route is outside Greece, which is the only supported area.",
+      "too_long": "The route is longer than ~50 km. Analyse multi-day treks one stage at a time.",
+      "no_route": "No hiking route was found between these points."
+    },
+    "parse": {
+      "unsupported": "Unsupported file. Use GPX, KML or GeoJSON.",
+      "invalid": "The file could not be read. Is it a valid GPX, KML or GeoJSON file?",
+      "no_track": "No track or route line was found in the file."
+    },
+    "not_found": "Not found.",
+    "validation": {
+      "failed": "Some input values are not valid."
+    },
+    "http": {
+      "400": "Some input values are not valid.",
+      "404": "Not found.",
+      "429": "Too many requests. Please wait a minute and try again."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist.",
+    "home": "Go to Plan"
+  },
+  "units": {
+    "minutes": "{{m}} min",
+    "hours": "{{h}} h",
+    "hoursMinutes": "{{h}} h {{m}}",
+    "h": "h"
+  },
+  "verdict": {
+    "go": "Go",
+    "caution": "Caution",
+    "no_go": "No-go",
+    "unknown": "Unknown"
+  },
+  "status": {
+    "ok": "OK",
+    "caution": "Caution",
+    "bad": "Bad",
+    "unknown": "No data"
+  },
+  "risk": {
+    "low": "Low risk",
+    "moderate": "Moderate risk",
+    "high": "High risk",
+    "high_if_close": "High if close",
+    "rockfall": "Rockfall risk"
+  },
+  "presence": {
+    "possible": "Possible",
+    "likely": "Likely",
+    "very_likely": "Very likely"
+  },
+  "fire": {
+    "level": {
+      "very_low": "Very low",
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "very_high": "Very high",
+      "extreme": "Extreme",
+      "unavailable": "Unavailable"
+    }
+  },
+  "factor": {
+    "freezing_level": "Freezing level",
+    "wind_chill": "Wind chill",
+    "gusts": "Wind gusts",
+    "storm": "Thunderstorm risk",
+    "fire": "Fire danger",
+    "visibility": "Visibility",
+    "precip": "Precipitation"
+  },
+  "headline": {
+    "summit": {
+      "thunderstorms": "Thunderstorms are likely — do not go above the tree line.",
+      "dangerous_wind": "Dangerous gusts on the summit.",
+      "extreme_fire": "Extreme fire danger in the area.",
+      "marginal_ice_wind": "Marginal: possible ice near the summit, combined with wind.",
+      "marginal_storm_wind": "Marginal: storm risk later in the day, with strong gusts.",
+      "storm_risk": "Some thunderstorm risk — start early and watch the sky.",
+      "windy_cold": "Windy and cold on the summit.",
+      "icy": "Freezing level near or below the summit — expect ice.",
+      "poor_visibility_wet": "Poor visibility and wet conditions.",
+      "fire_danger": "Elevated fire danger.",
+      "good_conditions": "Good conditions expected.",
+      "seasonal_outlook": "Beyond the forecast range: seasonal outlook only.",
+      "mixed_conditions": "Mixed conditions — check the factors below."
+    }
+  },
+  "warnings": {
+    "label": "Warnings",
+    "generic": "Data note: {{code}}",
+    "forecast": {
+      "stale": "The forecast is older than expected; conditions may have changed."
+    },
+    "fire": {
+      "unavailable": "Fire danger data is currently unavailable."
+    },
+    "gbif": {
+      "unavailable": "Wildlife occurrence records (GBIF) are currently unavailable; presence uses reference data only."
+    },
+    "rescue": {
+      "altitude_unknown": "Your altitude is unknown; times assume flat terrain."
+    },
+    "briefing": {
+      "turnaround_before_summit": "The safe turnaround time is before you would reach the highest point. Start earlier or choose a shorter route."
+    },
+    "factor": {
+      "unknown": {
+        "freezing_level": "No freezing-level data; this factor was not scored.",
+        "wind_chill": "No wind-chill data; this factor was not scored.",
+        "gusts": "No gust data; this factor was not scored.",
+        "storm": "No thunderstorm data; this factor was not scored.",
+        "fire": "No fire-danger data; this factor was not scored.",
+        "visibility": "No visibility data; this factor was not scored.",
+        "precip": "No precipitation data; this factor was not scored."
+      }
+    },
+    "section": {
+      "degraded": {
+        "window": "The summit forecast is unavailable or incomplete.",
+        "fire": "Fire danger is unavailable or incomplete.",
+        "wildlife": "Wildlife information is unavailable or incomplete.",
+        "safety": "Herd and sheepdog information is unavailable or incomplete.",
+        "rescue": "Rescue context is unavailable or incomplete."
+      }
+    }
+  },
+  "disclaimer": {
+    "_todo": "TODO-H1: wording pending human approval (PLAN §10 H1)",
+    "shortTitle": "Advisory only.",
+    "short": "This is not an official forecast or a rescue service. Check official sources and decide for yourself. In an emergency call 112.",
+    "readMore": "Read the disclaimer",
+    "title": "Disclaimer",
+    "pending": "Draft wording — pending review (H1).",
+    "p1": "zlAPI gives advisory information for hikers in the Greek mountains. It combines public data sources and simple models, and it can be wrong, incomplete or out of date.",
+    "p2": "Scores, verdicts, times, grades and rescue estimates are rough guides. They do not replace official weather forecasts, fire-danger bulletins, local knowledge, a map and compass, or your own judgement.",
+    "p3": "Wildlife and herd information is generalized to 5 km cells and may not reflect what is present on the day. Never approach wild animals or working dogs.",
+    "p4": "You are responsible for your own safety. Turn back if conditions are worse than expected.",
+    "emergency": "In an emergency call 112."
+  },
+  "sources": {
+    "label": "Data sources",
+    "title": "Sources",
+    "updated": "data updated {{time}}",
+    "provisional": "provisional values"
+  },
+  "map": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "locate": "Show my location",
+    "toggle3d": "Toggle 3D view",
+    "noWebGL": "The map needs WebGL, which is not available in this browser. All route information is still shown in the panels."
+  },
+  "steepness": {
+    "band": {
+      "lt10": "< 10 %",
+      "10to25": "10–25 %",
+      "25to40": "25–40 %",
+      "gt40": "≥ 40 %"
+    }
+  },
+  "plan": {
+    "title": "Plan a route",
+    "subtitle": "Upload a GPX/KML/GeoJSON track or pick two points on the map.",
+    "mode": {
+      "label": "Route input",
+      "file": "File",
+      "waypoints": "Two waypoints"
+    },
+    "drop": {
+      "title": "Drop a route file here",
+      "formats": "GPX, KML or GeoJSON — parsed on your device",
+      "choose": "Choose file"
+    },
+    "chip": {
+      "points": "{{points}} points",
+      "pointsSimplified": "{{points}} points → {{simplified}} simplified"
+    },
+    "waypoints": {
+      "hint": "Click the map to set the start, then the end — or type coordinates.",
+      "from": "Start",
+      "to": "End",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "analyze": "Analyse route"
+    },
+    "analyzing": "Analysing the route…",
+    "empty": "No route yet. Your route stays on this device and in the page link.",
+    "stats": {
+      "distance": "Distance",
+      "ascent": "Ascent",
+      "maxAlt": "Max altitude",
+      "descent": "Descent"
+    },
+    "time": {
+      "title": "Walking time",
+      "range": "{{from}} – {{to}}",
+      "moving": "Moving time, no breaks.",
+      "model": {
+        "naismith": "Naismith",
+        "tobler": "Tobler",
+        "calibrated": "Calibrated"
+      },
+      "notEnabled": "Not enabled",
+      "breaksNote": "Add about 10 min per hour for breaks, plus time for photos, navigation and the group's pace."
+    },
+    "grade": {
+      "title": "Difficulty",
+      "provisional": "Provisional grade from terrain steepness only (SAC-style T1–T6).",
+      "code": {
+        "T1": "Hiking",
+        "T2": "Mountain hiking",
+        "T3": "Demanding mountain hiking",
+        "T4": "Alpine hiking",
+        "T5": "Demanding alpine hiking",
+        "T6": "Difficult alpine hiking"
+      },
+      "reason": {
+        "max_grade_100m": "Steepest 100 m stretch",
+        "high_altitude": "High altitude (≥ 2,500 m)",
+        "exposed_sections": "Steep exposed sections"
+      }
+    },
+    "steepness": {
+      "title": "Steepness"
+    },
+    "exposed": {
+      "title": "Exposed sections",
+      "none": "No steep exposed sections detected.",
+      "km": "km {{from}}–{{to}}",
+      "severity": {
+        "high": "High",
+        "caution": "Caution"
+      },
+      "reason": {
+        "steep": "Very steep (≥ 40 %) for 100 m or more",
+        "sustained_steep": "Sustained steep ground (≥ 30 %) for 300 m or more"
+      }
+    },
+    "cta": {
+      "window": "Check summit window",
+      "briefing": "Build trip briefing"
+    },
+    "map": {
+      "label": "Route map",
+      "layer": {
+        "route": "Steepness",
+        "exposed": "Exposed"
+      }
+    },
+    "profile": {
+      "title": "Elevation profile",
+      "caption": "Elevation profile along the route",
+      "position": "Position along route",
+      "readout": "km {{km}} · {{alt}} m · {{grade}} %",
+      "hint": "Hover the profile or move the slider"
+    }
+  },
+  "summits": {
+    "title": "Decide: summit window",
+    "subtitle": "Go / no-go for a summit and a day, from the forecast at summit altitude.",
+    "search": {
+      "label": "Search summits",
+      "placeholder": "e.g. Mytikas, Μύτικας, Smolikas"
+    },
+    "results": "Results",
+    "noResults": "No summits match your search.",
+    "featured": "Featured summits",
+    "open": "open"
+  },
+  "summit": {
+    "back": "All summits",
+    "save": "Save",
+    "saved": "Saved",
+    "dates": "Choose a day",
+    "seasonalShort": "Seasonal",
+    "otherDate": "Other date",
+    "horizon": "Forecast available {{days}} days ahead; later dates show a seasonal outlook.",
+    "loadingWindow": "Loading the forecast…",
+    "scoreLabel": "Score {{score}} of 100",
+    "noScore": "No score",
+    "staleShort": "forecast is old",
+    "verdictText": {
+      "go": "Good to go",
+      "caution": "Go with caution",
+      "no_go": "Do not go",
+      "unknown": "No verdict"
+    },
+    "stale": "The forecast is old (issued {{time}}). The score is greyed out — check again before you go.",
+    "seasonalOutlook": "Seasonal outlook",
+    "climatologyNote": "This date is beyond the forecast range, so there is no score — only typical conditions for this time of year (2005–2024).",
+    "why": "Why this score",
+    "factor": {
+      "noData": "no data",
+      "penalty": "−{{penalty}}"
+    },
+    "hourly": {
+      "title": "Hourly at summit altitude ({{alt}} m)",
+      "best": "Best window",
+      "noBest": "No window of 2+ hours without a bad factor.",
+      "caption": "Hourly forecast at summit altitude",
+      "time": "Time",
+      "temp": "Temp",
+      "chill": "Feels",
+      "wind": "Wind",
+      "gust": "Gust",
+      "precip": "Rain",
+      "storm": "Storm",
+      "units": "Temperatures in °C, wind in km/h, rain in mm/h."
+    },
+    "climatology": {
+      "title": "Typical conditions (p10 / p50 / p90)",
+      "p10": "p10",
+      "p50": "Median",
+      "p90": "p90",
+      "tempMax": "Max temperature",
+      "windMax": "Max wind"
+    },
+    "freshness": "Forecast issued {{time}}.",
+    "freshnessClimatology": "Seasonal statistics, not a forecast."
+  },
+  "briefing": {
+    "title": "Trip briefing",
+    "meta": "{{date}} · start {{time}} · {{km}} km · +{{ascent}} m",
+    "noRoute": "No route yet. Analyse a route first, then build its briefing.",
+    "goPlan": "Go to Plan",
+    "date": "Date",
+    "start": "Start time",
+    "loading": "Building the briefing…",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "print": "Print A4",
+    "save": {
+      "button": "Save offline ({{size}})",
+      "saving": "Saving…",
+      "size": "Briefing {{data}} + map area ≈ {{tiles}} ({{count}} tiles)",
+      "done": "Saved on this device.",
+      "noTiles": "Map tiles were not available, so only the briefing and rescue context were saved.",
+      "error": "Could not save on this device."
+    },
+    "advisory": "Advisory only: plan with official forecasts and local knowledge, and turn back if conditions worsen.",
+    "verdict": {
+      "go": "Go — conditions look suitable",
+      "caution": "Caution — go prepared, with a turnaround plan",
+      "no_go": "No-go — postpone or choose another route",
+      "unknown": "No verdict — some information is missing"
+    },
+    "stage": {
+      "plan": "Plan",
+      "decide": "Decide",
+      "safe": "Stay safe",
+      "help": "Get help"
+    },
+    "max": "max",
+    "movingTime": "moving time",
+    "exposedCount_one": "{{count}} exposed section",
+    "exposedCount_other": "{{count}} exposed sections",
+    "fire": "Fire danger",
+    "herds": "Herds & sheepdogs",
+    "windowUnavailable": "Summit forecast unavailable.",
+    "rescueUnavailable": "Rescue context unavailable.",
+    "emergency": "Emergency: call 112",
+    "openPlan": "Open in Plan",
+    "openSummit": "Open summit window",
+    "openSafety": "Open Safety",
+    "openHelp": "Open Help",
+    "schedule": {
+      "title": "Suggested schedule",
+      "start": "Start",
+      "refuge": "Refuge",
+      "highest_point": "Highest point",
+      "turnaround": "Turnaround time",
+      "sunset": "Sunset",
+      "turnaroundNote": "Turn back at this time even if you have not reached the top."
+    },
+    "tripName": "Route {{km}} km · {{date}}"
+  },
+  "safety": {
+    "title": "Stay safe: wildlife & herds",
+    "location": "{{place}} · {{month}}",
+    "defaultPlace": "Mount Olympus (example)",
+    "cell": "cell {{id}} ({{size}} km)",
+    "useMyLocation": "Use my location",
+    "herd": {
+      "title": "Herds & sheepdogs",
+      "risk": {
+        "low": "Low risk",
+        "moderate": "Moderate risk",
+        "high": "High risk"
+      },
+      "active": "Grazing season now",
+      "inactive": "Outside grazing season",
+      "season": "{{from}}–{{to}}",
+      "confidence": {
+        "low": "low confidence",
+        "medium": "medium confidence",
+        "high": "high confidence"
+      },
+      "none": "No known herd zone"
+    },
+    "species": {
+      "title": "Wildlife you may meet",
+      "none": "No notable species expected here this month.",
+      "presenceLabel": "Presence of {{name}}",
+      "protection": "Protection",
+      "noProtection": "none listed",
+      "gbif_one": "{{n}} GBIF record in this cell",
+      "gbif_other": "{{n}} GBIF records in this cell"
+    },
+    "generalization": "Locations are generalized to {{size}} × {{size}} km cells to protect sensitive species. They show where a species may be, not where it was seen.",
+    "map": {
+      "label": "Wildlife and herd map",
+      "wildlife": "Wildlife",
+      "herd": "Herds",
+      "legend": "Shaded cells: generalized areas"
+    }
+  },
+  "geo": {
+    "locating": "Finding your position…",
+    "denied": "Location permission was denied.",
+    "unavailable": "Your position is not available right now."
+  },
+  "help": {
+    "title": "Get help",
+    "call112": "Call 112",
+    "call112Hint": "112 works across the EU, also without credit. Tell them your position below.",
+    "badge": {
+      "online": "Online",
+      "offline": "Offline",
+      "saved": "saved {{time}}"
+    },
+    "position": {
+      "title": "Your position",
+      "decimal": "Decimal",
+      "dms": "Degrees",
+      "egsa87": "ΕΓΣΑ87",
+      "utm": "UTM",
+      "altitude": "Altitude",
+      "accuracy": "Accuracy",
+      "unknown": "unknown",
+      "copy": "Copy position",
+      "copied": "Copied",
+      "sms": "Share by SMS",
+      "smsBody": "My position: {{decimal}} (ΕΓΣΑ87 {{egsa}})",
+      "fromSaved": "From the last saved trip — your device position is not available."
+    },
+    "savedContext": "Showing the last saved context: {{name}} (saved {{time}}).",
+    "nearest": {
+      "title": "Nearest",
+      "kind": {
+        "refuge": "Refuge",
+        "water": "Water",
+        "helipad": "Helipad",
+        "roadhead": "Road access"
+      },
+      "staffed": "staffed",
+      "unstaffed": "unstaffed",
+      "note": "Straight-line distance and bearing; time is a rough walking estimate."
+    },
+    "rescue": {
+      "title": "Signal & rescue",
+      "signal": "Mobile signal",
+      "coverageUnknown": "Unknown",
+      "ground": "Ground rescue",
+      "helicopter": {
+        "weather_dependent": "Helicopter: weather dependent",
+        "unlikely_at_night": "Helicopter: unlikely at night"
+      },
+      "provisional": "Rough, provisional estimate of how long a ground team may take to reach you."
+    },
+    "noPosition": "Allow location access to see your coordinates and the nearest refuge, water and road access."
+  },
+  "saved": {
+    "title": "Saved trips",
+    "subtitle": "Trips you saved for offline use. They stay on this device.",
+    "export": "Export JSON",
+    "import": "Import JSON",
+    "imported_one": "Imported {{count}} trip.",
+    "imported_other": "Imported {{count}} trips.",
+    "importInvalid": "That file is not a zlAPI trips export.",
+    "trips": "Trips",
+    "empty": "No saved trips yet. Build a briefing and choose “Save offline”.",
+    "open": "Open",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{{name}}”",
+    "remove": "Remove",
+    "summits": "Saved summits",
+    "noSummits": "No saved summits.",
+    "has": {
+      "briefing": "Briefing saved",
+      "rescue": "Rescue context saved",
+      "tiles": "Map {{size}}"
+    },
+    "missing": {
+      "briefing": "No briefing",
+      "rescue": "No rescue context"
+    },
+    "savedAt": "saved {{time}}",
+    "deviceOnly": "Nothing is uploaded: saved trips live only in this browser."
+  },
+  "about": {
+    "title": "Methodology",
+    "intro": "How zlAPI turns public data into advisory information. All thresholds are provisional until reviewed.",
+    "route": {
+      "title": "Route analysis",
+      "body": "Your file is read on your device. The full track is sent once, projected to the Greek Grid (EGSA87), simplified (5 m) and sampled every 25 m. Elevations come from a digital elevation model, not from the GPS file."
+    },
+    "time": {
+      "title": "Walking time",
+      "body": "We show Naismith’s rule and Tobler’s hiking function as a range of moving time. Breaks are not included."
+    },
+    "grade": {
+      "title": "Difficulty grade",
+      "body": "A provisional SAC-style grade (T1–T5) based on the steepest 100 m stretch and altitude. Exposure is estimated from terrain steepness only."
+    },
+    "window": {
+      "title": "Summit go / no-go",
+      "body": "The score starts at 100 and subtracts penalties for freezing level, wind chill, gusts, thunderstorm risk, fire danger, visibility and precipitation, using the worst hour between 08:00 and 16:00 at summit altitude. Some conditions are hard stops."
+    },
+    "wildlife": {
+      "title": "Wildlife and herds",
+      "body": "Presence combines coarse ranges, altitude bands, season and GBIF record counts. Locations are only ever shown as 5 km cells."
+    },
+    "rescue": {
+      "title": "Rescue context",
+      "body": "Nearest refuges, water, helipads and road access with distance and bearing. Rescue times are rough heuristics and depend on weather and daylight."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "body": "There are no accounts. Saved trips stay on your device; shared routes live only in the link."
+    }
+  },
+  "data": {
+    "title": "Data sources and licences",
+    "intro": "zlAPI is non-commercial and uses these sources. Attribution is shown wherever their data appears.",
+    "licence": "Licence",
+    "noThirdParty": "Your browser only talks to the zlAPI server; it never calls these services directly.",
+    "source": {
+      "osm": "Map data, refuges, springs, helipads, trailheads and summits.",
+      "openmeteo": "Weather forecasts, elevation and climate statistics.",
+      "ors": "Hiking routes between two waypoints.",
+      "effis": "Fire danger forecasts.",
+      "gbif": "Wildlife occurrence record counts.",
+      "protomaps": "Basemap tiles built from OpenStreetMap."
+    }
+  },
+  "compass": {
+    "N": "N",
+    "NE": "NE",
+    "E": "E",
+    "SE": "SE",
+    "S": "S",
+    "SW": "SW",
+    "W": "W",
+    "NW": "NW"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  }
+}

@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.skip-link {
+  @apply sr-only;
+}
+.skip-link:focus {
+  @apply not-sr-only fixed left-2 top-2 z-50 rounded-button bg-accent px-4 py-2 text-white;
+}
+
+/* Print: the briefing fits one A4 page (T-503). */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    font-size: 10px;
+  }
+  .no-print,
+  header[data-app-header],
+  nav[data-tabbar],
+  footer[data-app-footer] {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .print-compact {
+    gap: 6px !important;
+  }
+  .print-compact section,
+  .print-compact article {
+    break-inside: avoid;
+    padding: 6px 8px !important;
+    border-radius: 6px !important;
+  }
+  .print-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+  .print-hide-detail {
+    display: none !important;
+  }
+  a {
+    text-decoration: none !important;
+  }
+}
