@@ -1,0 +1,32 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-mocks",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && VITE_MOCKS=1 pnpm dev --port 5173 --strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "bff",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "Upstreams__OpenRouteService__ApiKey=offline-placeholder dotnet run --project backend/src/Zlapi.Bff --launch-profile http"
+      ],
+      "port": 5080
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && pnpm dev --port 5174 --strictPort --bypass-lock"
+      ],
+      "port": 5174
+    }
+  ]
+}

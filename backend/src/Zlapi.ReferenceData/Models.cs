@@ -25,7 +25,8 @@ public enum PointKind
 }
 
 /// <summary>A refuge, spring, helipad or road access point. <see cref="Grid"/> is EPSG:2100.</summary>
-public sealed record RefPoint(string Id, PointKind Kind, Text Names, double Lat, double Lon, int AltM, bool? Staffed, string? Source)
+/// <remarks><see cref="AltM"/> is null while DataGen has not yet sampled the DEM for the point.</remarks>
+public sealed record RefPoint(string Id, PointKind Kind, Text Names, double Lat, double Lon, int? AltM, bool? Staffed, string? Source)
 {
     public GeoPoint Point => new(Lat, Lon);
 

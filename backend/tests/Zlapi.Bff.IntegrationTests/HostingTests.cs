@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Zlapi.Bff.IntegrationTests.Infrastructure;
 
@@ -40,6 +41,32 @@ public sealed class HostingTests
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         response.Content.Headers.ContentType?.MediaType.ShouldBe("text/html");
         (await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)).ShouldContain("<div id=\"root\"");
+    }
+
+    [Fact]
+    public async Task Basemap_IsServedWithRangeRequests()
+    {
+        await using var factory = new BffFactory();
+        var tiles = Path.Combine(factory.Services.GetRequiredService<Microsoft.AspNetCore.Hosting.IWebHostEnvironment>().WebRootPath, "tiles");
+        Directory.CreateDirectory(tiles);
+        var file = Path.Combine(tiles, "test-range.pmtiles");
+        await File.WriteAllBytesAsync(file, [0x50, 0x4D, 0x54, 0x69, 0x6C, 0x65, 0x73], TestContext.Current.CancellationToken);
+        try
+        {
+            using var client = factory.CreateClient();
+            using var request = new HttpRequestMessage(HttpMethod.Get, "/tiles/test-range.pmtiles");
+            request.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 1);
+
+            using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+            response.StatusCode.ShouldBe(HttpStatusCode.PartialContent);
+            response.Content.Headers.ContentType?.MediaType.ShouldBe("application/vnd.pmtiles");
+            (await response.Content.ReadAsByteArrayAsync(TestContext.Current.CancellationToken)).ShouldBe(new byte[] { 0x50, 0x4D });
+        }
+        finally
+        {
+            File.Delete(file);
+        }
     }
 
     [Fact]

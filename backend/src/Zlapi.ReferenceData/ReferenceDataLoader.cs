@@ -205,7 +205,7 @@ public static class ReferenceDataLoader
             TextOf(f.Props.GetProperty("names")),
             f.Lat,
             f.Lon,
-            f.Props.GetProperty("altM").GetInt32(),
+            f.Props.TryGetProperty("altM", out var alt) && alt.ValueKind == JsonValueKind.Number ? alt.GetInt32() : null,
             f.Props.TryGetProperty("staffed", out var st) ? st.ValueKind switch { JsonValueKind.True => true, JsonValueKind.False => false, _ => null } : null,
             f.Props.TryGetProperty("source", out var src) ? src.GetString() : null)).ToList();
 

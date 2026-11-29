@@ -2,7 +2,8 @@
 # backend/tests/wiremock (T-007). Used by `make up-mock` and `make e2e-real`; no internet needed at runtime.
 services:
   wiremock:
-    image: sheyenrath/wiremock.net:2.35.0
+    image: sheyenrath/wiremock.net:2.31.0
+    command: ["--WireMockLogger", "WireMockConsoleLogger", "--ReadStaticMappings", "true", "--WatchStaticMappings", "true"]
     volumes:
       - ./backend/tests/wiremock:/app/__admin:ro
     ports:

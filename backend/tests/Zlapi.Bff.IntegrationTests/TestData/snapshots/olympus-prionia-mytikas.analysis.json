@@ -1,1287 +1,1802 @@
 {
-  "routeKey": "b331f021e97206c7dcd55664e5a51e4695cac4609b152b09635dbba2ec5d7462",
-  "polyline": "i}ssF_jwgCAP_A^i@`AhArBr@d@QRh@Xy@vB@tA]DQlB[PN^Y`@Cb@VdB}@vCg@EwBl@qAhAiADk@OiArBLlG[r@Pd@G|A_BbC@nCe@hCEvD[zBLdChBtCrB|BbBd@hA~AaBpMkBhC_C|HXpA_AhBw@p@qE|BgA?]YoEi@a@nFUb@U~AO|Ck@bBMnBRdEaAbKk@jCaCdHGbAkDfJIlBsArEf@~Dh@xANzBVbNBdFKdC`@rAf@JNX}@r@{CbF]pB[`F@pC|@dFlErHl@pBjBzBxAjAt@RtAWfHaDjBmAlBsBdCcJd@CpCrBnA^l@nCA~D]lDNr@",
-  "inputPoints": 299,
-  "simplifiedPoints": 94,
-  "distanceKm": 6.23,
-  "ascentM": 979,
-  "descentM": 11,
+  "routeKey": "a3c4f8fe7a120e50e71cb9b6abec6d55406c8f4c366811260d29e5f37fb0434c",
+  "polyline": "i}ssF_jwgCjCAd@vB^R`@DdAcAVJQ|AXz@eBtA?hBa@p@f@d@FjAfBjChAf@vAvB`Bl@DvD~@t@FhAjBtDFd@v@XAt@b@H?PfA|@^bA}A^t@j@Ff@K@EdBW@?\\WEx@jBCh@VdAYdBPtBNFJmAt@G_@zDn@c@Eb@^UP`@YbAu@x@Ab@ZnBC|ARl@Sd@LLc@dBG~DZpAPnCg@\\a@`Am@ZkCN]v@NhASfAOo@@^Q]I\\MSCNa@S@PWRIs@mAxB]RCWkAlBYL?[QFe@r@?RXFCTrB^Vp@LtAg@|DUQo@gBa@YAtDb@fDWdCD`Bh@rANfDs@vAaAz@e@pAs@jF_A|@g@pAZZ`BEdA`@BPS?n@pAS?\\xAUIBVOKXnAe@QHl@qAoAXdBAnAKLMWQh@SSEPU?t@hCpChBkBRNh@a@@n@t@B^qABhA|AV~@rAoAvA]kAtCbBUj@p@YIc@Nt@`@MLHJbA`@xB_BRgBVpAp@rA@l@ONThA\\TETlAvBb@S?Zh@YWz@`DyACV|AwBrC}BJFClAOTZjA]j@Vz@OBHXSl@TPGn@b@Fn@|@]Z^p@y@P?b@LJOf@BrAWd@`@p@@St@zA?h@_@AVx@QLT~@x@XFvC|@zENhIcB`G_@B]u@oDbCwGnAkBz@{@FmEzBeArE{@l@iA`Jc@t@w@hEQq@_AeAGo@][Ho@s@sBs@i@e@sAaCyAq@MeAXsAs@CNg@OWZUe@q@c@YR@VYJ[CGQ",
+  "inputPoints": 1339,
+  "simplifiedPoints": 239,
+  "distanceKm": 8.81,
+  "ascentM": 1064,
+  "descentM": 88,
   "minAltM": 1914,
-  "maxAltM": 2886,
+  "maxAltM": 2895,
   "profile": [
     {
       "km": 0,
       "altM": 1914,
-      "gradePct": 14.1
+      "gradePct": 0
     },
     {
       "km": 0.025,
-      "altM": 1918,
-      "gradePct": 14.7
+      "altM": 1914,
+      "gradePct": 0
     },
     {
       "km": 0.05,
-      "altM": 1921,
-      "gradePct": 16.1
-    },
-    {
-      "km": 0.075,
-      "altM": 1925,
-      "gradePct": 16.1
-    },
-    {
-      "km": 0.1,
-      "altM": 1930,
-      "gradePct": 18
-    },
-    {
-      "km": 0.125,
-      "altM": 1934,
-      "gradePct": 16.1
-    },
-    {
-      "km": 0.149,
-      "altM": 1939,
-      "gradePct": 15.1
-    },
-    {
-      "km": 0.174,
-      "altM": 1941,
-      "gradePct": 13.1
-    },
-    {
-      "km": 0.199,
-      "altM": 1945,
-      "gradePct": 14.1
-    },
-    {
-      "km": 0.224,
-      "altM": 1947,
-      "gradePct": 17.1
-    },
-    {
-      "km": 0.249,
-      "altM": 1953,
-      "gradePct": 19.1
-    },
-    {
-      "km": 0.274,
-      "altM": 1958,
-      "gradePct": 21
-    },
-    {
-      "km": 0.299,
-      "altM": 1964,
-      "gradePct": 19.1
-    },
-    {
-      "km": 0.324,
-      "altM": 1968,
-      "gradePct": 20.1
-    },
-    {
-      "km": 0.349,
-      "altM": 1972,
-      "gradePct": 18.1
-    },
-    {
-      "km": 0.374,
-      "altM": 1978,
-      "gradePct": 19.1
-    },
-    {
-      "km": 0.399,
-      "altM": 1982,
-      "gradePct": 20.1
-    },
-    {
-      "km": 0.423,
-      "altM": 1987,
-      "gradePct": 19.1
-    },
-    {
-      "km": 0.448,
-      "altM": 1992,
-      "gradePct": 21.1
-    },
-    {
-      "km": 0.473,
-      "altM": 1997,
-      "gradePct": 21.1
-    },
-    {
-      "km": 0.498,
-      "altM": 2003,
-      "gradePct": 22.1
-    },
-    {
-      "km": 0.523,
-      "altM": 2008,
-      "gradePct": 21
-    },
-    {
-      "km": 0.548,
-      "altM": 2014,
-      "gradePct": 15.1
-    },
-    {
-      "km": 0.573,
-      "altM": 2018,
-      "gradePct": 12.1
-    },
-    {
-      "km": 0.598,
-      "altM": 2018,
-      "gradePct": 8.1
-    },
-    {
-      "km": 0.623,
-      "altM": 2020,
-      "gradePct": 6.1
-    },
-    {
-      "km": 0.648,
-      "altM": 2022,
-      "gradePct": 9
-    },
-    {
-      "km": 0.673,
-      "altM": 2024,
-      "gradePct": 10
-    },
-    {
-      "km": 0.697,
-      "altM": 2027,
-      "gradePct": 8
-    },
-    {
-      "km": 0.722,
-      "altM": 2030,
-      "gradePct": 6
-    },
-    {
-      "km": 0.747,
-      "altM": 2030,
-      "gradePct": 4.1
-    },
-    {
-      "km": 0.772,
-      "altM": 2030,
-      "gradePct": 6.1
-    },
-    {
-      "km": 0.797,
-      "altM": 2031,
-      "gradePct": 10
-    },
-    {
-      "km": 0.822,
-      "altM": 2036,
-      "gradePct": 16
-    },
-    {
-      "km": 0.847,
-      "altM": 2040,
-      "gradePct": 21.1
-    },
-    {
-      "km": 0.872,
-      "altM": 2046,
-      "gradePct": 22.1
-    },
-    {
-      "km": 0.897,
-      "altM": 2052,
-      "gradePct": 24.1
-    },
-    {
-      "km": 0.922,
-      "altM": 2058,
-      "gradePct": 24.1
-    },
-    {
-      "km": 0.947,
-      "altM": 2064,
-      "gradePct": 22.1
-    },
-    {
-      "km": 0.971,
-      "altM": 2070,
-      "gradePct": 22.1
-    },
-    {
-      "km": 0.996,
-      "altM": 2074,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.021,
-      "altM": 2080,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.046,
-      "altM": 2086,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.071,
-      "altM": 2090,
-      "gradePct": 18.1
-    },
-    {
-      "km": 1.096,
-      "altM": 2094,
-      "gradePct": 18.1
-    },
-    {
-      "km": 1.121,
-      "altM": 2098,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.146,
-      "altM": 2104,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.171,
-      "altM": 2110,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.196,
-      "altM": 2116,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.22,
-      "altM": 2121,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.245,
-      "altM": 2127,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.27,
-      "altM": 2132,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.295,
-      "altM": 2138,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.32,
-      "altM": 2144,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.345,
-      "altM": 2150,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.37,
-      "altM": 2155,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.395,
-      "altM": 2161,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.42,
-      "altM": 2167,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.445,
-      "altM": 2173,
-      "gradePct": 21.1
-    },
-    {
-      "km": 1.47,
-      "altM": 2178,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.494,
-      "altM": 2182,
-      "gradePct": 18.1
-    },
-    {
-      "km": 1.519,
-      "altM": 2187,
-      "gradePct": 17.1
-    },
-    {
-      "km": 1.544,
-      "altM": 2191,
-      "gradePct": 17.1
-    },
-    {
-      "km": 1.569,
-      "altM": 2195,
-      "gradePct": 16
-    },
-    {
-      "km": 1.594,
-      "altM": 2199,
-      "gradePct": 13
-    },
-    {
-      "km": 1.619,
-      "altM": 2203,
-      "gradePct": 11.1
-    },
-    {
-      "km": 1.644,
-      "altM": 2204,
-      "gradePct": 12.1
-    },
-    {
-      "km": 1.669,
-      "altM": 2206,
-      "gradePct": 12.1
-    },
-    {
-      "km": 1.694,
-      "altM": 2211,
-      "gradePct": 16.1
-    },
-    {
-      "km": 1.719,
-      "altM": 2215,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.744,
-      "altM": 2220,
-      "gradePct": 20.1
-    },
-    {
-      "km": 1.768,
-      "altM": 2226,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.793,
-      "altM": 2231,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.818,
-      "altM": 2237,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.843,
-      "altM": 2243,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.868,
-      "altM": 2248,
-      "gradePct": 23.1
-    },
-    {
-      "km": 1.893,
-      "altM": 2254,
-      "gradePct": 22.1
-    },
-    {
-      "km": 1.918,
-      "altM": 2260,
-      "gradePct": 21.1
-    },
-    {
-      "km": 1.943,
-      "altM": 2265,
-      "gradePct": 19.1
-    },
-    {
-      "km": 1.968,
-      "altM": 2269,
-      "gradePct": 17.1
-    },
-    {
-      "km": 1.993,
-      "altM": 2273,
-      "gradePct": 17.1
-    },
-    {
-      "km": 2.018,
-      "altM": 2277,
-      "gradePct": 18.1
-    },
-    {
-      "km": 2.042,
-      "altM": 2282,
-      "gradePct": 19.1
-    },
-    {
-      "km": 2.067,
-      "altM": 2287,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.092,
-      "altM": 2292,
-      "gradePct": 21.1
-    },
-    {
-      "km": 2.117,
-      "altM": 2297,
-      "gradePct": 21.1
-    },
-    {
-      "km": 2.142,
-      "altM": 2303,
-      "gradePct": 21.1
-    },
-    {
-      "km": 2.167,
-      "altM": 2308,
-      "gradePct": 21.1
-    },
-    {
-      "km": 2.192,
-      "altM": 2313,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.217,
-      "altM": 2318,
-      "gradePct": 19.1
-    },
-    {
-      "km": 2.242,
-      "altM": 2323,
-      "gradePct": 17.1
-    },
-    {
-      "km": 2.267,
-      "altM": 2327,
-      "gradePct": 14.1
-    },
-    {
-      "km": 2.292,
-      "altM": 2330,
-      "gradePct": 11.1
-    },
-    {
-      "km": 2.316,
-      "altM": 2332,
-      "gradePct": 9
-    },
-    {
-      "km": 2.341,
-      "altM": 2334,
-      "gradePct": 8
-    },
-    {
-      "km": 2.366,
-      "altM": 2336,
-      "gradePct": 7
-    },
-    {
-      "km": 2.391,
-      "altM": 2338,
-      "gradePct": 5
-    },
-    {
-      "km": 2.416,
-      "altM": 2339,
-      "gradePct": 3
-    },
-    {
-      "km": 2.441,
-      "altM": 2339,
-      "gradePct": -2
-    },
-    {
-      "km": 2.466,
-      "altM": 2339,
-      "gradePct": -5
-    },
-    {
-      "km": 2.491,
-      "altM": 2336,
-      "gradePct": -8
-    },
-    {
-      "km": 2.516,
-      "altM": 2334,
-      "gradePct": -10
-    },
-    {
-      "km": 2.541,
-      "altM": 2331,
-      "gradePct": -9
-    },
-    {
-      "km": 2.566,
-      "altM": 2329,
-      "gradePct": -7
-    },
-    {
-      "km": 2.59,
-      "altM": 2327,
-      "gradePct": 1
-    },
-    {
-      "km": 2.615,
-      "altM": 2327,
-      "gradePct": 9
-    },
-    {
-      "km": 2.64,
-      "altM": 2332,
-      "gradePct": 16
-    },
-    {
-      "km": 2.665,
-      "altM": 2338,
-      "gradePct": 21
-    },
-    {
-      "km": 2.69,
-      "altM": 2343,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.715,
-      "altM": 2348,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.74,
-      "altM": 2352,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.765,
-      "altM": 2358,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.79,
-      "altM": 2363,
-      "gradePct": 22.1
-    },
-    {
-      "km": 2.815,
-      "altM": 2368,
-      "gradePct": 20.1
-    },
-    {
-      "km": 2.84,
-      "altM": 2374,
-      "gradePct": 19.1
-    },
-    {
-      "km": 2.864,
-      "altM": 2378,
-      "gradePct": 19.1
-    },
-    {
-      "km": 2.889,
-      "altM": 2382,
-      "gradePct": 19.1
-    },
-    {
-      "km": 2.914,
-      "altM": 2387,
-      "gradePct": 21.1
-    },
-    {
-      "km": 2.939,
-      "altM": 2393,
-      "gradePct": 23.1
-    },
-    {
-      "km": 2.964,
-      "altM": 2399,
-      "gradePct": 23.1
-    },
-    {
-      "km": 2.989,
-      "altM": 2405,
-      "gradePct": 23.1
-    },
-    {
-      "km": 3.014,
-      "altM": 2410,
-      "gradePct": 22.1
-    },
-    {
-      "km": 3.039,
-      "altM": 2416,
-      "gradePct": 21.1
-    },
-    {
-      "km": 3.064,
-      "altM": 2421,
-      "gradePct": 21.1
-    },
-    {
-      "km": 3.089,
-      "altM": 2426,
-      "gradePct": 20.1
-    },
-    {
-      "km": 3.114,
-      "altM": 2431,
-      "gradePct": 20.1
-    },
-    {
-      "km": 3.138,
-      "altM": 2436,
-      "gradePct": 20.1
-    },
-    {
-      "km": 3.163,
-      "altM": 2441,
-      "gradePct": 20.1
-    },
-    {
-      "km": 3.188,
-      "altM": 2446,
-      "gradePct": 19.1
-    },
-    {
-      "km": 3.213,
-      "altM": 2451,
-      "gradePct": 18.1
-    },
-    {
-      "km": 3.238,
-      "altM": 2455,
-      "gradePct": 17.1
-    },
-    {
-      "km": 3.263,
-      "altM": 2459,
-      "gradePct": 16.1
-    },
-    {
-      "km": 3.288,
-      "altM": 2463,
-      "gradePct": 15.1
-    },
-    {
-      "km": 3.313,
-      "altM": 2467,
-      "gradePct": 15.1
-    },
-    {
-      "km": 3.338,
-      "altM": 2470,
-      "gradePct": 14.1
-    },
-    {
-      "km": 3.363,
-      "altM": 2474,
-      "gradePct": 14.1
-    },
-    {
-      "km": 3.387,
-      "altM": 2477,
-      "gradePct": 16
-    },
-    {
-      "km": 3.412,
-      "altM": 2481,
-      "gradePct": 15.1
-    },
-    {
-      "km": 3.437,
-      "altM": 2486,
-      "gradePct": 15
-    },
-    {
-      "km": 3.462,
-      "altM": 2489,
-      "gradePct": 14.1
-    },
-    {
-      "km": 3.487,
-      "altM": 2492,
-      "gradePct": 12.1
-    },
-    {
-      "km": 3.512,
-      "altM": 2495,
-      "gradePct": 12
-    },
-    {
-      "km": 3.537,
-      "altM": 2498,
-      "gradePct": 11
-    },
-    {
-      "km": 3.562,
-      "altM": 2501,
-      "gradePct": 11.1
-    },
-    {
-      "km": 3.587,
-      "altM": 2503,
-      "gradePct": 13.1
-    },
-    {
-      "km": 3.612,
-      "altM": 2506,
-      "gradePct": 14
-    },
-    {
-      "km": 3.637,
-      "altM": 2511,
-      "gradePct": 15
-    },
-    {
-      "km": 3.661,
-      "altM": 2515,
-      "gradePct": 15
-    },
-    {
-      "km": 3.686,
-      "altM": 2518,
-      "gradePct": 13.1
-    },
-    {
-      "km": 3.711,
-      "altM": 2521,
-      "gradePct": 12.1
-    },
-    {
-      "km": 3.736,
-      "altM": 2524,
-      "gradePct": 14.1
-    },
-    {
-      "km": 3.761,
-      "altM": 2527,
-      "gradePct": 17.1
-    },
-    {
-      "km": 3.786,
-      "altM": 2532,
-      "gradePct": 19.1
-    },
-    {
-      "km": 3.811,
-      "altM": 2538,
-      "gradePct": 22.1
-    },
-    {
-      "km": 3.836,
-      "altM": 2543,
-      "gradePct": 23.1
-    },
-    {
-      "km": 3.861,
-      "altM": 2549,
-      "gradePct": 23.1
-    },
-    {
-      "km": 3.886,
-      "altM": 2555,
-      "gradePct": 23.1
-    },
-    {
-      "km": 3.911,
-      "altM": 2561,
-      "gradePct": 22.1
-    },
-    {
-      "km": 3.935,
-      "altM": 2566,
-      "gradePct": 21.1
-    },
-    {
-      "km": 3.96,
-      "altM": 2571,
-      "gradePct": 20.1
-    },
-    {
-      "km": 3.985,
-      "altM": 2576,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.01,
-      "altM": 2581,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.035,
-      "altM": 2585,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.06,
-      "altM": 2590,
-      "gradePct": 18.1
-    },
-    {
-      "km": 4.085,
-      "altM": 2595,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.11,
-      "altM": 2599,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.135,
-      "altM": 2604,
-      "gradePct": 18.1
-    },
-    {
-      "km": 4.16,
-      "altM": 2609,
-      "gradePct": 18.1
-    },
-    {
-      "km": 4.185,
-      "altM": 2613,
-      "gradePct": 18.1
-    },
-    {
-      "km": 4.209,
-      "altM": 2617,
-      "gradePct": 17.1
-    },
-    {
-      "km": 4.234,
-      "altM": 2622,
-      "gradePct": 16.1
-    },
-    {
-      "km": 4.259,
-      "altM": 2626,
-      "gradePct": 16.1
-    },
-    {
-      "km": 4.284,
-      "altM": 2629,
-      "gradePct": 16.1
-    },
-    {
-      "km": 4.309,
-      "altM": 2633,
-      "gradePct": 18.1
-    },
-    {
-      "km": 4.334,
-      "altM": 2638,
-      "gradePct": 19
-    },
-    {
-      "km": 4.359,
-      "altM": 2644,
-      "gradePct": 15
-    },
-    {
-      "km": 4.384,
-      "altM": 2648,
-      "gradePct": 9
-    },
-    {
-      "km": 4.409,
-      "altM": 2648,
-      "gradePct": 2
-    },
-    {
-      "km": 4.434,
-      "altM": 2647,
-      "gradePct": -2
-    },
-    {
-      "km": 4.459,
-      "altM": 2646,
-      "gradePct": -3
-    },
-    {
-      "km": 4.483,
-      "altM": 2646,
-      "gradePct": -3
-    },
-    {
-      "km": 4.508,
-      "altM": 2645,
-      "gradePct": -2
-    },
-    {
-      "km": 4.533,
-      "altM": 2644,
-      "gradePct": -2
-    },
-    {
-      "km": 4.558,
-      "altM": 2644,
-      "gradePct": 0
-    },
-    {
-      "km": 4.583,
-      "altM": 2644,
-      "gradePct": 3
-    },
-    {
-      "km": 4.608,
-      "altM": 2645,
-      "gradePct": 5
-    },
-    {
-      "km": 4.633,
-      "altM": 2647,
-      "gradePct": 7
-    },
-    {
-      "km": 4.658,
-      "altM": 2649,
-      "gradePct": 7
-    },
-    {
-      "km": 4.683,
-      "altM": 2651,
-      "gradePct": 8
-    },
-    {
-      "km": 4.708,
-      "altM": 2652,
-      "gradePct": 8
-    },
-    {
-      "km": 4.733,
-      "altM": 2655,
-      "gradePct": 9
-    },
-    {
-      "km": 4.757,
-      "altM": 2657,
-      "gradePct": 12
-    },
-    {
-      "km": 4.782,
-      "altM": 2660,
-      "gradePct": 13
-    },
-    {
-      "km": 4.807,
-      "altM": 2664,
-      "gradePct": 14
-    },
-    {
-      "km": 4.832,
-      "altM": 2668,
-      "gradePct": 15.1
-    },
-    {
-      "km": 4.857,
-      "altM": 2671,
-      "gradePct": 16.1
-    },
-    {
-      "km": 4.882,
-      "altM": 2675,
-      "gradePct": 17.1
-    },
-    {
-      "km": 4.907,
-      "altM": 2680,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.932,
-      "altM": 2685,
-      "gradePct": 20.1
-    },
-    {
-      "km": 4.957,
-      "altM": 2690,
-      "gradePct": 19.1
-    },
-    {
-      "km": 4.982,
-      "altM": 2695,
-      "gradePct": 19.1
-    },
-    {
-      "km": 5.007,
-      "altM": 2699,
-      "gradePct": 18.1
-    },
-    {
-      "km": 5.031,
-      "altM": 2704,
-      "gradePct": 17.1
-    },
-    {
-      "km": 5.056,
-      "altM": 2708,
-      "gradePct": 16.1
-    },
-    {
-      "km": 5.081,
-      "altM": 2712,
-      "gradePct": 16.1
-    },
-    {
-      "km": 5.106,
-      "altM": 2715,
-      "gradePct": 17.1
-    },
-    {
-      "km": 5.131,
-      "altM": 2720,
-      "gradePct": 17.1
-    },
-    {
-      "km": 5.156,
-      "altM": 2725,
-      "gradePct": 20.1
-    },
-    {
-      "km": 5.181,
-      "altM": 2729,
-      "gradePct": 20.1
-    },
-    {
-      "km": 5.206,
-      "altM": 2735,
-      "gradePct": 20.1
-    },
-    {
-      "km": 5.231,
-      "altM": 2740,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.256,
-      "altM": 2745,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.28,
-      "altM": 2751,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.305,
-      "altM": 2757,
-      "gradePct": 23.1
-    },
-    {
-      "km": 5.33,
-      "altM": 2762,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.355,
-      "altM": 2768,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.38,
-      "altM": 2773,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.405,
-      "altM": 2779,
-      "gradePct": 21.1
-    },
-    {
-      "km": 5.43,
-      "altM": 2784,
-      "gradePct": 22.1
-    },
-    {
-      "km": 5.455,
-      "altM": 2789,
-      "gradePct": 21.1
-    },
-    {
-      "km": 5.48,
-      "altM": 2795,
-      "gradePct": 20.1
-    },
-    {
-      "km": 5.505,
-      "altM": 2800,
-      "gradePct": 20.1
-    },
-    {
-      "km": 5.53,
-      "altM": 2804,
-      "gradePct": 18.1
-    },
-    {
-      "km": 5.554,
-      "altM": 2809,
-      "gradePct": 16.1
-    },
-    {
-      "km": 5.579,
-      "altM": 2813,
-      "gradePct": 15
-    },
-    {
-      "km": 5.604,
-      "altM": 2816,
-      "gradePct": 12
-    },
-    {
-      "km": 5.629,
-      "altM": 2819,
-      "gradePct": 8
-    },
-    {
-      "km": 5.654,
-      "altM": 2821,
+      "altM": 1914,
       "gradePct": 4
     },
     {
-      "km": 5.679,
-      "altM": 2821,
+      "km": 0.075,
+      "altM": 1914,
+      "gradePct": 9
+    },
+    {
+      "km": 0.1,
+      "altM": 1918,
+      "gradePct": 13
+    },
+    {
+      "km": 0.125,
+      "altM": 1923,
+      "gradePct": 13
+    },
+    {
+      "km": 0.15,
+      "altM": 1927,
+      "gradePct": 5
+    },
+    {
+      "km": 0.175,
+      "altM": 1927,
       "gradePct": 0
     },
     {
-      "km": 5.704,
-      "altM": 2820,
-      "gradePct": -4
+      "km": 0.2,
+      "altM": 1923,
+      "gradePct": -3
     },
     {
-      "km": 5.729,
-      "altM": 2819,
-      "gradePct": -6
+      "km": 0.225,
+      "altM": 1923,
+      "gradePct": 3
     },
     {
-      "km": 5.754,
-      "altM": 2817,
-      "gradePct": -7
+      "km": 0.25,
+      "altM": 1924,
+      "gradePct": 12
     },
     {
-      "km": 5.779,
-      "altM": 2815,
-      "gradePct": -6
+      "km": 0.274,
+      "altM": 1930,
+      "gradePct": 16
     },
     {
-      "km": 5.804,
-      "altM": 2813,
-      "gradePct": 0
+      "km": 0.299,
+      "altM": 1935,
+      "gradePct": 19
     },
     {
-      "km": 5.828,
-      "altM": 2813,
-      "gradePct": 8
+      "km": 0.324,
+      "altM": 1939,
+      "gradePct": 16
     },
     {
-      "km": 5.853,
-      "altM": 2817,
-      "gradePct": 15
+      "km": 0.349,
+      "altM": 1943,
+      "gradePct": 17
     },
     {
-      "km": 5.878,
-      "altM": 2823,
+      "km": 0.374,
+      "altM": 1946,
+      "gradePct": 19
+    },
+    {
+      "km": 0.399,
+      "altM": 1952,
       "gradePct": 20
     },
     {
-      "km": 5.903,
-      "altM": 2828,
-      "gradePct": 20.1
+      "km": 0.424,
+      "altM": 1958,
+      "gradePct": 20
     },
     {
-      "km": 5.928,
-      "altM": 2833,
-      "gradePct": 18.1
+      "km": 0.449,
+      "altM": 1963,
+      "gradePct": 19
     },
     {
-      "km": 5.953,
-      "altM": 2837,
-      "gradePct": 19.1
-    },
-    {
-      "km": 5.978,
-      "altM": 2841,
-      "gradePct": 20.1
-    },
-    {
-      "km": 6.003,
-      "altM": 2847,
-      "gradePct": 22.1
-    },
-    {
-      "km": 6.028,
-      "altM": 2853,
-      "gradePct": 23.1
-    },
-    {
-      "km": 6.053,
-      "altM": 2859,
-      "gradePct": 23.1
-    },
-    {
-      "km": 6.078,
-      "altM": 2864,
-      "gradePct": 22.1
-    },
-    {
-      "km": 6.102,
-      "altM": 2870,
-      "gradePct": 20.1
-    },
-    {
-      "km": 6.127,
-      "altM": 2875,
+      "km": 0.474,
+      "altM": 1966,
       "gradePct": 18
     },
     {
-      "km": 6.152,
-      "altM": 2879,
-      "gradePct": 13.1
+      "km": 0.499,
+      "altM": 1971,
+      "gradePct": 17
     },
     {
-      "km": 6.177,
-      "altM": 2882,
-      "gradePct": 11.1
+      "km": 0.524,
+      "altM": 1976,
+      "gradePct": 18
     },
     {
-      "km": 6.202,
-      "altM": 2883,
-      "gradePct": 9.4
+      "km": 0.549,
+      "altM": 1980,
+      "gradePct": 16
     },
     {
-      "km": 6.227,
-      "altM": 2886,
+      "km": 0.574,
+      "altM": 1984,
+      "gradePct": 13
+    },
+    {
+      "km": 0.599,
+      "altM": 1987,
+      "gradePct": 12
+    },
+    {
+      "km": 0.624,
+      "altM": 1989,
+      "gradePct": 12
+    },
+    {
+      "km": 0.649,
+      "altM": 1992,
+      "gradePct": 12
+    },
+    {
+      "km": 0.674,
+      "altM": 1996,
+      "gradePct": 12
+    },
+    {
+      "km": 0.699,
+      "altM": 1999,
+      "gradePct": 10
+    },
+    {
+      "km": 0.724,
+      "altM": 2001,
+      "gradePct": 10
+    },
+    {
+      "km": 0.749,
+      "altM": 2002,
+      "gradePct": 13
+    },
+    {
+      "km": 0.774,
+      "altM": 2006,
+      "gradePct": 16
+    },
+    {
+      "km": 0.799,
+      "altM": 2012,
+      "gradePct": 20
+    },
+    {
+      "km": 0.823,
+      "altM": 2017,
+      "gradePct": 19
+    },
+    {
+      "km": 0.848,
+      "altM": 2022,
+      "gradePct": 17
+    },
+    {
+      "km": 0.873,
+      "altM": 2025,
+      "gradePct": 17
+    },
+    {
+      "km": 0.898,
+      "altM": 2029,
+      "gradePct": 17
+    },
+    {
+      "km": 0.923,
+      "altM": 2034,
+      "gradePct": 18
+    },
+    {
+      "km": 0.948,
+      "altM": 2039,
+      "gradePct": 18
+    },
+    {
+      "km": 0.973,
+      "altM": 2043,
+      "gradePct": 17
+    },
+    {
+      "km": 0.998,
+      "altM": 2047,
+      "gradePct": 14
+    },
+    {
+      "km": 1.023,
+      "altM": 2051,
+      "gradePct": 13
+    },
+    {
+      "km": 1.048,
+      "altM": 2053,
+      "gradePct": 13
+    },
+    {
+      "km": 1.073,
+      "altM": 2056,
+      "gradePct": 11
+    },
+    {
+      "km": 1.098,
+      "altM": 2060,
+      "gradePct": 11
+    },
+    {
+      "km": 1.123,
+      "altM": 2062,
+      "gradePct": 12
+    },
+    {
+      "km": 1.148,
+      "altM": 2064,
+      "gradePct": 12
+    },
+    {
+      "km": 1.173,
+      "altM": 2068,
+      "gradePct": 12
+    },
+    {
+      "km": 1.198,
+      "altM": 2072,
+      "gradePct": 13
+    },
+    {
+      "km": 1.223,
+      "altM": 2074,
+      "gradePct": 11
+    },
+    {
+      "km": 1.248,
+      "altM": 2077,
+      "gradePct": 11
+    },
+    {
+      "km": 1.273,
+      "altM": 2079,
+      "gradePct": 14
+    },
+    {
+      "km": 1.298,
+      "altM": 2083,
+      "gradePct": 16
+    },
+    {
+      "km": 1.323,
+      "altM": 2088,
+      "gradePct": 18
+    },
+    {
+      "km": 1.348,
+      "altM": 2093,
+      "gradePct": 16
+    },
+    {
+      "km": 1.372,
+      "altM": 2097,
+      "gradePct": 16
+    },
+    {
+      "km": 1.397,
+      "altM": 2099,
+      "gradePct": 15
+    },
+    {
+      "km": 1.422,
+      "altM": 2104,
+      "gradePct": 16
+    },
+    {
+      "km": 1.447,
+      "altM": 2108,
+      "gradePct": 19
+    },
+    {
+      "km": 1.472,
+      "altM": 2113,
+      "gradePct": 20
+    },
+    {
+      "km": 1.497,
+      "altM": 2118,
+      "gradePct": 22
+    },
+    {
+      "km": 1.522,
+      "altM": 2124,
+      "gradePct": 22
+    },
+    {
+      "km": 1.547,
+      "altM": 2130,
+      "gradePct": 19
+    },
+    {
+      "km": 1.572,
+      "altM": 2135,
+      "gradePct": 13
+    },
+    {
+      "km": 1.597,
+      "altM": 2137,
+      "gradePct": 2
+    },
+    {
+      "km": 1.622,
+      "altM": 2137,
+      "gradePct": -3
+    },
+    {
+      "km": 1.647,
+      "altM": 2132,
+      "gradePct": 0
+    },
+    {
+      "km": 1.672,
+      "altM": 2132,
+      "gradePct": 6
+    },
+    {
+      "km": 1.697,
+      "altM": 2137,
+      "gradePct": 15
+    },
+    {
+      "km": 1.722,
+      "altM": 2143,
+      "gradePct": 16
+    },
+    {
+      "km": 1.747,
+      "altM": 2147,
+      "gradePct": 10
+    },
+    {
+      "km": 1.772,
+      "altM": 2148,
+      "gradePct": 5
+    },
+    {
+      "km": 1.797,
+      "altM": 2147,
+      "gradePct": 3
+    },
+    {
+      "km": 1.822,
+      "altM": 2148,
       "gradePct": 8
+    },
+    {
+      "km": 1.847,
+      "altM": 2150,
+      "gradePct": 14
+    },
+    {
+      "km": 1.872,
+      "altM": 2156,
+      "gradePct": 18
+    },
+    {
+      "km": 1.897,
+      "altM": 2161,
+      "gradePct": 21
+    },
+    {
+      "km": 1.921,
+      "altM": 2166,
+      "gradePct": 21
+    },
+    {
+      "km": 1.946,
+      "altM": 2171,
+      "gradePct": 21
+    },
+    {
+      "km": 1.971,
+      "altM": 2177,
+      "gradePct": 22
+    },
+    {
+      "km": 1.996,
+      "altM": 2182,
+      "gradePct": 21
+    },
+    {
+      "km": 2.021,
+      "altM": 2188,
+      "gradePct": 20
+    },
+    {
+      "km": 2.046,
+      "altM": 2192,
+      "gradePct": 21
+    },
+    {
+      "km": 2.071,
+      "altM": 2197,
+      "gradePct": 21
+    },
+    {
+      "km": 2.096,
+      "altM": 2203,
+      "gradePct": 23
+    },
+    {
+      "km": 2.121,
+      "altM": 2209,
+      "gradePct": 23
+    },
+    {
+      "km": 2.146,
+      "altM": 2215,
+      "gradePct": 23
+    },
+    {
+      "km": 2.171,
+      "altM": 2220,
+      "gradePct": 22
+    },
+    {
+      "km": 2.196,
+      "altM": 2226,
+      "gradePct": 21
+    },
+    {
+      "km": 2.221,
+      "altM": 2231,
+      "gradePct": 21
+    },
+    {
+      "km": 2.246,
+      "altM": 2236,
+      "gradePct": 20
+    },
+    {
+      "km": 2.271,
+      "altM": 2241,
+      "gradePct": 20
+    },
+    {
+      "km": 2.296,
+      "altM": 2246,
+      "gradePct": 20
+    },
+    {
+      "km": 2.321,
+      "altM": 2251,
+      "gradePct": 20
+    },
+    {
+      "km": 2.346,
+      "altM": 2256,
+      "gradePct": 18
+    },
+    {
+      "km": 2.371,
+      "altM": 2261,
+      "gradePct": 15
+    },
+    {
+      "km": 2.396,
+      "altM": 2264,
+      "gradePct": 12
+    },
+    {
+      "km": 2.421,
+      "altM": 2266,
+      "gradePct": 10
+    },
+    {
+      "km": 2.446,
+      "altM": 2268,
+      "gradePct": 13
+    },
+    {
+      "km": 2.47,
+      "altM": 2271,
+      "gradePct": 16
+    },
+    {
+      "km": 2.495,
+      "altM": 2277,
+      "gradePct": 20
+    },
+    {
+      "km": 2.52,
+      "altM": 2282,
+      "gradePct": 17
+    },
+    {
+      "km": 2.545,
+      "altM": 2288,
+      "gradePct": 12
+    },
+    {
+      "km": 2.57,
+      "altM": 2288,
+      "gradePct": 8
+    },
+    {
+      "km": 2.595,
+      "altM": 2289,
+      "gradePct": 2
+    },
+    {
+      "km": 2.62,
+      "altM": 2290,
+      "gradePct": 3
+    },
+    {
+      "km": 2.645,
+      "altM": 2290,
+      "gradePct": 2
+    },
+    {
+      "km": 2.67,
+      "altM": 2291,
+      "gradePct": 2
+    },
+    {
+      "km": 2.695,
+      "altM": 2291,
+      "gradePct": 7
+    },
+    {
+      "km": 2.72,
+      "altM": 2292,
+      "gradePct": 11
+    },
+    {
+      "km": 2.745,
+      "altM": 2297,
+      "gradePct": 15
+    },
+    {
+      "km": 2.77,
+      "altM": 2302,
+      "gradePct": 15
+    },
+    {
+      "km": 2.795,
+      "altM": 2306,
+      "gradePct": 15
+    },
+    {
+      "km": 2.82,
+      "altM": 2307,
+      "gradePct": 14
+    },
+    {
+      "km": 2.845,
+      "altM": 2312,
+      "gradePct": 11
+    },
+    {
+      "km": 2.87,
+      "altM": 2316,
+      "gradePct": 13
+    },
+    {
+      "km": 2.895,
+      "altM": 2317,
+      "gradePct": 13
+    },
+    {
+      "km": 2.92,
+      "altM": 2320,
+      "gradePct": 11
+    },
+    {
+      "km": 2.945,
+      "altM": 2325,
+      "gradePct": 11
+    },
+    {
+      "km": 2.97,
+      "altM": 2327,
+      "gradePct": 8
+    },
+    {
+      "km": 2.995,
+      "altM": 2328,
+      "gradePct": 4
+    },
+    {
+      "km": 3.019,
+      "altM": 2328,
+      "gradePct": 7
+    },
+    {
+      "km": 3.044,
+      "altM": 2329,
+      "gradePct": 12
+    },
+    {
+      "km": 3.069,
+      "altM": 2334,
+      "gradePct": 17
+    },
+    {
+      "km": 3.094,
+      "altM": 2340,
+      "gradePct": 22
+    },
+    {
+      "km": 3.119,
+      "altM": 2345,
+      "gradePct": 23
+    },
+    {
+      "km": 3.144,
+      "altM": 2351,
+      "gradePct": 17
+    },
+    {
+      "km": 3.169,
+      "altM": 2357,
+      "gradePct": 11
+    },
+    {
+      "km": 3.194,
+      "altM": 2357,
+      "gradePct": 0
+    },
+    {
+      "km": 3.219,
+      "altM": 2356,
+      "gradePct": -6
+    },
+    {
+      "km": 3.244,
+      "altM": 2351,
+      "gradePct": -3
+    },
+    {
+      "km": 3.269,
+      "altM": 2351,
+      "gradePct": 4
+    },
+    {
+      "km": 3.294,
+      "altM": 2354,
+      "gradePct": 15
+    },
+    {
+      "km": 3.319,
+      "altM": 2360,
+      "gradePct": 20
+    },
+    {
+      "km": 3.344,
+      "altM": 2366,
+      "gradePct": 22
+    },
+    {
+      "km": 3.369,
+      "altM": 2371,
+      "gradePct": 22
+    },
+    {
+      "km": 3.394,
+      "altM": 2376,
+      "gradePct": 22
+    },
+    {
+      "km": 3.419,
+      "altM": 2382,
+      "gradePct": 23
+    },
+    {
+      "km": 3.444,
+      "altM": 2388,
+      "gradePct": 23
+    },
+    {
+      "km": 3.469,
+      "altM": 2394,
+      "gradePct": 23
+    },
+    {
+      "km": 3.494,
+      "altM": 2399,
+      "gradePct": 22
+    },
+    {
+      "km": 3.519,
+      "altM": 2405,
+      "gradePct": 20
+    },
+    {
+      "km": 3.544,
+      "altM": 2410,
+      "gradePct": 21
+    },
+    {
+      "km": 3.568,
+      "altM": 2414,
+      "gradePct": 20
+    },
+    {
+      "km": 3.593,
+      "altM": 2420,
+      "gradePct": 21
+    },
+    {
+      "km": 3.618,
+      "altM": 2425,
+      "gradePct": 22
+    },
+    {
+      "km": 3.643,
+      "altM": 2431,
+      "gradePct": 21
+    },
+    {
+      "km": 3.668,
+      "altM": 2436,
+      "gradePct": 21
+    },
+    {
+      "km": 3.693,
+      "altM": 2441,
+      "gradePct": 20
+    },
+    {
+      "km": 3.718,
+      "altM": 2446,
+      "gradePct": 20
+    },
+    {
+      "km": 3.743,
+      "altM": 2451,
+      "gradePct": 21
+    },
+    {
+      "km": 3.768,
+      "altM": 2456,
+      "gradePct": 22
+    },
+    {
+      "km": 3.793,
+      "altM": 2462,
+      "gradePct": 23
+    },
+    {
+      "km": 3.818,
+      "altM": 2468,
+      "gradePct": 24
+    },
+    {
+      "km": 3.843,
+      "altM": 2474,
+      "gradePct": 23
+    },
+    {
+      "km": 3.868,
+      "altM": 2480,
+      "gradePct": 21
+    },
+    {
+      "km": 3.893,
+      "altM": 2485,
+      "gradePct": 21
+    },
+    {
+      "km": 3.918,
+      "altM": 2489,
+      "gradePct": 20
+    },
+    {
+      "km": 3.943,
+      "altM": 2495,
+      "gradePct": 15
+    },
+    {
+      "km": 3.968,
+      "altM": 2500,
+      "gradePct": 10
+    },
+    {
+      "km": 3.993,
+      "altM": 2500,
+      "gradePct": 4
+    },
+    {
+      "km": 4.018,
+      "altM": 2499,
+      "gradePct": -1
+    },
+    {
+      "km": 4.043,
+      "altM": 2499,
+      "gradePct": 2
+    },
+    {
+      "km": 4.068,
+      "altM": 2499,
+      "gradePct": 6
+    },
+    {
+      "km": 4.093,
+      "altM": 2502,
+      "gradePct": 10
+    },
+    {
+      "km": 4.117,
+      "altM": 2505,
+      "gradePct": 13
+    },
+    {
+      "km": 4.142,
+      "altM": 2509,
+      "gradePct": 15
+    },
+    {
+      "km": 4.167,
+      "altM": 2512,
+      "gradePct": 14
+    },
+    {
+      "km": 4.192,
+      "altM": 2517,
+      "gradePct": 12
+    },
+    {
+      "km": 4.217,
+      "altM": 2519,
+      "gradePct": 13
+    },
+    {
+      "km": 4.242,
+      "altM": 2521,
+      "gradePct": 9
+    },
+    {
+      "km": 4.267,
+      "altM": 2525,
+      "gradePct": 7
+    },
+    {
+      "km": 4.292,
+      "altM": 2526,
+      "gradePct": 5
+    },
+    {
+      "km": 4.317,
+      "altM": 2526,
+      "gradePct": 1
+    },
+    {
+      "km": 4.342,
+      "altM": 2526,
+      "gradePct": 4
+    },
+    {
+      "km": 4.367,
+      "altM": 2526,
+      "gradePct": 9
+    },
+    {
+      "km": 4.392,
+      "altM": 2530,
+      "gradePct": 15
+    },
+    {
+      "km": 4.417,
+      "altM": 2535,
+      "gradePct": 15
+    },
+    {
+      "km": 4.442,
+      "altM": 2541,
+      "gradePct": 15
+    },
+    {
+      "km": 4.467,
+      "altM": 2541,
+      "gradePct": 12
+    },
+    {
+      "km": 4.492,
+      "altM": 2545,
+      "gradePct": 10
+    },
+    {
+      "km": 4.517,
+      "altM": 2547,
+      "gradePct": 14
+    },
+    {
+      "km": 4.542,
+      "altM": 2551,
+      "gradePct": 14
+    },
+    {
+      "km": 4.567,
+      "altM": 2555,
+      "gradePct": 14
+    },
+    {
+      "km": 4.592,
+      "altM": 2559,
+      "gradePct": 11
+    },
+    {
+      "km": 4.617,
+      "altM": 2561,
+      "gradePct": 9
+    },
+    {
+      "km": 4.642,
+      "altM": 2562,
+      "gradePct": 6
+    },
+    {
+      "km": 4.666,
+      "altM": 2564,
+      "gradePct": 7
+    },
+    {
+      "km": 4.691,
+      "altM": 2565,
+      "gradePct": 8
+    },
+    {
+      "km": 4.716,
+      "altM": 2568,
+      "gradePct": 10
+    },
+    {
+      "km": 4.741,
+      "altM": 2570,
+      "gradePct": 11
+    },
+    {
+      "km": 4.766,
+      "altM": 2574,
+      "gradePct": 11
+    },
+    {
+      "km": 4.791,
+      "altM": 2576,
+      "gradePct": 13
+    },
+    {
+      "km": 4.816,
+      "altM": 2579,
+      "gradePct": 11
+    },
+    {
+      "km": 4.841,
+      "altM": 2583,
+      "gradePct": 11
+    },
+    {
+      "km": 4.866,
+      "altM": 2585,
+      "gradePct": 11
+    },
+    {
+      "km": 4.891,
+      "altM": 2587,
+      "gradePct": 10
+    },
+    {
+      "km": 4.916,
+      "altM": 2590,
+      "gradePct": 8
+    },
+    {
+      "km": 4.941,
+      "altM": 2593,
+      "gradePct": 4
+    },
+    {
+      "km": 4.966,
+      "altM": 2593,
+      "gradePct": -4
+    },
+    {
+      "km": 4.991,
+      "altM": 2591,
+      "gradePct": -10
+    },
+    {
+      "km": 5.016,
+      "altM": 2586,
+      "gradePct": -10
+    },
+    {
+      "km": 5.041,
+      "altM": 2583,
+      "gradePct": -7
+    },
+    {
+      "km": 5.066,
+      "altM": 2583,
+      "gradePct": 4
+    },
+    {
+      "km": 5.091,
+      "altM": 2584,
+      "gradePct": 11
+    },
+    {
+      "km": 5.116,
+      "altM": 2590,
+      "gradePct": 11
+    },
+    {
+      "km": 5.141,
+      "altM": 2594,
+      "gradePct": 7
+    },
+    {
+      "km": 5.166,
+      "altM": 2594,
+      "gradePct": 1
+    },
+    {
+      "km": 5.191,
+      "altM": 2591,
+      "gradePct": -2
+    },
+    {
+      "km": 5.215,
+      "altM": 2591,
+      "gradePct": 1
+    },
+    {
+      "km": 5.24,
+      "altM": 2592,
+      "gradePct": 5
+    },
+    {
+      "km": 5.265,
+      "altM": 2595,
+      "gradePct": 8
+    },
+    {
+      "km": 5.29,
+      "altM": 2596,
+      "gradePct": 7
+    },
+    {
+      "km": 5.315,
+      "altM": 2599,
+      "gradePct": 3
+    },
+    {
+      "km": 5.34,
+      "altM": 2599,
+      "gradePct": -3
+    },
+    {
+      "km": 5.365,
+      "altM": 2598,
+      "gradePct": -11
+    },
+    {
+      "km": 5.39,
+      "altM": 2593,
+      "gradePct": -16
+    },
+    {
+      "km": 5.415,
+      "altM": 2588,
+      "gradePct": -21
+    },
+    {
+      "km": 5.44,
+      "altM": 2583,
+      "gradePct": -17
+    },
+    {
+      "km": 5.465,
+      "altM": 2577,
+      "gradePct": -12
+    },
+    {
+      "km": 5.49,
+      "altM": 2576,
+      "gradePct": -4
+    },
+    {
+      "km": 5.515,
+      "altM": 2576,
+      "gradePct": 5
+    },
+    {
+      "km": 5.54,
+      "altM": 2579,
+      "gradePct": 10
+    },
+    {
+      "km": 5.565,
+      "altM": 2582,
+      "gradePct": 14
+    },
+    {
+      "km": 5.59,
+      "altM": 2586,
+      "gradePct": 14
+    },
+    {
+      "km": 5.615,
+      "altM": 2590,
+      "gradePct": 13
+    },
+    {
+      "km": 5.64,
+      "altM": 2593,
+      "gradePct": 11
+    },
+    {
+      "km": 5.665,
+      "altM": 2595,
+      "gradePct": 8
+    },
+    {
+      "km": 5.69,
+      "altM": 2597,
+      "gradePct": 5
+    },
+    {
+      "km": 5.715,
+      "altM": 2598,
+      "gradePct": 3
+    },
+    {
+      "km": 5.74,
+      "altM": 2598,
+      "gradePct": 1
+    },
+    {
+      "km": 5.764,
+      "altM": 2598,
+      "gradePct": -3
+    },
+    {
+      "km": 5.789,
+      "altM": 2598,
+      "gradePct": -3
+    },
+    {
+      "km": 5.814,
+      "altM": 2595,
+      "gradePct": -8
+    },
+    {
+      "km": 5.839,
+      "altM": 2595,
+      "gradePct": -14
+    },
+    {
+      "km": 5.864,
+      "altM": 2590,
+      "gradePct": -16
+    },
+    {
+      "km": 5.889,
+      "altM": 2584,
+      "gradePct": -17
+    },
+    {
+      "km": 5.914,
+      "altM": 2579,
+      "gradePct": -18
+    },
+    {
+      "km": 5.939,
+      "altM": 2578,
+      "gradePct": -18
+    },
+    {
+      "km": 5.964,
+      "altM": 2572,
+      "gradePct": -19
+    },
+    {
+      "km": 5.989,
+      "altM": 2566,
+      "gradePct": -23
+    },
+    {
+      "km": 6.014,
+      "altM": 2560,
+      "gradePct": -23
+    },
+    {
+      "km": 6.039,
+      "altM": 2555,
+      "gradePct": -23
+    },
+    {
+      "km": 6.064,
+      "altM": 2549,
+      "gradePct": -17
+    },
+    {
+      "km": 6.089,
+      "altM": 2543,
+      "gradePct": -8
+    },
+    {
+      "km": 6.114,
+      "altM": 2543,
+      "gradePct": 2
+    },
+    {
+      "km": 6.139,
+      "altM": 2547,
+      "gradePct": 10
+    },
+    {
+      "km": 6.164,
+      "altM": 2551,
+      "gradePct": 16
+    },
+    {
+      "km": 6.189,
+      "altM": 2553,
+      "gradePct": 14
+    },
+    {
+      "km": 6.214,
+      "altM": 2559,
+      "gradePct": 13
+    },
+    {
+      "km": 6.239,
+      "altM": 2561,
+      "gradePct": 16
+    },
+    {
+      "km": 6.264,
+      "altM": 2564,
+      "gradePct": 11
+    },
+    {
+      "km": 6.289,
+      "altM": 2569,
+      "gradePct": 9
+    },
+    {
+      "km": 6.313,
+      "altM": 2570,
+      "gradePct": 6
+    },
+    {
+      "km": 6.338,
+      "altM": 2570,
+      "gradePct": 3
+    },
+    {
+      "km": 6.363,
+      "altM": 2570,
+      "gradePct": 4
+    },
+    {
+      "km": 6.388,
+      "altM": 2572,
+      "gradePct": 7
+    },
+    {
+      "km": 6.413,
+      "altM": 2574,
+      "gradePct": 12
+    },
+    {
+      "km": 6.438,
+      "altM": 2577,
+      "gradePct": 12
+    },
+    {
+      "km": 6.463,
+      "altM": 2582,
+      "gradePct": 15
+    },
+    {
+      "km": 6.488,
+      "altM": 2584,
+      "gradePct": 15
+    },
+    {
+      "km": 6.513,
+      "altM": 2589,
+      "gradePct": 15
+    },
+    {
+      "km": 6.538,
+      "altM": 2592,
+      "gradePct": 13
+    },
+    {
+      "km": 6.563,
+      "altM": 2597,
+      "gradePct": 7
+    },
+    {
+      "km": 6.588,
+      "altM": 2597,
+      "gradePct": 4
+    },
+    {
+      "km": 6.613,
+      "altM": 2596,
+      "gradePct": 1
+    },
+    {
+      "km": 6.638,
+      "altM": 2596,
+      "gradePct": 5
+    },
+    {
+      "km": 6.663,
+      "altM": 2598,
+      "gradePct": 7
+    },
+    {
+      "km": 6.688,
+      "altM": 2602,
+      "gradePct": 9
+    },
+    {
+      "km": 6.713,
+      "altM": 2603,
+      "gradePct": 7
+    },
+    {
+      "km": 6.738,
+      "altM": 2605,
+      "gradePct": 2
+    },
+    {
+      "km": 6.763,
+      "altM": 2605,
+      "gradePct": 1
+    },
+    {
+      "km": 6.788,
+      "altM": 2604,
+      "gradePct": 2
+    },
+    {
+      "km": 6.813,
+      "altM": 2604,
+      "gradePct": 4
+    },
+    {
+      "km": 6.838,
+      "altM": 2607,
+      "gradePct": 5
+    },
+    {
+      "km": 6.862,
+      "altM": 2609,
+      "gradePct": 6
+    },
+    {
+      "km": 6.887,
+      "altM": 2609,
+      "gradePct": 3
+    },
+    {
+      "km": 6.912,
+      "altM": 2610,
+      "gradePct": 3
+    },
+    {
+      "km": 6.937,
+      "altM": 2610,
+      "gradePct": 5
+    },
+    {
+      "km": 6.962,
+      "altM": 2612,
+      "gradePct": 6
+    },
+    {
+      "km": 6.987,
+      "altM": 2614,
+      "gradePct": 7
+    },
+    {
+      "km": 7.012,
+      "altM": 2616,
+      "gradePct": 7
+    },
+    {
+      "km": 7.037,
+      "altM": 2617,
+      "gradePct": 6
+    },
+    {
+      "km": 7.062,
+      "altM": 2619,
+      "gradePct": 8
+    },
+    {
+      "km": 7.087,
+      "altM": 2620,
+      "gradePct": 11
+    },
+    {
+      "km": 7.112,
+      "altM": 2624,
+      "gradePct": 13
+    },
+    {
+      "km": 7.137,
+      "altM": 2628,
+      "gradePct": 16
+    },
+    {
+      "km": 7.162,
+      "altM": 2632,
+      "gradePct": 16
+    },
+    {
+      "km": 7.187,
+      "altM": 2636,
+      "gradePct": 17
+    },
+    {
+      "km": 7.212,
+      "altM": 2640,
+      "gradePct": 16
+    },
+    {
+      "km": 7.237,
+      "altM": 2645,
+      "gradePct": 17
+    },
+    {
+      "km": 7.262,
+      "altM": 2648,
+      "gradePct": 19
+    },
+    {
+      "km": 7.287,
+      "altM": 2653,
+      "gradePct": 20
+    },
+    {
+      "km": 7.312,
+      "altM": 2659,
+      "gradePct": 23
+    },
+    {
+      "km": 7.337,
+      "altM": 2665,
+      "gradePct": 23
+    },
+    {
+      "km": 7.362,
+      "altM": 2671,
+      "gradePct": 23
+    },
+    {
+      "km": 7.387,
+      "altM": 2676,
+      "gradePct": 23
+    },
+    {
+      "km": 7.411,
+      "altM": 2682,
+      "gradePct": 23
+    },
+    {
+      "km": 7.436,
+      "altM": 2688,
+      "gradePct": 24
+    },
+    {
+      "km": 7.461,
+      "altM": 2694,
+      "gradePct": 24
+    },
+    {
+      "km": 7.486,
+      "altM": 2700,
+      "gradePct": 24
+    },
+    {
+      "km": 7.511,
+      "altM": 2706,
+      "gradePct": 24
+    },
+    {
+      "km": 7.536,
+      "altM": 2712,
+      "gradePct": 24
+    },
+    {
+      "km": 7.561,
+      "altM": 2718,
+      "gradePct": 24
+    },
+    {
+      "km": 7.586,
+      "altM": 2724,
+      "gradePct": 24
+    },
+    {
+      "km": 7.611,
+      "altM": 2730,
+      "gradePct": 24
+    },
+    {
+      "km": 7.636,
+      "altM": 2736,
+      "gradePct": 24
+    },
+    {
+      "km": 7.661,
+      "altM": 2742,
+      "gradePct": 23
+    },
+    {
+      "km": 7.686,
+      "altM": 2748,
+      "gradePct": 23
+    },
+    {
+      "km": 7.711,
+      "altM": 2753,
+      "gradePct": 23
+    },
+    {
+      "km": 7.736,
+      "altM": 2759,
+      "gradePct": 20
+    },
+    {
+      "km": 7.761,
+      "altM": 2765,
+      "gradePct": 18
+    },
+    {
+      "km": 7.786,
+      "altM": 2768,
+      "gradePct": 15
+    },
+    {
+      "km": 7.811,
+      "altM": 2771,
+      "gradePct": 12
+    },
+    {
+      "km": 7.836,
+      "altM": 2774,
+      "gradePct": 14
+    },
+    {
+      "km": 7.861,
+      "altM": 2777,
+      "gradePct": 14
+    },
+    {
+      "km": 7.886,
+      "altM": 2782,
+      "gradePct": 12
+    },
+    {
+      "km": 7.911,
+      "altM": 2785,
+      "gradePct": 9
+    },
+    {
+      "km": 7.936,
+      "altM": 2786,
+      "gradePct": 5
+    },
+    {
+      "km": 7.96,
+      "altM": 2786,
+      "gradePct": 2
+    },
+    {
+      "km": 7.985,
+      "altM": 2787,
+      "gradePct": 1
+    },
+    {
+      "km": 8.01,
+      "altM": 2787,
+      "gradePct": 1
+    },
+    {
+      "km": 8.035,
+      "altM": 2787,
+      "gradePct": 1
+    },
+    {
+      "km": 8.06,
+      "altM": 2787,
+      "gradePct": 1
+    },
+    {
+      "km": 8.085,
+      "altM": 2788,
+      "gradePct": 1
+    },
+    {
+      "km": 8.11,
+      "altM": 2788,
+      "gradePct": 1
+    },
+    {
+      "km": 8.135,
+      "altM": 2788,
+      "gradePct": 0
+    },
+    {
+      "km": 8.16,
+      "altM": 2788,
+      "gradePct": 5
+    },
+    {
+      "km": 8.185,
+      "altM": 2788,
+      "gradePct": 11
+    },
+    {
+      "km": 8.21,
+      "altM": 2793,
+      "gradePct": 16
+    },
+    {
+      "km": 8.235,
+      "altM": 2799,
+      "gradePct": 22
+    },
+    {
+      "km": 8.26,
+      "altM": 2804,
+      "gradePct": 18
+    },
+    {
+      "km": 8.285,
+      "altM": 2810,
+      "gradePct": 18
+    },
+    {
+      "km": 8.31,
+      "altM": 2811,
+      "gradePct": 17
+    },
+    {
+      "km": 8.335,
+      "altM": 2817,
+      "gradePct": 17
+    },
+    {
+      "km": 8.36,
+      "altM": 2821,
+      "gradePct": 21
+    },
+    {
+      "km": 8.385,
+      "altM": 2827,
+      "gradePct": 20
+    },
+    {
+      "km": 8.41,
+      "altM": 2832,
+      "gradePct": 21
+    },
+    {
+      "km": 8.435,
+      "altM": 2837,
+      "gradePct": 21
+    },
+    {
+      "km": 8.46,
+      "altM": 2842,
+      "gradePct": 22
+    },
+    {
+      "km": 8.485,
+      "altM": 2848,
+      "gradePct": 23
+    },
+    {
+      "km": 8.509,
+      "altM": 2854,
+      "gradePct": 23
+    },
+    {
+      "km": 8.534,
+      "altM": 2860,
+      "gradePct": 23
+    },
+    {
+      "km": 8.559,
+      "altM": 2865,
+      "gradePct": 22
+    },
+    {
+      "km": 8.584,
+      "altM": 2871,
+      "gradePct": 22
+    },
+    {
+      "km": 8.609,
+      "altM": 2876,
+      "gradePct": 22
+    },
+    {
+      "km": 8.634,
+      "altM": 2882,
+      "gradePct": 20
+    },
+    {
+      "km": 8.659,
+      "altM": 2887,
+      "gradePct": 19
+    },
+    {
+      "km": 8.684,
+      "altM": 2891,
+      "gradePct": 13
+    },
+    {
+      "km": 8.709,
+      "altM": 2895,
+      "gradePct": 7
+    },
+    {
+      "km": 8.734,
+      "altM": 2895,
+      "gradePct": -1
+    },
+    {
+      "km": 8.759,
+      "altM": 2894,
+      "gradePct": -9
+    },
+    {
+      "km": 8.784,
+      "altM": 2890,
+      "gradePct": -12
+    },
+    {
+      "km": 8.809,
+      "altM": 2886,
+      "gradePct": -16
     }
   ],
   "time": {
-    "naismithMin": 173,
-    "toblerMin": 134,
+    "naismithMin": 212,
+    "toblerMin": 172,
     "calibratedMin": null,
     "rangeMin": [
-      135,
-      175
+      170,
+      210
     ]
   },
   "steepness": [
     {
       "band": "lt10",
-      "sharePct": 17.2
+      "sharePct": 31.7
     },
     {
       "band": "10to25",
-      "sharePct": 82.8
+      "sharePct": 68.3
     },
     {
       "band": "25to40",
@@ -1295,53 +1810,203 @@
   "segments": [
     {
       "fromKm": 0,
-      "toKm": 0.6,
-      "band": "10to25"
-    },
-    {
-      "fromKm": 0.6,
-      "toKm": 0.8,
+      "toKm": 0.07,
       "band": "lt10"
     },
     {
-      "fromKm": 0.8,
-      "toKm": 2.32,
+      "fromKm": 0.07,
+      "toKm": 0.12,
       "band": "10to25"
     },
     {
-      "fromKm": 2.32,
-      "toKm": 2.62,
+      "fromKm": 0.12,
+      "toKm": 0.25,
       "band": "lt10"
     },
     {
-      "fromKm": 2.62,
-      "toKm": 4.38,
+      "fromKm": 0.25,
+      "toKm": 1.57,
       "band": "10to25"
     },
     {
-      "fromKm": 4.38,
-      "toKm": 4.73,
+      "fromKm": 1.57,
+      "toKm": 1.67,
       "band": "lt10"
     },
     {
-      "fromKm": 4.73,
-      "toKm": 5.63,
+      "fromKm": 1.67,
+      "toKm": 1.75,
       "band": "10to25"
     },
     {
-      "fromKm": 5.63,
-      "toKm": 5.83,
+      "fromKm": 1.75,
+      "toKm": 1.82,
       "band": "lt10"
     },
     {
-      "fromKm": 5.83,
-      "toKm": 6.2,
+      "fromKm": 1.82,
+      "toKm": 2.57,
       "band": "10to25"
     },
     {
-      "fromKm": 6.2,
-      "toKm": 6.23,
+      "fromKm": 2.57,
+      "toKm": 2.72,
       "band": "lt10"
+    },
+    {
+      "fromKm": 2.72,
+      "toKm": 2.94,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 2.94,
+      "toKm": 3.04,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 3.04,
+      "toKm": 3.17,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 3.17,
+      "toKm": 3.29,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 3.29,
+      "toKm": 3.97,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 3.97,
+      "toKm": 4.09,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 4.09,
+      "toKm": 4.24,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 4.24,
+      "toKm": 4.37,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 4.37,
+      "toKm": 4.62,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 4.62,
+      "toKm": 4.72,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 4.72,
+      "toKm": 4.89,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 4.89,
+      "toKm": 4.99,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 4.99,
+      "toKm": 5.02,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 5.02,
+      "toKm": 5.09,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 5.09,
+      "toKm": 5.12,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 5.12,
+      "toKm": 5.37,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 5.37,
+      "toKm": 5.47,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 5.47,
+      "toKm": 5.54,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 5.54,
+      "toKm": 5.64,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 5.64,
+      "toKm": 5.81,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 5.81,
+      "toKm": 6.09,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 6.09,
+      "toKm": 6.14,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 6.14,
+      "toKm": 6.29,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 6.29,
+      "toKm": 6.41,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 6.41,
+      "toKm": 6.56,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 6.56,
+      "toKm": 7.09,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 7.09,
+      "toKm": 7.91,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 7.91,
+      "toKm": 8.19,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 8.19,
+      "toKm": 8.71,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 8.71,
+      "toKm": 8.76,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 8.76,
+      "toKm": 8.81,
+      "band": "10to25"
     }
   ],
   "exposed": [],

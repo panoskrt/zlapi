@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zlapi.invalid/schemas/springs.schema.json",
+  "title": "Springs and drinking water",
+  "description": "OSM natural=spring and amenity=drinking_water.",
+  "type": "object",
+  "required": [
+    "type",
+    "features"
+  ],
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "object",
+      "required": [
+        "el",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "el": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "position": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 19.3,
+          "maximum": 29.7
+        },
+        {
+          "type": "number",
+          "minimum": 34.7,
+          "maximum": 41.8
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Point"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/position"
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "$ref": "#/$defs/point"
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "id",
+            "names",
+            "altM",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^spring-[nwr][0-9]+$"
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            },
+            "altM": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": -100,
+              "maximum": 3000,
+              "description": "DEM altitude in metres; null until DataGen can reach the DEM (Open-Meteo quota)."
+            },
+            "kind": {
+              "enum": [
+                "spring",
+                "drinking_water"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

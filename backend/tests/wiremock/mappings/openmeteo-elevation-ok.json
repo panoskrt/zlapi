@@ -1,6 +1,6 @@
 {
   "Guid": "1d4b0c3e-0002-4000-8000-000000000002",
-  "Title": "openmeteo-elevation-ok",
+  "Title": "openmeteo-elevation-ok (synthetic: one value per requested latitude, peak near Mytikas)",
   "Priority": 10,
   "Request": {
     "Path": {
@@ -20,6 +20,8 @@
     "Headers": {
       "Content-Type": "application/json"
     },
-    "BodyAsFile": "/app/__admin/__files/openmeteo-elevation.json"
+    "Body": "{\"elevation\":[{{#each request.query.latitude}}{{#unless @first}},{{/unless}}{{Math.Max 200 (Math.Subtract 2900 (Math.Multiply 9000 (Math.Abs (Math.Subtract this 40.0857))))}}{{/each}}]}",
+    "UseTransformer": true,
+    "TransformerType": "Handlebars"
   }
 }

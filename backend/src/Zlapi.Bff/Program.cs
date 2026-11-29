@@ -93,7 +93,12 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.UseDefaultFiles();
-app.UseStaticFiles();
+// Basemap (D-07): PMTiles archives are read with HTTP range requests; glyphs are protobuf.
+var contentTypes = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+contentTypes.Mappings[".pmtiles"] = "application/vnd.pmtiles";
+contentTypes.Mappings[".pbf"] = "application/x-protobuf";
+contentTypes.Mappings[".webmanifest"] = "application/manifest+json";
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = contentTypes });
 
 app.UseBodyLimits();
 app.UseRateLimiter();

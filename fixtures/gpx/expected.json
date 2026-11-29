@@ -1,0 +1,84 @@
+{
+  "routes": [
+    {
+      "file": "olympus-prionia-mytikas.gpx",
+      "name": "Olympus: Prionia – Mytikas",
+      "distanceKm": 8.79,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 2376427 + osm paths"
+    },
+    {
+      "file": "vikos-gorge-monodendri-vikos.gpx",
+      "name": "Vikos gorge: Monodendri – Vikos",
+      "distanceKm": 11.93,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 15790847"
+    },
+    {
+      "file": "tymfi-astraka-refuge-gamila.gpx",
+      "name": "Tymfi: Astraka refuge – Gamila",
+      "distanceKm": 5.04,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 6944381"
+    },
+    {
+      "file": "taygetus-pigadia-profitis-ilias.gpx",
+      "name": "Taygetus: Pigadia – Profitis Ilias",
+      "distanceKm": 5.45,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 7391869"
+    },
+    {
+      "file": "e4-diakopto-kalavryta.gpx",
+      "name": "E4: Diakopto – Kalavryta",
+      "distanceKm": 22.44,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 2940581"
+    },
+    {
+      "file": "e4-karpenisi-krikello.gpx",
+      "name": "E4: Karpenisi – Krikello",
+      "distanceKm": 22.84,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 2376427"
+    },
+    {
+      "file": "e4-artotina-athanasios-diakos.gpx",
+      "name": "E4: Artotina – Athanasios Diakos",
+      "distanceKm": 18.42,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 2376427"
+    },
+    {
+      "file": "e4-agoriani-delfoi.gpx",
+      "name": "E4: Agoriani – Delphi",
+      "distanceKm": 17.23,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 2376427"
+    },
+    {
+      "file": "e4-paleochora-sougia.gpx",
+      "name": "E4: Paleochora – Sougia",
+      "distanceKm": 14.74,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 1920350"
+    },
+    {
+      "file": "e4-agia-roumeli-loutro.gpx",
+      "name": "E4: Agia Roumeli – Loutro",
+      "distanceKm": 13.97,
+      "ascentM": null,
+      "referenceTimeMin": null,
+      "source": "osm relation 1920350"
+    }
+  ]
+}

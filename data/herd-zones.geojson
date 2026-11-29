@@ -1,0 +1,399 @@
+{
+  "type": "FeatureCollection",
+  "provisional": true,
+  "humanGate": "H4",
+  "defaultGuidance": [
+    {
+      "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+      "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+    },
+    {
+      "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+      "en": "Walk around the flock at a wide distance; never cross through it."
+    },
+    {
+      "el": "Φωνάξτε τον βοσκό αν φαίνεται· χρησιμοποιήστε το μπατόν μόνο για να κρατήσετε απόσταση, ποτέ για να χτυπήσετε.",
+      "en": "Call out to the shepherd if one is in sight; use a trekking pole only to keep distance, never to strike."
+    }
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.45, 39.05],
+            [21.75, 39.05],
+            [21.75, 39.3],
+            [21.45, 39.3],
+            [21.45, 39.05]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "agrafa",
+        "names": {
+          "el": "Λιβάδια Αγράφων",
+          "en": "Agrafa pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Μεγάλα τσοπανόσκυλα φυλάνε τα ορεινά λιβάδια από τα τέλη της άνοιξης ως το φθινόπωρο· να τα περιμένετε κοντά σε στάνες και ποτίστρες.",
+            "en": "Large guarding dogs work the high pastures from late spring to autumn; expect them near folds and water troughs."
+          },
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [20.72, 40.28],
+            [20.95, 40.28],
+            [20.95, 40.42],
+            [20.72, 40.42],
+            [20.72, 40.28]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "grammos",
+        "names": {
+          "el": "Ορεινά λιβάδια Γράμμου",
+          "en": "Grammos high pastures"
+        },
+        "risk": "high",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Μεγάλα τσοπανόσκυλα φυλάνε τα ορεινά λιβάδια από τα τέλη της άνοιξης ως το φθινόπωρο· να τα περιμένετε κοντά σε στάνες και ποτίστρες.",
+            "en": "Large guarding dogs work the high pastures from late spring to autumn; expect them near folds and water troughs."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          },
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.0, 39.4],
+            [21.25, 39.4],
+            [21.25, 39.7],
+            [21.0, 39.7],
+            [21.0, 39.4]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lakmos-tzoumerka",
+        "names": {
+          "el": "Λιβάδια Λάκμου και Τζουμέρκων",
+          "en": "Lakmos and Tzoumerka pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          },
+          {
+            "el": "Φωνάξτε τον βοσκό αν φαίνεται· χρησιμοποιήστε το μπατόν μόνο για να κρατήσετε απόσταση, ποτέ για να χτυπήσετε.",
+            "en": "Call out to the shepherd if one is in sight; use a trekking pole only to keep distance, never to strike."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [22.2, 40.0],
+            [22.45, 40.0],
+            [22.45, 40.15],
+            [22.2, 40.15],
+            [22.2, 40.0]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "olympus-foothills",
+        "names": {
+          "el": "Λιβάδια στους πρόποδες του Ολύμπου",
+          "en": "Olympus foothill pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Κρατάτε τον δικό σας σκύλο με κοντό λουρί· μπορεί να προκαλέσει τα τσοπανόσκυλα.",
+            "en": "Keep your own dog on a short lead; it can provoke guarding dogs."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.7, 35.18],
+            [24.9, 35.18],
+            [24.9, 35.32],
+            [24.7, 35.32],
+            [24.7, 35.18]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "psiloritis",
+        "names": {
+          "el": "Βοσκοτόπια Ψηλορείτη (Νίδα)",
+          "en": "Psiloritis (Nida) pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 4,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          },
+          {
+            "el": "Μην προσφέρετε φαγητό και μην πετάτε πέτρες· δώστε χρόνο στα σκυλιά να χάσουν το ενδιαφέρον τους.",
+            "en": "Do not offer food or throw stones; give the dogs time to lose interest."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [20.85, 40.03],
+            [21.05, 40.03],
+            [21.05, 40.15],
+            [20.85, 40.15],
+            [20.85, 40.03]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "smolikas",
+        "names": {
+          "el": "Ορεινά λιβάδια Σμόλικα",
+          "en": "Smolikas high pastures"
+        },
+        "risk": "high",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Μεγάλα τσοπανόσκυλα φυλάνε τα ορεινά λιβάδια από τα τέλη της άνοιξης ως το φθινόπωρο· να τα περιμένετε κοντά σε στάνες και ποτίστρες.",
+            "en": "Large guarding dogs work the high pastures from late spring to autumn; expect them near folds and water troughs."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          },
+          {
+            "el": "Απομακρυνθείτε αργά, με το πρόσωπο προς τα σκυλιά, και κρατήστε την ομάδα μαζί.",
+            "en": "Back away slowly, facing the dogs, and keep your group together."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [20.7, 39.92],
+            [20.95, 39.92],
+            [20.95, 40.02],
+            [20.7, 40.02],
+            [20.7, 39.92]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "tymfi-zagori",
+        "names": {
+          "el": "Λιβάδια Τύμφης και Ζαγορίου",
+          "en": "Tymfi and Zagori pastures"
+        },
+        "risk": "high",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Μεγάλα τσοπανόσκυλα φυλάνε τα ορεινά λιβάδια από τα τέλη της άνοιξης ως το φθινόπωρο· να τα περιμένετε κοντά σε στάνες και ποτίστρες.",
+            "en": "Large guarding dogs work the high pastures from late spring to autumn; expect them near folds and water troughs."
+          },
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Φωνάξτε τον βοσκό αν φαίνεται· χρησιμοποιήστε το μπατόν μόνο για να κρατήσετε απόσταση, ποτέ για να χτυπήσετε.",
+            "en": "Call out to the shepherd if one is in sight; use a trekking pole only to keep distance, never to strike."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [22.05, 38.6],
+            [22.35, 38.6],
+            [22.35, 38.8],
+            [22.05, 38.8],
+            [22.05, 38.6]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vardousia-giona",
+        "names": {
+          "el": "Λιβάδια Βαρδουσίων και Γκιώνας",
+          "en": "Vardousia and Giona pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Σταματήστε, μείνετε ψύχραιμοι και μην τρέξετε· αφήστε τα σκυλιά να σας δουν και να ηρεμήσουν.",
+            "en": "Stop, stay calm and do not run; let the dogs see you and settle."
+          },
+          {
+            "el": "Κρατάτε τον δικό σας σκύλο με κοντό λουρί· μπορεί να προκαλέσει τα τσοπανόσκυλα.",
+            "en": "Keep your own dog on a short lead; it can provoke guarding dogs."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [20.95, 39.8],
+            [21.2, 39.8],
+            [21.2, 40.02],
+            [20.95, 40.02],
+            [20.95, 39.8]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vasilitsa-valia-kalda",
+        "names": {
+          "el": "Λιβάδια Βασιλίτσας και Βάλια Κάλντα",
+          "en": "Vasilitsa and Valia Kalda pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Μεγάλα τσοπανόσκυλα φυλάνε τα ορεινά λιβάδια από τα τέλη της άνοιξης ως το φθινόπωρο· να τα περιμένετε κοντά σε στάνες και ποτίστρες.",
+            "en": "Large guarding dogs work the high pastures from late spring to autumn; expect them near folds and water troughs."
+          },
+          {
+            "el": "Παρακάμψτε το κοπάδι από μεγάλη απόσταση· μην περνάτε ποτέ ανάμεσά του.",
+            "en": "Walk around the flock at a wide distance; never cross through it."
+          },
+          {
+            "el": "Μην προσφέρετε φαγητό και μην πετάτε πέτρες· δώστε χρόνο στα σκυλιά να χάσουν το ενδιαφέρον τους.",
+            "en": "Do not offer food or throw stones; give the dogs time to lose interest."
+          }
+        ]
+      }
+    }
+  ]
+}

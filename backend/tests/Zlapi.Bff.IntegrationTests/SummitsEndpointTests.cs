@@ -122,7 +122,8 @@ public sealed class SummitsEndpointTests : IDisposable
     public async Task Window_EffisFailure_FactorUnknown_Still200()
     {
         _stubs.Fail(UpstreamStubs.EffisPath);
-        await using var f = new BffFactory(stubs: _stubs);
+        // Only EFFIS should fail here: give the forecast stub headroom so a loaded test run can't time it out.
+        await using var f = new BffFactory(new Dictionary<string, string?> { ["Upstreams:OpenMeteo:TimeoutSeconds"] = "5" }, _stubs);
         using var c = f.CreateClient();
 
         using var res = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-29"), Ct);

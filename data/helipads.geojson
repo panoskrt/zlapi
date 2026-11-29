@@ -1,0 +1,5795 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.473702, 36.404771]
+      },
+      "properties": {
+        "id": "helipad-n11169548837",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.376627, 37.043033]
+      },
+      "properties": {
+        "id": "helipad-n12033130648",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.317307, 37.474954]
+      },
+      "properties": {
+        "id": "helipad-n13188369418",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.102789, 37.016097]
+      },
+      "properties": {
+        "id": "helipad-n14072695901",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.503746, 39.17274]
+      },
+      "properties": {
+        "id": "helipad-n1438520293",
+        "names": {
+          "el": "Greek Helicopters Landing Site",
+          "en": "Greek Helicopters Landing Site"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.457924, 35.156908]
+      },
+      "properties": {
+        "id": "helipad-n1471142432",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 185
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.854764, 37.934412]
+      },
+      "properties": {
+        "id": "helipad-n1581588633",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 146
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.294904, 35.303085]
+      },
+      "properties": {
+        "id": "helipad-n1625211172",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.315694, 37.471616]
+      },
+      "properties": {
+        "id": "helipad-n1753729489",
+        "names": {
+          "el": "Rocabella Mykonos Helipad",
+          "en": "Rocabella Mykonos Helipad"
+        },
+        "altM": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.266375, 38.025897]
+      },
+      "properties": {
+        "id": "helipad-n2360182612",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.79304, 37.563374]
+      },
+      "properties": {
+        "id": "helipad-n2426353206",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.176576, 35.337898]
+      },
+      "properties": {
+        "id": "helipad-n2495009059",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.19808, 37.294673]
+      },
+      "properties": {
+        "id": "helipad-n2640757656",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.302976, 38.023484]
+      },
+      "properties": {
+        "id": "helipad-n2713358242",
+        "names": {
+          "el": "Dounis",
+          "en": "Dounis"
+        },
+        "altM": 144
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.302721, 38.023353]
+      },
+      "properties": {
+        "id": "helipad-n2713358243",
+        "names": {
+          "el": "Dounis",
+          "en": "Dounis"
+        },
+        "altM": 144
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.78076, 38.926345]
+      },
+      "properties": {
+        "id": "helipad-n2803036794",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.390181, 38.828776]
+      },
+      "properties": {
+        "id": "helipad-n2969927287",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 121
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.433301, 36.68175]
+      },
+      "properties": {
+        "id": "helipad-n3401983426",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 254
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.478951, 36.390385]
+      },
+      "properties": {
+        "id": "helipad-n3897214225",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.443895, 36.384902]
+      },
+      "properties": {
+        "id": "helipad-n3897214226",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 302
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.422881, 37.675131]
+      },
+      "properties": {
+        "id": "helipad-n4109374464",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.171754, 37.92214]
+      },
+      "properties": {
+        "id": "helipad-n4132769490",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.317641, 37.638852]
+      },
+      "properties": {
+        "id": "helipad-n4963584877",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 802
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.269198, 40.861468]
+      },
+      "properties": {
+        "id": "helipad-n4993478512",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 197
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.579198, 38.116806]
+      },
+      "properties": {
+        "id": "helipad-n5056203191",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 98
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.574892, 38.470163]
+      },
+      "properties": {
+        "id": "helipad-n5062529401",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.967275, 37.951193]
+      },
+      "properties": {
+        "id": "helipad-n5583417309",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.120474, 38.661426]
+      },
+      "properties": {
+        "id": "helipad-n5831850653",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 98
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.726627, 41.17469]
+      },
+      "properties": {
+        "id": "helipad-n7415820032",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 127
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.831411, 41.264924]
+      },
+      "properties": {
+        "id": "helipad-n7416690078",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 630
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.621494, 37.848257]
+      },
+      "properties": {
+        "id": "helipad-w1002826337",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 279
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.444423, 40.032011]
+      },
+      "properties": {
+        "id": "helipad-w102254527",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.026332, 41.013591]
+      },
+      "properties": {
+        "id": "helipad-w1032402623",
+        "names": {
+          "el": "Promachi Heliport",
+          "en": "Promachi Heliport"
+        },
+        "altM": 177
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.190746, 38.672029]
+      },
+      "properties": {
+        "id": "helipad-w1056718393",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 160
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.77174, 38.072191]
+      },
+      "properties": {
+        "id": "helipad-w1057509941",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 193
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.376708, 36.684369]
+      },
+      "properties": {
+        "id": "helipad-w1067182130",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.836158, 38.069122]
+      },
+      "properties": {
+        "id": "helipad-w1079275312",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.215017, 40.31746]
+      },
+      "properties": {
+        "id": "helipad-w1085982070",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.521157, 41.563192]
+      },
+      "properties": {
+        "id": "helipad-w1089869821",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.804334, 36.743146]
+      },
+      "properties": {
+        "id": "helipad-w1099694931",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.56716, 38.398989]
+      },
+      "properties": {
+        "id": "helipad-w1108069308",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.800169, 38.097491]
+      },
+      "properties": {
+        "id": "helipad-w1110333997",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 242
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [19.911672, 39.611086]
+      },
+      "properties": {
+        "id": "helipad-w1130166235",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.066999, 39.853008]
+      },
+      "properties": {
+        "id": "helipad-w1130604126",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.075866, 39.976631]
+      },
+      "properties": {
+        "id": "helipad-w114787060",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 377
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.513497, 37.051652]
+      },
+      "properties": {
+        "id": "helipad-w1148761101",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 735
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.831042, 35.526102]
+      },
+      "properties": {
+        "id": "helipad-w1151362070",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.169957, 40.714214]
+      },
+      "properties": {
+        "id": "helipad-w1154447517",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.839383, 40.290829]
+      },
+      "properties": {
+        "id": "helipad-w116696592",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 631
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.780509, 40.292101]
+      },
+      "properties": {
+        "id": "helipad-w116729833",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 701
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.086098, 37.291493]
+      },
+      "properties": {
+        "id": "helipad-w1173961065",
+        "names": {
+          "el": "Farmakonisi Heliport",
+          "en": "Farmakonisi Heliport"
+        },
+        "altM": 42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.976314, 40.487065]
+      },
+      "properties": {
+        "id": "helipad-w1199407442",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1068
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.422513, 38.929274]
+      },
+      "properties": {
+        "id": "helipad-w1213960436",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 193
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.96952, 37.949303]
+      },
+      "properties": {
+        "id": "helipad-w1220347802",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.386895, 40.636677]
+      },
+      "properties": {
+        "id": "helipad-w1222201962",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1781
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.739647, 39.403393]
+      },
+      "properties": {
+        "id": "helipad-w1230672507",
+        "names": {
+          "el": "Ellinopyrgos Heliport",
+          "en": "Ellinopyrgos Heliport"
+        },
+        "altM": 458
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.410708, 40.109234]
+      },
+      "properties": {
+        "id": "helipad-w1232613506",
+        "names": {
+          "el": "HELLIPORT",
+          "en": "HELLIPORT"
+        },
+        "altM": 1952
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.7852, 38.92877]
+      },
+      "properties": {
+        "id": "helipad-w1233812841",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1209
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.427164, 39.294499]
+      },
+      "properties": {
+        "id": "helipad-w1233812899",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 408
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.426979, 39.296558]
+      },
+      "properties": {
+        "id": "helipad-w1233812951",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 399
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.059521, 39.683576]
+      },
+      "properties": {
+        "id": "helipad-w1234576850",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.273796, 39.696469]
+      },
+      "properties": {
+        "id": "helipad-w1234576903",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.323622, 39.726616]
+      },
+      "properties": {
+        "id": "helipad-w1234576906",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 674
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.338517, 39.78124]
+      },
+      "properties": {
+        "id": "helipad-w1234576908",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 620
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.358968, 39.913173]
+      },
+      "properties": {
+        "id": "helipad-w1234576967",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 311
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.452619, 39.91717]
+      },
+      "properties": {
+        "id": "helipad-w1234577009",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 651
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.439394, 40.062566]
+      },
+      "properties": {
+        "id": "helipad-w1234577098",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1072
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.646199, 39.866072]
+      },
+      "properties": {
+        "id": "helipad-w1234577268",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 520
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.836643, 40.392359]
+      },
+      "properties": {
+        "id": "helipad-w1234577408",
+        "names": {
+          "el": "Ελικοδρόμιο Γράμμου",
+          "en": "Elikodromio Heliport"
+        },
+        "altM": 1389
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.652885, 38.279626]
+      },
+      "properties": {
+        "id": "helipad-w1234579764",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 113
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.652878, 38.279383]
+      },
+      "properties": {
+        "id": "helipad-w1234579765",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 113
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.652848, 38.278915]
+      },
+      "properties": {
+        "id": "helipad-w1234579766",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 114
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.574427, 37.991576]
+      },
+      "properties": {
+        "id": "helipad-w1234580388",
+        "names": {
+          "el": "Heliport",
+          "en": "Heliport"
+        },
+        "altM": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.987053, 40.520482]
+      },
+      "properties": {
+        "id": "helipad-w1234580596",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.986959, 40.520197]
+      },
+      "properties": {
+        "id": "helipad-w1234580597",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.580745, 40.330058]
+      },
+      "properties": {
+        "id": "helipad-w1234580615",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.337142, 40.037427]
+      },
+      "properties": {
+        "id": "helipad-w1234580639",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1764
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.507659, 38.049007]
+      },
+      "properties": {
+        "id": "helipad-w1234585795",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.78776, 38.079432]
+      },
+      "properties": {
+        "id": "helipad-w1236300394",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 219
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.414872, 37.3241]
+      },
+      "properties": {
+        "id": "helipad-w1237950242",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.481527, 38.856858]
+      },
+      "properties": {
+        "id": "helipad-w1240237902",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.553153, 38.934776]
+      },
+      "properties": {
+        "id": "helipad-w1240237927",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 167
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.613598, 38.767563]
+      },
+      "properties": {
+        "id": "helipad-w1240237952",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.116025, 36.381421]
+      },
+      "properties": {
+        "id": "helipad-w1240729291",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 47
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.057643, 36.3447]
+      },
+      "properties": {
+        "id": "helipad-w1240729459",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 120
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.244974, 36.89789]
+      },
+      "properties": {
+        "id": "helipad-w1240729501",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.852315, 37.149986]
+      },
+      "properties": {
+        "id": "helipad-w1240729533",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 190
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.730085, 37.383409]
+      },
+      "properties": {
+        "id": "helipad-w1240729681",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.142207, 38.346183]
+      },
+      "properties": {
+        "id": "helipad-w1240729743",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.141546, 38.343232]
+      },
+      "properties": {
+        "id": "helipad-w1240729800",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.398674, 37.013902]
+      },
+      "properties": {
+        "id": "helipad-w1240820253",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 62
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.514431, 36.868115]
+      },
+      "properties": {
+        "id": "helipad-w1240830258",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 90
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.805118, 40.863601]
+      },
+      "properties": {
+        "id": "helipad-w1243404868",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 70
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.43238, 41.224532]
+      },
+      "properties": {
+        "id": "helipad-w1243404877",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 507
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.245849, 40.259886]
+      },
+      "properties": {
+        "id": "helipad-w1243707903",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 369
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.296768, 40.141151]
+      },
+      "properties": {
+        "id": "helipad-w1243707956",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 312
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.930468, 40.316809]
+      },
+      "properties": {
+        "id": "helipad-w1243707994",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.58764, 41.083713]
+      },
+      "properties": {
+        "id": "helipad-w1243708050",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.680384, 37.935475]
+      },
+      "properties": {
+        "id": "helipad-w1244191388",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.882578, 39.164114]
+      },
+      "properties": {
+        "id": "helipad-w1244626989",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.954763, 38.137207]
+      },
+      "properties": {
+        "id": "helipad-w1251291355",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 215
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.953082, 38.135396]
+      },
+      "properties": {
+        "id": "helipad-w1251291357",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 214
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.01443, 38.139446]
+      },
+      "properties": {
+        "id": "helipad-w1251291589",
+        "names": {
+          "el": "Marathon Wasser Airport",
+          "en": "Marathon Wasser Airport"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.905021, 37.869199]
+      },
+      "properties": {
+        "id": "helipad-w1251291684",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 173
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.508498, 41.353874]
+      },
+      "properties": {
+        "id": "helipad-w1258198221",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.508821, 41.353951]
+      },
+      "properties": {
+        "id": "helipad-w1258198222",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.881932, 39.294048]
+      },
+      "properties": {
+        "id": "helipad-w1264574442",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.930961, 39.376225]
+      },
+      "properties": {
+        "id": "helipad-w1264574606",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.716491, 36.938336]
+      },
+      "properties": {
+        "id": "helipad-w1279684536",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.922129, 37.884105]
+      },
+      "properties": {
+        "id": "helipad-w1288855881",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 76
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.351575, 37.431454]
+      },
+      "properties": {
+        "id": "helipad-w1293849230",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 123
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.351652, 37.431193]
+      },
+      "properties": {
+        "id": "helipad-w1293849231",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 123
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.351723, 37.430909]
+      },
+      "properties": {
+        "id": "helipad-w1293849232",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 128
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.351778, 37.430646]
+      },
+      "properties": {
+        "id": "helipad-w1293849233",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 127
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.074342, 35.584887]
+      },
+      "properties": {
+        "id": "helipad-w1316931641",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.737061, 39.880372]
+      },
+      "properties": {
+        "id": "helipad-w131879395",
+        "names": {
+          "el": "Ελικοδρόμιο Βίκος",
+          "en": "Elikodromio Vikos"
+        },
+        "altM": 1125
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.773045, 36.701824]
+      },
+      "properties": {
+        "id": "helipad-w1324971201",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.72196, 35.144869]
+      },
+      "properties": {
+        "id": "helipad-w1336055741",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.874293, 37.870032]
+      },
+      "properties": {
+        "id": "helipad-w1354611522",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 149
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875431, 37.862919]
+      },
+      "properties": {
+        "id": "helipad-w1356309534",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 152
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875358, 37.862797]
+      },
+      "properties": {
+        "id": "helipad-w1356309535",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 152
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875242, 37.862703]
+      },
+      "properties": {
+        "id": "helipad-w1356309536",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 152
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.87541, 37.863838]
+      },
+      "properties": {
+        "id": "helipad-w1356309537",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875538, 37.863782]
+      },
+      "properties": {
+        "id": "helipad-w1356309538",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875668, 37.863723]
+      },
+      "properties": {
+        "id": "helipad-w1356309539",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.8758, 37.863667]
+      },
+      "properties": {
+        "id": "helipad-w1356309540",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875298, 37.863682]
+      },
+      "properties": {
+        "id": "helipad-w1356309541",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875428, 37.863626]
+      },
+      "properties": {
+        "id": "helipad-w1356309542",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875556, 37.863568]
+      },
+      "properties": {
+        "id": "helipad-w1356309543",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875687, 37.86351]
+      },
+      "properties": {
+        "id": "helipad-w1356309544",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.426027, 36.372239]
+      },
+      "properties": {
+        "id": "helipad-w1356408451",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 173
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.387802, 39.612422]
+      },
+      "properties": {
+        "id": "helipad-w136315963",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 101
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.536464, 38.369637]
+      },
+      "properties": {
+        "id": "helipad-w1374566127",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 210
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.330979, 38.29776]
+      },
+      "properties": {
+        "id": "helipad-w1433503614",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 324
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.334596, 38.298942]
+      },
+      "properties": {
+        "id": "helipad-w1433503618",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 319
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.601189, 36.936057]
+      },
+      "properties": {
+        "id": "helipad-w144133526",
+        "names": {
+          "el": "Ano Koufonisi Heliport",
+          "en": "Ano Koufonisi Heliport"
+        },
+        "altM": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.417529, 37.628506]
+      },
+      "properties": {
+        "id": "helipad-w1444722176",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 734
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.354767, 36.444747]
+      },
+      "properties": {
+        "id": "helipad-w1445210667",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.596245, 40.808206]
+      },
+      "properties": {
+        "id": "helipad-w1454963195",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 708
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.124689, 38.029505]
+      },
+      "properties": {
+        "id": "helipad-w1466597424",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 942
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.579324, 38.553514]
+      },
+      "properties": {
+        "id": "helipad-w1467641568",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1744
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.873665, 37.87024]
+      },
+      "properties": {
+        "id": "helipad-w1500239860",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 155
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.873789, 37.87037]
+      },
+      "properties": {
+        "id": "helipad-w1500239861",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 155
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.873861, 37.870087]
+      },
+      "properties": {
+        "id": "helipad-w1500239862",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 155
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.873284, 37.870421]
+      },
+      "properties": {
+        "id": "helipad-w1500239863",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 157
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.873219, 37.870677]
+      },
+      "properties": {
+        "id": "helipad-w1500239864",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 157
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.325412, 37.418832]
+      },
+      "properties": {
+        "id": "helipad-w1545317629",
+        "names": {
+          "el": "Santa Marina Helipad",
+          "en": "Santa Marina Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.878415, 39.150478]
+      },
+      "properties": {
+        "id": "helipad-w1545318306",
+        "names": {
+          "el": "Alonnisos Heliport",
+          "en": "Alonnisos Heliport"
+        },
+        "altM": 45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.882451, 37.832177]
+      },
+      "properties": {
+        "id": "helipad-w1545319712",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 113
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.087594, 34.859993]
+      },
+      "properties": {
+        "id": "helipad-w1545324062",
+        "names": {
+          "el": "Gavdos Helistrip",
+          "en": "Gavdos Helistrip"
+        },
+        "altM": 103
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.174274, 36.397892]
+      },
+      "properties": {
+        "id": "helipad-w1545324538",
+        "names": {
+          "el": "Don Mansion Private Helipad",
+          "en": "Don Mansion Private Helipad"
+        },
+        "altM": 75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.72821, 39.093352]
+      },
+      "properties": {
+        "id": "helipad-w1545324769",
+        "names": {
+          "el": "Skopelos Heliport",
+          "en": "Skopelos Heliport"
+        },
+        "altM": 219
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.772734, 36.356424]
+      },
+      "properties": {
+        "id": "helipad-w1545327943",
+        "names": {
+          "el": "Anafi Heliport",
+          "en": "Anafi Heliport"
+        },
+        "altM": 291
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.724433, 35.294823]
+      },
+      "properties": {
+        "id": "helipad-w1545487141",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 69
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.405347, 37.441625]
+      },
+      "properties": {
+        "id": "helipad-w1545487873",
+        "names": {
+          "el": "Opuntia Heliport",
+          "en": "Opuntia Heliport"
+        },
+        "altM": 93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.405178, 37.441798]
+      },
+      "properties": {
+        "id": "helipad-w1545487874",
+        "names": {
+          "el": "Opuntia Heliport",
+          "en": "Opuntia Heliport"
+        },
+        "altM": 93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.405385, 37.442007]
+      },
+      "properties": {
+        "id": "helipad-w1545487875",
+        "names": {
+          "el": "Opuntia Heliport",
+          "en": "Opuntia Heliport"
+        },
+        "altM": 93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.380461, 37.964092]
+      },
+      "properties": {
+        "id": "helipad-w1545488071",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.950747, 38.13994]
+      },
+      "properties": {
+        "id": "helipad-w1545488941",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 210
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.950621, 38.139705]
+      },
+      "properties": {
+        "id": "helipad-w1545488942",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 210
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.9509, 38.140186]
+      },
+      "properties": {
+        "id": "helipad-w1545488943",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951071, 38.140445]
+      },
+      "properties": {
+        "id": "helipad-w1545488944",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.95125, 38.140706]
+      },
+      "properties": {
+        "id": "helipad-w1545488945",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951135, 38.139509]
+      },
+      "properties": {
+        "id": "helipad-w1545488946",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951263, 38.139745]
+      },
+      "properties": {
+        "id": "helipad-w1545488947",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951423, 38.13999]
+      },
+      "properties": {
+        "id": "helipad-w1545488948",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951597, 38.140254]
+      },
+      "properties": {
+        "id": "helipad-w1545488949",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951762, 38.140506]
+      },
+      "properties": {
+        "id": "helipad-w1545488950",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951557, 38.1412]
+      },
+      "properties": {
+        "id": "helipad-w1545488951",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.952228, 38.141256]
+      },
+      "properties": {
+        "id": "helipad-w1545488952",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.95208, 38.141005]
+      },
+      "properties": {
+        "id": "helipad-w1545488953",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.952375, 38.141512]
+      },
+      "properties": {
+        "id": "helipad-w1545488954",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951707, 38.141446]
+      },
+      "properties": {
+        "id": "helipad-w1545488955",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.951848, 38.141693]
+      },
+      "properties": {
+        "id": "helipad-w1545488956",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 218
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.950758, 38.138146]
+      },
+      "properties": {
+        "id": "helipad-w1545488957",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 210
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.952236, 38.137244]
+      },
+      "properties": {
+        "id": "helipad-w1545488958",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.566982, 40.072318]
+      },
+      "properties": {
+        "id": "helipad-w1545499071",
+        "names": {
+          "el": "Leptokarya Military Heliport",
+          "en": "Leptokarya Military Heliport"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.679503, 37.934191]
+      },
+      "properties": {
+        "id": "helipad-w1545499198",
+        "names": {
+          "el": "Ελικοδρόμιο Μαρίνας Φλοίσβου ,Heliport",
+          "en": "Elikodromio Marinas Floisvou ,Heliport"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.318783, 37.623078]
+      },
+      "properties": {
+        "id": "helipad-w1545499922",
+        "names": {
+          "el": "Kea Heliport",
+          "en": "Kea Heliport"
+        },
+        "altM": 361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.571583, 37.304243]
+      },
+      "properties": {
+        "id": "helipad-w1545501107",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.651865, 37.004316]
+      },
+      "properties": {
+        "id": "helipad-w1545502416",
+        "names": {
+          "el": "Costa Navarino Heliport",
+          "en": "Costa Navarino Heliport"
+        },
+        "altM": 48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.421197, 35.305692]
+      },
+      "properties": {
+        "id": "helipad-w1545502970",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.841621, 39.623046]
+      },
+      "properties": {
+        "id": "helipad-w1545504352",
+        "names": {
+          "el": "Ελικοδρόμιο ΠΓΝΙ",
+          "en": "University General Hospital of Ioannina Heliport"
+        },
+        "altM": 498
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.358814, 37.478109]
+      },
+      "properties": {
+        "id": "helipad-w1545504576",
+        "names": {
+          "el": "Panoramyk Heliport",
+          "en": "Panoramyk Heliport"
+        },
+        "altM": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.517202, 39.455272]
+      },
+      "properties": {
+        "id": "helipad-w1545506172",
+        "names": {
+          "el": "Ελικοδρόμιο Παραμυθιάς",
+          "en": "Elikodromio Paramythias"
+        },
+        "altM": 238
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.430565, 40.804292]
+      },
+      "properties": {
+        "id": "helipad-w1545506855",
+        "names": {
+          "el": "Ελικοδρόμιο Φλώρινας",
+          "en": "Florina Heliport"
+        },
+        "altM": 618
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.819419, 38.104244]
+      },
+      "properties": {
+        "id": "helipad-w1545507014",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 274
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.623347, 38.058712]
+      },
+      "properties": {
+        "id": "helipad-w1545507825",
+        "names": {
+          "el": "Air Lift S.A. Heliport",
+          "en": "Air Lift S.A. Heliport"
+        },
+        "altM": 49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.785223, 38.91248]
+      },
+      "properties": {
+        "id": "helipad-w1545507992",
+        "names": {
+          "el": "Ελικοδρόμιο Καρπενησίου",
+          "en": "Karpenissi Heliport"
+        },
+        "altM": 981
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.69729, 37.942495]
+      },
+      "properties": {
+        "id": "helipad-w1553727591",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.948536, 37.422605]
+      },
+      "properties": {
+        "id": "helipad-w1570063138",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.190532, 36.418001]
+      },
+      "properties": {
+        "id": "helipad-w157300261",
+        "names": {
+          "el": "Rhodes Hospital Heliport",
+          "en": "Rhodes Hospital Heliport"
+        },
+        "altM": 104
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.009412, 37.806017]
+      },
+      "properties": {
+        "id": "helipad-w1575481056",
+        "names": {
+          "el": "hoper Helipad",
+          "en": "hoper Helipad"
+        },
+        "altM": 133
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.966595, 40.673921]
+      },
+      "properties": {
+        "id": "helipad-w161573108",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 128
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.797795, 38.294017]
+      },
+      "properties": {
+        "id": "helipad-w164239044",
+        "names": {
+          "el": "General University Hospital of Patras Heliport",
+          "en": "General University Hospital of Patras Heliport"
+        },
+        "altM": 61
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.77033, 36.707198]
+      },
+      "properties": {
+        "id": "helipad-w173762845",
+        "names": {
+          "el": "Helicopter Landing Pad",
+          "en": "Helicopter Landing Pad"
+        },
+        "altM": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.585317, 41.089546]
+      },
+      "properties": {
+        "id": "helipad-w183363176",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.962375, 40.677125]
+      },
+      "properties": {
+        "id": "helipad-w18929227",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 108
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.948634, 37.836568]
+      },
+      "properties": {
+        "id": "helipad-w199813446",
+        "names": {
+          "el": "Andros Heliport",
+          "en": "Andros Heliport"
+        },
+        "altM": 55
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.457484, 37.505844]
+      },
+      "properties": {
+        "id": "helipad-w203784703",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.879719, 37.387741]
+      },
+      "properties": {
+        "id": "helipad-w216120238",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.880167, 37.387617]
+      },
+      "properties": {
+        "id": "helipad-w216120239",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.384987, 35.323159]
+      },
+      "properties": {
+        "id": "helipad-w218725922",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.682497, 38.424656]
+      },
+      "properties": {
+        "id": "helipad-w227139412",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 466
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [29.632566, 36.110306]
+      },
+      "properties": {
+        "id": "helipad-w227770751",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 94
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.799709, 40.076708]
+      },
+      "properties": {
+        "id": "helipad-w229476884",
+        "names": {
+          "el": "Porto Carras",
+          "en": "Porto Carras"
+        },
+        "altM": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.062155, 36.117722]
+      },
+      "properties": {
+        "id": "helipad-w232390999",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.368298, 37.983511]
+      },
+      "properties": {
+        "id": "helipad-w239206438",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.37055, 37.983764]
+      },
+      "properties": {
+        "id": "helipad-w239206512",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.082786, 35.30501]
+      },
+      "properties": {
+        "id": "helipad-w24062933",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 109
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.903448, 37.946681]
+      },
+      "properties": {
+        "id": "helipad-w247358713",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 102
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.888346, 39.366903]
+      },
+      "properties": {
+        "id": "helipad-w251099673",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.266908, 39.870849]
+      },
+      "properties": {
+        "id": "helipad-w254303046",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.028147, 41.268393]
+      },
+      "properties": {
+        "id": "helipad-w263471390",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 189
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.824354, 38.065302]
+      },
+      "properties": {
+        "id": "helipad-w263521274",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 323
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.851286, 38.199005]
+      },
+      "properties": {
+        "id": "helipad-w264232106",
+        "names": {
+          "el": "Condor Nest Heliport",
+          "en": "Condor Nest Heliport"
+        },
+        "altM": 291
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.85157, 38.198666]
+      },
+      "properties": {
+        "id": "helipad-w264232109",
+        "names": {
+          "el": "Condor Nest Heliport",
+          "en": "Condor Nest Heliport"
+        },
+        "altM": 291
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.183405, 37.529441]
+      },
+      "properties": {
+        "id": "helipad-w264234982",
+        "names": {
+          "el": "Tinos Heliport",
+          "en": "Tinos Heliport"
+        },
+        "altM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.163878, 37.245786]
+      },
+      "properties": {
+        "id": "helipad-w265697371",
+        "names": {
+          "el": "Σπέτσες",
+          "en": "Spetses"
+        },
+        "altM": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.875113, 37.862957]
+      },
+      "properties": {
+        "id": "helipad-w265705029",
+        "names": {
+          "el": "Koropi Heliport",
+          "en": "Koropi Heliport"
+        },
+        "altM": 152
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.808465, 38.063244]
+      },
+      "properties": {
+        "id": "helipad-w265710561",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 268
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.669835, 37.938999]
+      },
+      "properties": {
+        "id": "helipad-w265713911",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.622497, 37.934121]
+      },
+      "properties": {
+        "id": "helipad-w265714223",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.693098, 37.986661]
+      },
+      "properties": {
+        "id": "helipad-w265715123",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.768755, 37.804048]
+      },
+      "properties": {
+        "id": "helipad-w265716046",
+        "names": {
+          "el": "Αστέρας",
+          "en": "Asteras"
+        },
+        "altM": 30
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.391744, 38.000793]
+      },
+      "properties": {
+        "id": "helipad-w265717748",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.303793, 38.023972]
+      },
+      "properties": {
+        "id": "helipad-w265720496",
+        "names": {
+          "el": "Dounis",
+          "en": "Dounis"
+        },
+        "altM": 141
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.430987, 37.428031]
+      },
+      "properties": {
+        "id": "helipad-w265870948",
+        "names": {
+          "el": "Ελικοδρόμιο Κύθνου",
+          "en": "Elikodromio Kythnou"
+        },
+        "altM": 129
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.481986, 37.571523]
+      },
+      "properties": {
+        "id": "helipad-w265870949",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.547462, 37.33535]
+      },
+      "properties": {
+        "id": "helipad-w265870950",
+        "names": {
+          "el": "Patmos Municipal Heliport",
+          "en": "Patmos Municipal Heliport"
+        },
+        "altM": 73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.512434, 40.47238]
+      },
+      "properties": {
+        "id": "helipad-w265870951",
+        "names": {
+          "el": "Ελικοδρόμιο Σαμοθράκης",
+          "en": "Elikodromio Samothrakis"
+        },
+        "altM": 151
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.485655, 37.160808]
+      },
+      "properties": {
+        "id": "helipad-w265925371",
+        "names": {
+          "el": "Ελικοδρόμιο Σέριφου",
+          "en": "Elikodromio Serifou"
+        },
+        "altM": 458
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.695296, 38.33671]
+      },
+      "properties": {
+        "id": "helipad-w266673083",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.265712, 37.093849]
+      },
+      "properties": {
+        "id": "helipad-w271733609",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.185947, 35.738935]
+      },
+      "properties": {
+        "id": "helipad-w273492943",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 343
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.721799, 38.175356]
+      },
+      "properties": {
+        "id": "helipad-w273610740",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1312
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.852762, 38.131274]
+      },
+      "properties": {
+        "id": "helipad-w275128448",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 331
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.854493, 38.131297]
+      },
+      "properties": {
+        "id": "helipad-w275128464",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 336
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.846475, 38.144771]
+      },
+      "properties": {
+        "id": "helipad-w275302457",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 378
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.062907, 38.190704]
+      },
+      "properties": {
+        "id": "helipad-w278218712",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.134667, 38.657332]
+      },
+      "properties": {
+        "id": "helipad-w281574030",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 220
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.289313, 35.875047]
+      },
+      "properties": {
+        "id": "helipad-w282580371",
+        "names": {
+          "el": "Ελικοδρόμιο Αντικυθήρων",
+          "en": "Elikodromio Antikythiron"
+        },
+        "altM": 86
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.749092, 38.695642]
+      },
+      "properties": {
+        "id": "helipad-w286212701",
+        "names": {
+          "el": "Ελικοδρόμιο Σκορπιού",
+          "en": "Skorpios Heliport"
+        },
+        "altM": 74
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.201926, 36.389948]
+      },
+      "properties": {
+        "id": "helipad-w287012036",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 80
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.055871, 40.358717]
+      },
+      "properties": {
+        "id": "helipad-w293403850",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 74
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.018125, 35.47947]
+      },
+      "properties": {
+        "id": "helipad-w295131241",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.569595, 36.778915]
+      },
+      "properties": {
+        "id": "helipad-w303065707",
+        "names": {
+          "el": "Heliport Kimolos",
+          "en": "Heliport Kimolos"
+        },
+        "altM": 51
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [19.420544, 39.86069]
+      },
+      "properties": {
+        "id": "helipad-w305884976",
+        "names": {
+          "el": "Ελικοδρόμιο Οθωνών",
+          "en": "Othoni Heliport"
+        },
+        "altM": 124
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.147713, 35.058153]
+      },
+      "properties": {
+        "id": "helipad-w306542817",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 601
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.184439, 39.204651]
+      },
+      "properties": {
+        "id": "helipad-w308848209",
+        "names": {
+          "el": "Ελικοδρόμιο Παξών",
+          "en": "Heliport Paxos"
+        },
+        "altM": 57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.728908, 35.249781]
+      },
+      "properties": {
+        "id": "helipad-w310149771",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.24624, 39.195523]
+      },
+      "properties": {
+        "id": "helipad-w311898869",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 393
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.405517, 39.630826]
+      },
+      "properties": {
+        "id": "helipad-w31658636",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 78
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.902554, 37.374448]
+      },
+      "properties": {
+        "id": "helipad-w317741150",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.198432, 37.305039]
+      },
+      "properties": {
+        "id": "helipad-w319245133",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.919164, 36.621139]
+      },
+      "properties": {
+        "id": "helipad-w320220344",
+        "names": {
+          "el": "Folegandros Heliport",
+          "en": "Folegandros Heliport"
+        },
+        "altM": 280
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.878915, 37.375273]
+      },
+      "properties": {
+        "id": "helipad-w320562712",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.45043, 35.366174]
+      },
+      "properties": {
+        "id": "helipad-w324947603",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.955361, 37.946791]
+      },
+      "properties": {
+        "id": "helipad-w326794851",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.179141, 37.219515]
+      },
+      "properties": {
+        "id": "helipad-w329137791",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.656895, 38.018364]
+      },
+      "properties": {
+        "id": "helipad-w329609515",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 142
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.806305, 37.194669]
+      },
+      "properties": {
+        "id": "helipad-w353054777",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.381308, 40.171519]
+      },
+      "properties": {
+        "id": "helipad-w353962206",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 164
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.164214, 36.861211]
+      },
+      "properties": {
+        "id": "helipad-w377294797",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 59
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.962808, 35.229327]
+      },
+      "properties": {
+        "id": "helipad-w378274008",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.956424, 37.757499]
+      },
+      "properties": {
+        "id": "helipad-w379012904",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.655835, 37.001215]
+      },
+      "properties": {
+        "id": "helipad-w384157732",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 46
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.429602, 39.831653]
+      },
+      "properties": {
+        "id": "helipad-w399555458",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 631
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.89374, 36.831863]
+      },
+      "properties": {
+        "id": "helipad-w401642938",
+        "names": {
+          "el": "Amorgos Heliport",
+          "en": "Amorgos Heliport"
+        },
+        "altM": 300
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.244098, 38.523654]
+      },
+      "properties": {
+        "id": "helipad-w401797589",
+        "names": {
+          "el": "Ελικοδρόμιο Οινούσας",
+          "en": "Elikodromio Oinousas"
+        },
+        "altM": 82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.556044, 41.12639]
+      },
+      "properties": {
+        "id": "helipad-w403429506",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.53185, 37.966831]
+      },
+      "properties": {
+        "id": "helipad-w404359481",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.88738, 37.775917]
+      },
+      "properties": {
+        "id": "helipad-w405111022",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.99848, 36.891899]
+      },
+      "properties": {
+        "id": "helipad-w405119821",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 415
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.34264, 36.433701]
+      },
+      "properties": {
+        "id": "helipad-w413981479",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 155
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.806744, 36.269701]
+      },
+      "properties": {
+        "id": "helipad-w422084784",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 44
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.091885, 35.50886]
+      },
+      "properties": {
+        "id": "helipad-w422888402",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.845353, 38.110662]
+      },
+      "properties": {
+        "id": "helipad-w425480034",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 369
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.087011, 35.485409]
+      },
+      "properties": {
+        "id": "helipad-w425633839",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.84742, 37.89083]
+      },
+      "properties": {
+        "id": "helipad-w425931098",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 283
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.280743, 41.122043]
+      },
+      "properties": {
+        "id": "helipad-w430277390",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 81
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.281388, 41.121541]
+      },
+      "properties": {
+        "id": "helipad-w430277391",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.355885, 41.704599]
+      },
+      "properties": {
+        "id": "helipad-w430282893",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.234176, 41.040838]
+      },
+      "properties": {
+        "id": "helipad-w430286056",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.117952, 37.405944]
+      },
+      "properties": {
+        "id": "helipad-w430356584",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.841247, 38.004782]
+      },
+      "properties": {
+        "id": "helipad-w436594911",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 364
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.85883, 38.199103]
+      },
+      "properties": {
+        "id": "helipad-w436813614",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 273
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.175607, 36.921228]
+      },
+      "properties": {
+        "id": "helipad-w443167537",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.173841, 36.9209]
+      },
+      "properties": {
+        "id": "helipad-w443167543",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.878313, 37.876495]
+      },
+      "properties": {
+        "id": "helipad-w444601522",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.878122, 37.876654]
+      },
+      "properties": {
+        "id": "helipad-w444601523",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.878073, 37.876479]
+      },
+      "properties": {
+        "id": "helipad-w444601524",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.540289, 38.05546]
+      },
+      "properties": {
+        "id": "helipad-w446408446",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.815558, 37.842761]
+      },
+      "properties": {
+        "id": "helipad-w455322822",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.417273, 37.994002]
+      },
+      "properties": {
+        "id": "helipad-w467617440",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.417241, 37.993607]
+      },
+      "properties": {
+        "id": "helipad-w467617851",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.778067, 37.952785]
+      },
+      "properties": {
+        "id": "helipad-w474022541",
+        "names": {
+          "el": "Ελικοδρόμιο Σακέτα",
+          "en": "Saketa Heliport"
+        },
+        "altM": 259
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.012579, 37.659301]
+      },
+      "properties": {
+        "id": "helipad-w474548032",
+        "names": {
+          "el": "Grecotel Cape Sounio Heliport",
+          "en": "Grecotel Cape Sounio Heliport"
+        },
+        "altM": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.798926, 37.094365]
+      },
+      "properties": {
+        "id": "helipad-w479268415",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.518609, 36.866914]
+      },
+      "properties": {
+        "id": "helipad-w480084570",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.472871, 36.862758]
+      },
+      "properties": {
+        "id": "helipad-w487382504",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 47
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.736063, 38.154985]
+      },
+      "properties": {
+        "id": "helipad-w491472950",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1066
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.405578, 39.631695]
+      },
+      "properties": {
+        "id": "helipad-w493016927",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.405191, 39.631738]
+      },
+      "properties": {
+        "id": "helipad-w493016928",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.404932, 39.631777]
+      },
+      "properties": {
+        "id": "helipad-w493016929",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.730167, 36.958521]
+      },
+      "properties": {
+        "id": "helipad-w494829633",
+        "names": {
+          "el": "Ελικοδρόμιο Σίφνου",
+          "en": "Sifnos Heliport"
+        },
+        "altM": 212
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.859813, 41.000058]
+      },
+      "properties": {
+        "id": "helipad-w495195047",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 265
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.431424, 40.981868]
+      },
+      "properties": {
+        "id": "helipad-w495213207",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.07692, 37.391139]
+      },
+      "properties": {
+        "id": "helipad-w495357079",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.877218, 41.134801]
+      },
+      "properties": {
+        "id": "helipad-w495666112",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 125
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.84446, 41.078283]
+      },
+      "properties": {
+        "id": "helipad-w495667292",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 50
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.566399, 38.543122]
+      },
+      "properties": {
+        "id": "helipad-w497201873",
+        "names": {
+          "el": "Ελικοδρόμιο Ψαρών",
+          "en": "Elikodromio Psaron"
+        },
+        "altM": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.859449, 41.304523]
+      },
+      "properties": {
+        "id": "helipad-w501046996",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 567
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.777161, 37.292024]
+      },
+      "properties": {
+        "id": "helipad-w502576498",
+        "names": {
+          "el": "Ελικοδρόμιο Λειψών",
+          "en": "Leipsoi HeliPad"
+        },
+        "altM": 53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.730103, 37.383374]
+      },
+      "properties": {
+        "id": "helipad-w502702994",
+        "names": {
+          "el": "Ελικοδρόμιο Αρκών",
+          "en": "Elikodromio Arkon"
+        },
+        "altM": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.976297, 37.460502]
+      },
+      "properties": {
+        "id": "helipad-w502731236",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.076735, 37.032461]
+      },
+      "properties": {
+        "id": "helipad-w502851453",
+        "names": {
+          "el": "Antiparos Heliport",
+          "en": "Antiparos Heliport"
+        },
+        "altM": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.131563, 36.60384]
+      },
+      "properties": {
+        "id": "helipad-w503196746",
+        "names": {
+          "el": "Ελικοδρόμιο Νίσυρου",
+          "en": "Nisyros Heliport"
+        },
+        "altM": 91
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.764626, 40.371804]
+      },
+      "properties": {
+        "id": "helipad-w503395177",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 739
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.130831, 36.699824]
+      },
+      "properties": {
+        "id": "helipad-w504241396",
+        "names": {
+          "el": "Sikinos Heliport",
+          "en": "Sikinos Heliport"
+        },
+        "altM": 300
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.35402, 36.448693]
+      },
+      "properties": {
+        "id": "helipad-w505286099",
+        "names": {
+          "el": "Ελικοδρόμιο Τήλου",
+          "en": "Elikodromio Tilou"
+        },
+        "altM": 54
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.413548, 36.360429]
+      },
+      "properties": {
+        "id": "helipad-w507621748",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 86
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.342022, 40.856351]
+      },
+      "properties": {
+        "id": "helipad-w510305071",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 172
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.835513, 36.61908]
+      },
+      "properties": {
+        "id": "helipad-w511480684",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 46
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.095284, 37.626102]
+      },
+      "properties": {
+        "id": "helipad-w516187115",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 90
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.390879, 36.461037]
+      },
+      "properties": {
+        "id": "helipad-w531917248",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 148
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.847112, 39.708296]
+      },
+      "properties": {
+        "id": "helipad-w534614242",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 488
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.419354, 41.351423]
+      },
+      "properties": {
+        "id": "helipad-w536294608",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 81
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.257037, 38.376659]
+      },
+      "properties": {
+        "id": "helipad-w542078387",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 108
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.439831, 40.08887]
+      },
+      "properties": {
+        "id": "helipad-w544953652",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 535
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.618211, 37.664032]
+      },
+      "properties": {
+        "id": "helipad-w548377718",
+        "names": {
+          "el": "Ελικοδρόμιο Πλάτανος Ηλείας",
+          "en": "Elikodromio Platanos Ileias"
+        },
+        "altM": 119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.527952, 41.086007]
+      },
+      "properties": {
+        "id": "helipad-w553213513",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Elikodromio"
+        },
+        "altM": 55
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.088587, 37.458069]
+      },
+      "properties": {
+        "id": "helipad-w554287431",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 52
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.849166, 36.554036]
+      },
+      "properties": {
+        "id": "helipad-w555519265",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.61088, 36.21741]
+      },
+      "properties": {
+        "id": "helipad-w555806899",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 58
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [27.091554, 37.057235]
+      },
+      "properties": {
+        "id": "helipad-w560802537",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.817059, 37.573163]
+      },
+      "properties": {
+        "id": "helipad-w574740079",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.575293, 41.008629]
+      },
+      "properties": {
+        "id": "helipad-w584777840",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 92
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.271749, 36.717609]
+      },
+      "properties": {
+        "id": "helipad-w586944451",
+        "names": {
+          "el": "Ios Heliport",
+          "en": "Ios Heliport"
+        },
+        "altM": 57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.558838, 37.763522]
+      },
+      "properties": {
+        "id": "helipad-w589438846",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [19.52121, 39.764366]
+      },
+      "properties": {
+        "id": "helipad-w590543417",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.933389, 38.233153]
+      },
+      "properties": {
+        "id": "helipad-w594354435",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 550
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.36444, 37.517559]
+      },
+      "properties": {
+        "id": "helipad-w594829197",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 684
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.112011, 40.592845]
+      },
+      "properties": {
+        "id": "helipad-w601510822",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 994
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.137132, 37.23566]
+      },
+      "properties": {
+        "id": "helipad-w603420721",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.138872, 37.30868]
+      },
+      "properties": {
+        "id": "helipad-w603441788",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.331532, 37.411778]
+      },
+      "properties": {
+        "id": "helipad-w605575003",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [29.57734, 36.141855]
+      },
+      "properties": {
+        "id": "helipad-w607700834",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 150
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.561769, 38.038637]
+      },
+      "properties": {
+        "id": "helipad-w624410234",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.240783, 39.92579]
+      },
+      "properties": {
+        "id": "helipad-w629227697",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.43555, 39.658839]
+      },
+      "properties": {
+        "id": "helipad-w630022294",
+        "names": {
+          "el": "Ελικοδρόμιο Κεραμίτσας",
+          "en": "Elikodromio Keramitsas"
+        },
+        "altM": 563
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.424733, 39.753048]
+      },
+      "properties": {
+        "id": "helipad-w638615305",
+        "names": {
+          "el": "Ελικοδρόμιο Λιά",
+          "en": "Elikodromio Lia"
+        },
+        "altM": 721
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.006031, 36.267081]
+      },
+      "properties": {
+        "id": "helipad-w659504922",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 632
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.539384, 36.753082]
+      },
+      "properties": {
+        "id": "helipad-w659707203",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 76
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.529031, 38.447751]
+      },
+      "properties": {
+        "id": "helipad-w659823212",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 265
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.157069, 41.157225]
+      },
+      "properties": {
+        "id": "helipad-w666125444",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 141
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [20.708076, 37.920548]
+      },
+      "properties": {
+        "id": "helipad-w667533662",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.00947, 40.528917]
+      },
+      "properties": {
+        "id": "helipad-w675577559",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.278885, 36.730973]
+      },
+      "properties": {
+        "id": "helipad-w694980436",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.909925, 39.923726]
+      },
+      "properties": {
+        "id": "helipad-w701692142",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 924
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.909903, 39.923904]
+      },
+      "properties": {
+        "id": "helipad-w701692143",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 924
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [24.991779, 39.541427]
+      },
+      "properties": {
+        "id": "helipad-w702560385",
+        "names": {
+          "el": "Agios Efstratios Heliport",
+          "en": "Agios Efstratios Heliport"
+        },
+        "altM": 46
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.45624, 37.494607]
+      },
+      "properties": {
+        "id": "helipad-w716743929",
+        "names": {
+          "el": "Galata Helipad",
+          "en": "Galata Helipad"
+        },
+        "altM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.654677, 40.544759]
+      },
+      "properties": {
+        "id": "helipad-w731931539",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 696
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.221667, 39.90832]
+      },
+      "properties": {
+        "id": "helipad-w738694449",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [22.87182, 39.164338]
+      },
+      "properties": {
+        "id": "helipad-w757041389",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.9651, 37.950947]
+      },
+      "properties": {
+        "id": "helipad-w759453280",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 86
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.80454, 37.188667]
+      },
+      "properties": {
+        "id": "helipad-w765856720",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.168971, 37.309569]
+      },
+      "properties": {
+        "id": "helipad-w782398086",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.169079, 37.309722]
+      },
+      "properties": {
+        "id": "helipad-w782398087",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.168969, 37.309895]
+      },
+      "properties": {
+        "id": "helipad-w782398088",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.528449, 39.105314]
+      },
+      "properties": {
+        "id": "helipad-w784414271",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 173
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.097591, 38.481701]
+      },
+      "properties": {
+        "id": "helipad-w808843971",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.435455, 38.379167]
+      },
+      "properties": {
+        "id": "helipad-w813826931",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.436288, 38.378922]
+      },
+      "properties": {
+        "id": "helipad-w813826932",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.780384, 37.981036]
+      },
+      "properties": {
+        "id": "helipad-w82624293",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 179
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [19.577433, 39.879175]
+      },
+      "properties": {
+        "id": "helipad-w827732896",
+        "names": {
+          "el": "Ελικοδρόμιο Ερείκουσας",
+          "en": "Erikousa Heliport"
+        },
+        "altM": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.012964, 37.249939]
+      },
+      "properties": {
+        "id": "helipad-w840302708",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.712145, 41.014133]
+      },
+      "properties": {
+        "id": "helipad-w863153389",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 151
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.772205, 38.202969]
+      },
+      "properties": {
+        "id": "helipad-w866997928",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 111
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.784425, 38.220989]
+      },
+      "properties": {
+        "id": "helipad-w904413399",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 203
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.372128, 41.346754]
+      },
+      "properties": {
+        "id": "helipad-w926488698",
+        "names": {
+          "el": "Ρούπελ",
+          "en": "Roupel"
+        },
+        "altM": 308
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.009891, 40.744131]
+      },
+      "properties": {
+        "id": "helipad-w945001740",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 1127
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [29.49253, 36.156832]
+      },
+      "properties": {
+        "id": "helipad-w953632280",
+        "names": {
+          "el": "Ρω",
+          "en": "Ro"
+        },
+        "altM": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.943559, 39.137254]
+      },
+      "properties": {
+        "id": "helipad-w96086566",
+        "names": {
+          "el": "Lesvos Eressos Heliport",
+          "en": "Lesvos Eressos Heliport"
+        },
+        "altM": 64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [25.138444, 37.097578]
+      },
+      "properties": {
+        "id": "helipad-w987609917",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 34
+      }
+    }
+  ]
+}

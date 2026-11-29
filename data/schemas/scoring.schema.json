@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zlapi.invalid/schemas/scoring.schema.json",
+  "title": "Go / no-go scoring",
+  "description": "Provisional weights for PLAN.md §11.5 (human gate H2).",
+  "type": "object",
+  "required": [
+    "provisional",
+    "humanGate",
+    "verdict",
+    "penalties",
+    "hardStops",
+    "headlines",
+    "timeModel"
+  ],
+  "properties": {
+    "provisional": {
+      "type": "boolean"
+    },
+    "humanGate": {
+      "type": "string",
+      "pattern": "^H[0-9]+$"
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "go",
+        "caution"
+      ],
+      "properties": {
+        "go": {
+          "type": "number"
+        },
+        "caution": {
+          "type": "number"
+        }
+      }
+    },
+    "penalties": {
+      "type": "object",
+      "required": [
+        "freezing_level",
+        "wind_chill",
+        "gusts",
+        "storm",
+        "fire",
+        "visibility",
+        "precip"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    },
+    "hardStops": {
+      "type": "object",
+      "properties": {
+        "stormAbovePct": {
+          "type": "number"
+        },
+        "gustsAboveKmh": {
+          "type": "number"
+        },
+        "fireLevel": {
+          "type": "string"
+        }
+      }
+    },
+    "storm": {
+      "type": "object",
+      "properties": {
+        "thunderCodes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "summitWind": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "headlines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "when"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^summit\\.[a-z_]+$"
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "timeModel": {
+      "type": "object",
+      "required": [
+        "a",
+        "b"
+      ],
+      "properties": {
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "provisional": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

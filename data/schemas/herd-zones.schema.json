@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zlapi.invalid/schemas/herd-zones.schema.json",
+  "title": "Herd (sheepdog) zones",
+  "description": "Provisional, coarse hand-drawn summer pastures (human gate H4). Every polygon covers at least one 5×5 km cell.",
+  "type": "object",
+  "required": [
+    "type",
+    "provisional",
+    "humanGate",
+    "defaultGuidance",
+    "features"
+  ],
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "provisional": {
+      "type": "boolean"
+    },
+    "humanGate": {
+      "const": "H4"
+    },
+    "defaultGuidance": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/names"
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "object",
+      "required": [
+        "el",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "el": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "position": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 19.3,
+          "maximum": 29.7
+        },
+        {
+          "type": "number",
+          "minimum": 34.7,
+          "maximum": 41.8
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "ring": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/position"
+      }
+    },
+    "polygon": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ring"
+          }
+        }
+      }
+    },
+    "multipolygon": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "MultiPolygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/ring"
+            }
+          }
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/polygon"
+            },
+            {
+              "$ref": "#/$defs/multipolygon"
+            }
+          ]
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "names",
+            "risk",
+            "season",
+            "confidence",
+            "guidance"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            },
+            "risk": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "season": {
+              "type": "object",
+              "required": [
+                "fromMonth",
+                "toMonth"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "fromMonth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "toMonth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              }
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "guidance": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/names"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

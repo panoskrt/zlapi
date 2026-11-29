@@ -1,0 +1,37 @@
+{
+  "dataUpdatedAt": "2026-11-29T06:56:35Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors (via Overpass API)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL-1.0"
+    },
+    {
+      "name": "Open-Meteo Elevation API (Copernicus DEM GLO-90)",
+      "url": "https://open-meteo.com/en/docs/elevation-api",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "name": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "name": "GBIF Backbone Taxonomy",
+      "url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+      "licence": "CC-BY-4.0"
+    }
+  ],
+  "counts": {
+    "summits": 3723,
+    "refuges": 1808,
+    "springs": 5274,
+    "helipads": 386,
+    "roadheads": 19851,
+    "herdZones": 9,
+    "featuredSummits": 51,
+    "species": 13,
+    "climatology": 0,
+    "fixtureRoutes": 10
+  }
+}

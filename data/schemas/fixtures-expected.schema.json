@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zlapi.invalid/schemas/fixtures-expected.schema.json",
+  "title": "Reference route expectations",
+  "description": "fixtures/gpx/expected.json (T-106): distance from geometry, ascent from DEM; referenceTimeMin null until H3.",
+  "type": "object",
+  "required": [
+    "routes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "name",
+          "distanceKm",
+          "ascentM",
+          "referenceTimeMin",
+          "source"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.gpx$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "distanceKm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 50
+          },
+          "ascentM": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "DEM-based ascent; null until DataGen can reach the DEM (Open-Meteo quota)."
+          },
+          "referenceTimeMin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^osm relation [0-9]+"
+          }
+        }
+      }
+    }
+  }
+}

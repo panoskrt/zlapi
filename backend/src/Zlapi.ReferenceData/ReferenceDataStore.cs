@@ -81,7 +81,7 @@ public sealed class ReferenceDataStore
     public Climatology? FindClimatology(string summitId) => _climatology.GetValueOrDefault(summitId);
 
     /// <summary>Accent-insensitive search on Greek/Latin names, optional bbox and featured filters.</summary>
-    public IReadOnlyList<Summit> SearchSummits(string? query, (double MinLon, double MinLat, double MaxLon, double MaxLat)? bbox, bool? featured, int limit = 50)
+    public IReadOnlyList<Summit> SearchSummits(string? query, (double MinLon, double MinLat, double MaxLon, double MaxLat)? bbox, bool? featured, int limit = 100)
     {
         IEnumerable<(Summit Summit, int Rank)> hits = _summitKeys.Select(x =>
             (x.Summit, Rank: string.IsNullOrWhiteSpace(query) ? 0 : TextSearch.MatchRank(x.Keys, query) ?? -1))

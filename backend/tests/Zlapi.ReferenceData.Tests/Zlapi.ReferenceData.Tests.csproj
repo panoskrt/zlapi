@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <!-- No data files exist until T-005; exit code 8 = "zero tests ran". Remove this line in T-005. -->
-    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --ignore-exit-code 8</TestingPlatformCommandLineArguments>
-  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Zlapi.ReferenceData\Zlapi.ReferenceData.csproj" />
   </ItemGroup>
