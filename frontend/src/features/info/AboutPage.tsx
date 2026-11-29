@@ -1,33 +1,49 @@
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Icon, type IconName } from '../../ui/Icon';
+import { Card, LinkButton, PageHeader } from '../../ui/primitives';
 
-const SECTIONS = ['route', 'time', 'grade', 'window', 'wildlife', 'rescue', 'privacy'] as const;
+const SECTIONS: {
+  key: 'route' | 'time' | 'grade' | 'window' | 'wildlife' | 'rescue' | 'privacy';
+  icon: IconName;
+}[] = [
+  { key: 'route', icon: 'route' },
+  { key: 'time', icon: 'clock' },
+  { key: 'grade', icon: 'mountain' },
+  { key: 'window', icon: 'sun' },
+  { key: 'wildlife', icon: 'paw' },
+  { key: 'rescue', icon: 'phone' },
+  { key: 'privacy', icon: 'bookmark' },
+];
 
+/** Methodology (§9 /about). */
 export function AboutPage() {
   const { t } = useTranslation();
   return (
-    <article className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold">{t('about.title')}</h1>
-        <p className="mt-1 text-ink-2">{t('about.intro')}</p>
-      </header>
-      {SECTIONS.map((s) => (
-        <section key={s} aria-labelledby={`about-${s}`}>
-          <h2 id={`about-${s}`} className="text-lg font-semibold">
-            {t(`about.${s}.title`)}
-          </h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-2">{t(`about.${s}.body`)}</p>
-        </section>
-      ))}
-      <p className="text-sm">
-        <Link to="/data" className="text-accent underline">
-          {t('nav.data')}
-        </Link>{' '}
-        ·{' '}
-        <Link to="/disclaimer" className="text-accent underline">
-          {t('nav.disclaimer')}
-        </Link>
-      </p>
+    <article className="mx-auto max-w-4xl">
+      <PageHeader eyebrow={t('info.eyebrow')} title={t('about.title')}>
+        {t('about.intro')}
+      </PageHeader>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {SECTIONS.map((s) => (
+          <Card key={s.key} as="section" aria-labelledby={`about-${s.key}`}>
+            <h2 id={`about-${s.key}`} className="flex items-center gap-2 font-bold">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent-soft text-accent">
+                <Icon name={s.icon} size={16} />
+              </span>
+              {t(`about.${s.key}.title`)}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">{t(`about.${s.key}.body`)}</p>
+          </Card>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2">
+        <LinkButton to="/data" icon="globe">
+          {t('shell.data')}
+        </LinkButton>
+        <LinkButton to="/disclaimer" icon="info">
+          {t('shell.disclaimer')}
+        </LinkButton>
+      </div>
     </article>
   );
 }

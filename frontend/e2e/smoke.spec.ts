@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { expectNoSeriousA11yViolations, settle } from './support';
+import { expectNoSeriousA11yViolations, setLanguage, settle } from './support';
 
 const ROUTES: [string, RegExp][] = [
-  ['/plan', /Plan a route/],
-  ['/summits', /Decide: summit window/],
+  ['/plan', /Where are you heading\?/],
+  ['/summits', /Is the summit a go\?/],
   ['/summits/olympus-mytikas', /Mytikas/],
-  ['/briefing', /Trip briefing/],
-  ['/safety', /Stay safe/],
+  ['/safety', /Herds and wildlife/],
   ['/help', /Get help/],
   ['/saved', /Saved trips/],
   ['/about', /Methodology/],
@@ -15,7 +14,7 @@ const ROUTES: [string, RegExp][] = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('zlapi.lang', 'en'));
+  await setLanguage(page);
 });
 
 test('/ redirects to /plan', async ({ page }) => {
@@ -32,6 +31,20 @@ for (const [path, heading] of ROUTES) {
   });
 }
 
+test('/briefing without a trip asks for a route (axe clean)', async ({ page }) => {
+  await page.goto('/briefing');
+  await expect(page.getByText('No trip yet')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Plan a route' })).toHaveAttribute('href', '/plan');
+  await expectNoSeriousA11yViolations(page);
+});
+
+test('unknown paths show the not-found page', async ({ page }) => {
+  await page.goto('/nowhere');
+  await expect(page.getByText('Page not found')).toBeVisible();
+  await page.getByRole('link', { name: 'Go to Plan' }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+});
+
 test('tab bar on mobile, header nav on desktop', async ({ page }, info) => {
   await page.goto('/plan');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -44,11 +57,20 @@ test('tab bar on mobile, header nav on desktop', async ({ page }, info) => {
     await expect(page.getByTestId('header-nav')).toBeVisible();
     await expect(page.getByTestId('tab-bar')).toBeHidden();
   }
+  // Every main section is one tap away.
+  const nav = page.getByRole('navigation', { name: 'Main navigation' }).filter({ visible: true });
+  await nav.getByRole('link', { name: 'Decide' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Is the summit a go?' })).toBeVisible();
+  await nav.getByRole('link', { name: 'Help' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Get help' })).toBeVisible();
 });
 
-test('language toggle switches nav labels to Greek', async ({ page }) => {
+test('language toggle switches the UI to Greek', async ({ page }) => {
   await page.goto('/about');
   await page.getByRole('button', { name: 'ΕΛ' }).click();
+  await expect(page.getByRole('button', { name: 'ΕΛ' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('heading', { level: 1, name: 'Μεθοδολογία' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'el');
+  const nav = page.getByRole('navigation', { name: 'Κύρια πλοήγηση' }).filter({ visible: true });
+  await expect(nav.getByRole('link', { name: 'Σχεδιασμός' })).toBeVisible();
 });

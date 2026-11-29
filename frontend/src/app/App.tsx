@@ -13,7 +13,7 @@ export function App() {
       persistOptions={{
         persister,
         maxAge: PERSIST_MAX_AGE,
-        buster: 'v1',
+        buster: 'v2',
         dehydrateOptions: {
           shouldDehydrateQuery: (q) => q.state.status === 'success' && q.queryKey[0] !== 'local',
         },

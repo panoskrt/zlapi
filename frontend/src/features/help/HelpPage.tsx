@@ -1,18 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card } from '../../components/Card';
-import { Disclaimer } from '../../components/Disclaimer';
-import { ErrorState, Loading } from '../../components/QueryState';
-import { Sources } from '../../components/Sources';
-import { StatTile } from '../../components/StatTile';
-import { Warnings } from '../../components/Warnings';
-import { compassPoint, coordinateFormats, type CoordinateFormats } from '../../lib/geo/coords';
-import { useGeolocation } from '../../lib/geo/useGeolocation';
+import type { Schemas } from '../../api/client';
+import { formatDateTime, formatNumber } from '../../lib/format';
 import { useLanguage, useLocalized } from '../../lib/i18n';
-import { formatDateTime, formatDuration, formatNumber } from '../../lib/format';
-import { requestPersistentStorage } from '../../lib/offline/store';
+import { compassPoint, coordinateFormats } from '../../lib/geo/coords';
+import { decodeToLonLat } from '../../lib/geo/polyline';
+import { highestPoint, measureLine } from '../../lib/geo/route';
+import { useGeolocation } from '../../lib/geo/useGeolocation';
+import { useTrip } from '../../state/trip';
+import { Icon, type IconName } from '../../ui/Icon';
+import { Disclaimer, Sources, Warnings, useErrorMessage } from '../../ui/domain';
+import { Spinner, cx } from '../../ui/primitives';
+import { useRouteAnalysis } from '../plan/api';
 import { useLatestRescue } from '../saved/api';
-import { useRescueContext, type RescueContext } from './api';
+import { useRescueContext } from './api';
+
+type Source = 'gps' | 'trip' | 'manual' | 'saved';
+interface HelpPosition {
+  lat: number;
+  lon: number;
+  alt: number | null;
+  accuracyM: number | null;
+  source: Source;
+}
+
+const KIND_ICON: Record<Schemas['PlaceKind'], IconName> = {
+  refuge: 'hut',
+  water: 'water',
+  helipad: 'heli',
+  roadhead: 'road',
+};
 
 function useOnline(): boolean {
   const [online, setOnline] = useState(() =>
@@ -31,249 +48,393 @@ function useOnline(): boolean {
   return online;
 }
 
-const darkBtn =
-  'inline-flex min-h-touch items-center justify-center gap-2 rounded-button border border-help-line bg-help-bg px-4 text-sm font-semibold text-help-text hover:border-help-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-help-accent';
-
-function PositionCard({
-  formats,
-  altM,
-  accuracyM,
-  source,
+function Panel({
+  children,
+  className,
+  title,
+  icon,
 }: {
-  formats: CoordinateFormats;
-  altM: number | null;
-  accuracyM: number | null;
-  source: 'device' | 'saved';
+  children: ReactNode;
+  className?: string;
+  title?: string;
+  icon?: IconName;
 }) {
-  const { t } = useTranslation();
-  const lang = useLanguage();
-  const [copied, setCopied] = useState(false);
-  const shareText = t('help.position.smsBody', {
-    decimal: formats.decimal,
-    egsa: formats.egsa87.text,
-  });
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareText);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
-  const rows: [string, string][] = [
-    [t('help.position.decimal'), formats.decimal],
-    [t('help.position.dms'), formats.dms],
-    [t('help.position.egsa87'), formats.egsa87.text],
-    [t('help.position.utm'), formats.utm.text],
-    [
-      t('help.position.altitude'),
-      altM === null ? t('help.position.unknown') : `${formatNumber(altM, lang)} m`,
-    ],
-    [
-      t('help.position.accuracy'),
-      accuracyM === null ? t('help.position.unknown') : `± ${formatNumber(accuracyM, lang)} m`,
-    ],
-  ];
   return (
-    <Card tone="dark" title={t('help.position.title')} titleId="pos-title">
-      {source === 'saved' ? (
-        <p className="mb-2 text-xs text-help-muted">{t('help.position.fromSaved')}</p>
+    <section
+      className={cx('rounded-panel border border-help-line bg-help-surface p-4 sm:p-5', className)}
+    >
+      {title ? (
+        <h2 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-help-text">
+          {icon ? <Icon name={icon} size={18} className="text-help-accent" /> : null}
+          {title}
+        </h2>
       ) : null}
-      <dl className="divide-y divide-help-line" data-testid="position">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex flex-wrap justify-between gap-2 py-2">
-            <dt className="text-sm text-help-muted">{k}</dt>
-            <dd className="font-mono text-sm font-semibold">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={darkBtn} onClick={() => void copy()}>
-          {copied ? t('help.position.copied') : t('help.position.copy')}
-        </button>
-        <a
-          className={darkBtn}
-          href={`sms:?body=${encodeURIComponent(shareText)}`}
-          data-testid="sms-link"
-        >
-          {t('help.position.sms')}
-        </a>
-      </div>
-    </Card>
-  );
-}
-
-function NearestList({ rescue }: { rescue: RescueContext }) {
-  const { t } = useTranslation();
-  const loc = useLocalized();
-  const lang = useLanguage();
-  return (
-    <Card tone="dark" title={t('help.nearest.title')} titleId="nearest-title">
-      <ul className="divide-y divide-help-line" data-testid="nearest">
-        {rescue.nearest.map((n) => (
-          <li key={`${n.kind}-${n.id}`} className="py-2.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span>
-                <span className="block text-xs uppercase tracking-wide text-help-accent">
-                  {t(`help.nearest.kind.${n.kind}`)}
-                </span>
-                <span className="font-semibold">{loc(n.names)}</span>
-                {n.staffed !== null ? (
-                  <span className="ml-2 text-xs text-help-muted">
-                    {n.staffed ? t('help.nearest.staffed') : t('help.nearest.unstaffed')}
-                  </span>
-                ) : null}
-              </span>
-              <span className="font-mono text-sm">
-                {formatNumber(n.distanceKm, lang, 1)} km · {formatNumber(n.bearingDeg, lang)}°{' '}
-                {t(`compass.${compassPoint(n.bearingDeg)}`)} · ~{formatDuration(n.estMinutes, t)}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-xs text-help-muted">{t('help.nearest.note')}</p>
-    </Card>
-  );
-}
-
-function RescueTiles({ rescue }: { rescue: RescueContext }) {
-  const { t } = useTranslation();
-  const lang = useLanguage();
-  const [lo, hi] = rescue.rescueEstimate.groundHours;
-  return (
-    <section aria-labelledby="rescue-title" className="flex flex-col gap-2">
-      <h2 id="rescue-title" className="text-base font-semibold">
-        {t('help.rescue.title')}
-      </h2>
-      <dl className="grid grid-cols-2 gap-3">
-        <StatTile
-          tone="dark"
-          label={t('help.rescue.signal')}
-          value={t('help.rescue.coverageUnknown')}
-        />
-        <StatTile
-          tone="dark"
-          label={t('help.rescue.ground')}
-          value={
-            lo !== undefined && hi !== undefined
-              ? `${formatNumber(lo, lang, 1)}–${formatNumber(hi, lang, 1)}`
-              : '–'
-          }
-          unit={t('units.h')}
-          hint={t(`help.rescue.helicopter.${rescue.rescueEstimate.helicopter}`)}
-        />
-      </dl>
-      <p className="text-xs text-help-muted">{t('help.rescue.provisional')}</p>
-      <Disclaimer tone="dark" />
+      {children}
     </section>
   );
 }
 
+function DarkButton({
+  children,
+  icon,
+  onClick,
+  href,
+}: {
+  children: ReactNode;
+  icon: IconName;
+  onClick?: () => void;
+  href?: string;
+}) {
+  const cls =
+    'inline-flex min-h-touch items-center justify-center gap-2 rounded-button border border-help-line px-4 text-sm font-semibold text-help-text hover:border-help-accent hover:text-help-accent';
+  return href ? (
+    <a href={href} className={cls}>
+      <Icon name={icon} size={18} />
+      {children}
+    </a>
+  ) : (
+    <button type="button" onClick={onClick} className={cls}>
+      <Icon name={icon} size={18} />
+      {children}
+    </button>
+  );
+}
+
+/** Get help (§9 /help): always dark, works offline, 112 one tap away. */
 export function HelpPage() {
   const { t } = useTranslation();
   const lang = useLanguage();
+  const loc = useLocalized();
   const online = useOnline();
+  const errorMessage = useErrorMessage();
+  const latId = useId();
+  const lonId = useId();
   const geo = useGeolocation({ watch: true, auto: true });
+  const trip = useTrip();
+  const route = useRouteAnalysis(trip.polyline);
   const saved = useLatestRescue();
+  const [manual, setManual] = useState<{ lat: string; lon: string } | null>(null);
+  const [chosen, setChosen] = useState<Source | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    void requestPersistentStorage();
-  }, []);
+  const tripPoint = useMemo(() => {
+    if (!route.data) return null;
+    return highestPoint(
+      measureLine(decodeToLonLat(route.data.polyline), route.data.distanceKm),
+      route.data.profile,
+    );
+  }, [route.data]);
+  const savedRescue = saved.data?.rescue ?? null;
 
-  const device = geo.position;
-  const live = useRescueContext(
-    device && online ? { lat: device.lat, lon: device.lon, alt: device.alt } : null,
+  const candidates: Partial<Record<Source, HelpPosition>> = {};
+  if (geo.position)
+    candidates.gps = {
+      lat: geo.position.lat,
+      lon: geo.position.lon,
+      alt: geo.position.alt,
+      accuracyM: geo.position.accuracyM,
+      source: 'gps',
+    };
+  if (tripPoint)
+    candidates.trip = {
+      lat: tripPoint.pos[1],
+      lon: tripPoint.pos[0],
+      alt: tripPoint.altM,
+      accuracyM: null,
+      source: 'trip',
+    };
+  if (savedRescue)
+    candidates.saved = {
+      lat: savedRescue.position.lat,
+      lon: savedRescue.position.lon,
+      alt: savedRescue.position.altM,
+      accuracyM: null,
+      source: 'saved',
+    };
+  const mLat = Number(manual?.lat.replace(',', '.'));
+  const mLon = Number(manual?.lon.replace(',', '.'));
+  if (
+    manual &&
+    Number.isFinite(mLat) &&
+    Number.isFinite(mLon) &&
+    mLat >= 34.7 &&
+    mLat <= 41.8 &&
+    mLon >= 19.3 &&
+    mLon <= 29.7
+  ) {
+    candidates.manual = { lat: mLat, lon: mLon, alt: null, accuracyM: null, source: 'manual' };
+  }
+  const pos =
+    (chosen ? candidates[chosen] : undefined) ??
+    candidates.gps ??
+    candidates.manual ??
+    candidates.trip ??
+    candidates.saved ??
+    null;
+
+  const rescue = useRescueContext(
+    pos && online ? { lat: pos.lat, lon: pos.lon, alt: pos.alt } : null,
   );
-  const savedTrip = saved.data ?? null;
-  const rescue = live.data ?? savedTrip?.rescue ?? null;
+  const context = rescue.data ?? (pos?.source === 'saved' || !online ? savedRescue : null);
+  const formats = pos ? coordinateFormats(pos.lat, pos.lon) : null;
+  const smsBody = formats
+    ? t('help.smsBody', { decimal: formats.decimal, egsa: formats.egsa87.text })
+    : '';
 
-  const formats: CoordinateFormats | null = device
-    ? coordinateFormats(device.lat, device.lon)
-    : rescue
-      ? rescue.position.formats
-      : null;
-  const altM = device?.alt ?? rescue?.position.altM ?? null;
+  const copy = async () => {
+    if (!formats) return;
+    try {
+      await navigator.clipboard.writeText(
+        `${formats.decimal}\n${formats.dms}\nΕΓΣΑ87 ${formats.egsa87.text}\nUTM ${formats.utm.text}`,
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4" data-testid="help-page">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">{t('help.title')}</h1>
-        <p
-          className="rounded-pill border border-help-line bg-help-surface px-3 py-1 text-xs font-semibold"
-          data-testid="offline-badge"
-          role="status"
+    <div className="mx-auto max-w-3xl space-y-4 text-help-text">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-[28px] font-extrabold tracking-tight">{t('help.title')}</h1>
+        <span
+          className={cx(
+            'inline-flex items-center gap-1.5 rounded-pill border px-3 py-1 text-xs font-semibold',
+            online ? 'border-help-line text-help-muted' : 'border-help-accent text-help-accent',
+          )}
         >
-          <span aria-hidden="true">{online ? '● ' : '○ '}</span>
-          {online ? t('help.badge.online') : t('help.badge.offline')}
-          {savedTrip?.rescueSavedAt
-            ? ` · ${t('help.badge.saved', { time: formatDateTime(savedTrip.rescueSavedAt, lang) })}`
-            : ''}
-        </p>
+          <Icon name={online ? 'signal' : 'offline'} size={14} />
+          {online
+            ? t('help.online')
+            : saved.data?.rescueSavedAt
+              ? t('help.offlineSaved', { time: formatDateTime(saved.data.rescueSavedAt, lang) })
+              : t('help.offline')}
+        </span>
       </div>
 
       <a
         href="tel:112"
-        className="flex min-h-[88px] items-center justify-center gap-3 rounded-panel bg-emergency px-6 text-2xl font-extrabold text-white shadow-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-help-accent"
-        data-testid="call-112"
+        className="flex min-h-[88px] items-center justify-center gap-4 rounded-panel bg-emergency px-6 text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-help-accent"
       >
-        <span aria-hidden="true">✆</span>
-        {t('help.call112')}
+        <Icon name="phone" size={34} strokeWidth={2.2} />
+        <span>
+          <span className="block text-3xl font-extrabold leading-none">{t('help.call112')}</span>
+          <span className="mt-1 block text-sm font-medium text-white">{t('help.call112Sub')}</span>
+        </span>
       </a>
-      <p className="text-sm text-help-muted">{t('help.call112Hint')}</p>
 
-      {geo.status === 'pending' && !device ? (
-        <Loading tone="dark" label={t('geo.locating')} />
-      ) : null}
-      {geo.status === 'denied' || geo.status === 'unavailable' ? (
-        <p
-          role="status"
-          className="rounded-card border border-help-line bg-help-surface p-3 text-sm"
-        >
-          {t(`geo.${geo.status}`)}{' '}
-          <button
-            type="button"
-            className="ml-1 min-h-touch font-semibold text-help-accent underline"
-            onClick={geo.request}
-          >
-            {t('actions.retry')}
-          </button>
-        </p>
-      ) : null}
+      <Panel title={t('help.position.title')} icon="pin">
+        {pos && formats ? (
+          <>
+            <p className="mb-3 text-xs text-help-muted">
+              {t(`help.position.source.${pos.source}`)}
+              {pos.accuracyM !== null
+                ? ` · ${t('help.position.accuracy', { m: formatNumber(pos.accuracyM, lang) })}`
+                : ''}
+              {geo.status === 'pending' && pos.source !== 'gps' ? ` · ${t('geo.locating')}` : ''}
+            </p>
+            <p
+              className="font-mono text-2xl font-semibold tracking-tight text-help-text sm:text-3xl"
+              data-testid="coord-decimal"
+            >
+              {formats.decimal}
+            </p>
+            <dl className="mt-3 grid gap-x-6 gap-y-2 font-mono text-sm sm:grid-cols-2">
+              <div>
+                <dt className="font-sans text-xs text-help-muted">{t('help.position.dms')}</dt>
+                <dd>{formats.dms}</dd>
+              </div>
+              <div>
+                <dt className="font-sans text-xs text-help-muted">ΕΓΣΑ87</dt>
+                <dd data-testid="coord-egsa">{formats.egsa87.text}</dd>
+              </div>
+              <div>
+                <dt className="font-sans text-xs text-help-muted">UTM</dt>
+                <dd>{formats.utm.text}</dd>
+              </div>
+              <div>
+                <dt className="font-sans text-xs text-help-muted">{t('help.position.altitude')}</dt>
+                <dd>
+                  {pos.alt !== null
+                    ? `${formatNumber(pos.alt, lang)} m`
+                    : (context?.position.altM ?? null) !== null
+                      ? `${formatNumber(context?.position.altM ?? 0, lang)} m`
+                      : t('help.position.altUnknown')}
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <DarkButton icon={copied ? 'check' : 'copy'} onClick={() => void copy()}>
+                {copied ? t('help.copied') : t('help.copy')}
+              </DarkButton>
+              <DarkButton icon="message" href={`sms:?&body=${encodeURIComponent(smsBody)}`}>
+                {t('help.sms')}
+              </DarkButton>
+            </div>
+          </>
+        ) : (
+          <p className="text-sm text-help-muted">
+            {geo.status === 'pending' ? t('geo.locating') : t('help.position.none')}
+          </p>
+        )}
 
-      {formats ? (
-        <PositionCard
-          formats={formats}
-          altM={altM}
-          accuracyM={device?.accuracyM ?? null}
-          source={device ? 'device' : 'saved'}
-        />
-      ) : null}
+        <details className="mt-4 rounded-control border border-help-line p-3 text-sm" open={!pos}>
+          <summary className="cursor-pointer font-semibold text-help-text">
+            {t('help.position.other')}
+          </summary>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(['gps', 'trip', 'saved'] as const).map((s) =>
+              candidates[s] || s === 'gps' ? (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={pos?.source === s}
+                  onClick={() => {
+                    setChosen(s);
+                    if (s === 'gps') geo.request();
+                  }}
+                  className={cx(
+                    'min-h-touch rounded-button border px-3 text-xs font-semibold',
+                    pos?.source === s
+                      ? 'border-help-accent text-help-accent'
+                      : 'border-help-line text-help-muted hover:text-help-text',
+                  )}
+                >
+                  {t(`help.position.use.${s}`)}
+                </button>
+              ) : null,
+            )}
+          </div>
+          {geo.status === 'denied' || geo.status === 'unavailable' ? (
+            <p className="mt-2 text-xs text-help-muted">{t(`geo.${geo.status}`)}</p>
+          ) : null}
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <label htmlFor={latId} className="text-xs text-help-muted">
+              {t('help.position.lat')}
+              <input
+                id={latId}
+                inputMode="decimal"
+                placeholder="40.08391"
+                value={manual?.lat ?? ''}
+                onChange={(e) => {
+                  setManual((m) => ({ lat: e.target.value, lon: m?.lon ?? '' }));
+                  setChosen('manual');
+                }}
+                className="mt-1 min-h-touch w-full rounded-control border border-help-line bg-help-bg px-3 font-mono text-sm text-help-text"
+              />
+            </label>
+            <label htmlFor={lonId} className="text-xs text-help-muted">
+              {t('help.position.lon')}
+              <input
+                id={lonId}
+                inputMode="decimal"
+                placeholder="22.36270"
+                value={manual?.lon ?? ''}
+                onChange={(e) => {
+                  setManual((m) => ({ lat: m?.lat ?? '', lon: e.target.value }));
+                  setChosen('manual');
+                }}
+                className="mt-1 min-h-touch w-full rounded-control border border-help-line bg-help-bg px-3 font-mono text-sm text-help-text"
+              />
+            </label>
+          </div>
+        </details>
+      </Panel>
 
-      {savedTrip && !live.data ? (
-        <p className="text-sm text-help-muted" data-testid="saved-context">
-          {t('help.savedContext', {
-            name: savedTrip.name,
-            time: savedTrip.rescueSavedAt ? formatDateTime(savedTrip.rescueSavedAt, lang) : '–',
-          })}
-        </p>
-      ) : null}
+      <Panel title={t('help.nearest.title')} icon="compass">
+        {rescue.isFetching && !context ? (
+          <p className="flex items-center gap-2 text-sm text-help-muted">
+            <Spinner size={16} /> {t('state.loading')}
+          </p>
+        ) : context ? (
+          <ul className="divide-y divide-help-line">
+            {context.nearest.map((n) => (
+              <li key={n.kind} className="flex items-center gap-3 py-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-help-bg text-help-accent">
+                  <Icon name={KIND_ICON[n.kind]} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-help-muted">{t(`help.kind.${n.kind}`)}</span>
+                  <span className="block truncate font-semibold">{loc(n.names)}</span>
+                  {n.staffed !== null ? (
+                    <span className="block text-xs text-help-muted">
+                      {n.staffed ? t('help.nearest.staffed') : t('help.nearest.unstaffed')}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="text-right font-mono text-sm">
+                  <span className="block font-semibold">
+                    {formatNumber(n.distanceKm, lang, 1)} km
+                  </span>
+                  <span className="block text-xs text-help-muted">
+                    {t(`compass.${compassPoint(n.bearingDeg)}`)} {n.bearingDeg}° · ~{n.estMinutes}′
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="text-sm text-help-muted">
+            {pos && online && rescue.isError ? (
+              <p
+                role="alert"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 text-help-text"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="alert" size={16} className="text-help-accent" />
+                  {errorMessage(rescue.error)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void rescue.refetch()}
+                  className="min-h-touch font-semibold text-help-accent underline underline-offset-2"
+                >
+                  {t('actions.retry')}
+                </button>
+              </p>
+            ) : (
+              <p>{online ? t('help.nearest.needPosition') : t('help.nearest.offline')}</p>
+            )}
+          </div>
+        )}
+      </Panel>
 
-      {live.isLoading ? <Loading tone="dark" /> : null}
-      {live.error && !rescue ? (
-        <ErrorState tone="dark" error={live.error} onRetry={() => void live.refetch()} />
-      ) : null}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Panel title={t('help.signal.title')} icon="signal">
+          <p className="text-lg font-bold">{t('help.signal.unknown')}</p>
+          <p className="mt-1 text-sm text-help-muted">{t('help.signal.body')}</p>
+        </Panel>
+        <Panel title={t('help.rescue.title')} icon="heli">
+          {context ? (
+            <>
+              <p className="font-mono text-2xl font-semibold">
+                {t('help.rescue.hours', {
+                  min: formatNumber(context.rescueEstimate.groundHours[0] ?? 0, lang, 1),
+                  max: formatNumber(context.rescueEstimate.groundHours[1] ?? 0, lang, 1),
+                })}
+              </p>
+              <p className="text-xs text-help-muted">{t('help.rescue.ground')}</p>
+              <p className="mt-2 text-sm">
+                {t(`help.rescue.heli.${context.rescueEstimate.helicopter}`)}
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-help-muted">
+              {pos && online && rescue.isError ? t('help.rescue.failed') : t('help.rescue.none')}
+            </p>
+          )}
+        </Panel>
+      </div>
 
-      {rescue ? (
+      <Disclaimer dark />
+      {context ? (
         <>
-          <NearestList rescue={rescue} />
-          <RescueTiles rescue={rescue} />
-          <Warnings tone="dark" codes={rescue.meta.warnings} />
-          <Sources tone="dark" meta={rescue.meta} />
+          <Warnings codes={context.meta.warnings} dark />
+          <Sources meta={context.meta} dark />
         </>
-      ) : !formats && geo.status !== 'pending' ? (
-        <p className="text-sm text-help-muted">{t('help.noPosition')}</p>
       ) : null}
+      <p className="text-xs text-help-muted">{t('help.offlineTip')}</p>
     </div>
   );
 }

@@ -1,85 +1,148 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
+import { http } from 'msw';
 import { afterEach, describe, expect, it } from 'vitest';
+import routeOk from '@contracts/examples/analyzeRoute.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
-import { Map as FakeMap, resetMapMock } from '../../test/maplibreMock';
+import { monthOf } from '../../lib/format';
+import { cellMinZoom } from '../../lib/geo/cells';
+import { useTrip } from '../../state/trip';
 import { mockGeolocation } from '../../test/geolocation';
+import { Map as FakeMap } from '../../test/maplibreMock';
+import { el } from '../../test/dom';
 import { renderRoute } from '../../test/render';
 
-afterEach(() => resetMapMock());
+const LINK = '/safety?lat=40.08391&lon=22.3627&alt=2650';
+
+/** Records the query strings of the wildlife and herd requests. */
+function recordRequests(): URL[] {
+  const urls: URL[] = [];
+  server.events.on('request:start', ({ request }) => {
+    if (/\/api\/(wildlife|safety)\//.test(request.url)) urls.push(new URL(request.url));
+  });
+  return urls;
+}
+
+afterEach(() => server.events.removeAllListeners());
+
+const lastMap = () => FakeMap.instances.at(-1);
 
 describe('/safety', () => {
-  it('shows location, herd card, species list, generalization note and sources', async () => {
-    renderRoute('/safety?lat=40.08571&lon=22.35861&month=7');
-    expect(await screen.findByRole('heading', { level: 1, name: /Stay safe/ })).toBeInTheDocument();
-    const herd = await screen.findByTestId('herd-risk');
-    expect(herd).toHaveTextContent('Moderate risk');
-    expect(screen.getByText('Keep your distance and pass around the flock.')).toBeInTheDocument();
-    const species = await screen.findByTestId('species-list');
-    const items = within(species)
-      .getAllByRole('listitem')
-      .filter((li) => li.parentElement === species);
-    expect(items).toHaveLength(2);
-    expect(within(species).getByText('Brown bear')).toBeInTheDocument();
-    expect(within(species).getByText('Ursus arctos')).toBeInTheDocument();
-    expect(within(species).getByText('High if close')).toBeInTheDocument();
-    expect(within(species).getByRole('meter', { name: 'Presence of Brown bear' })).toHaveAttribute(
-      'aria-valuenow',
-      '31',
-    );
-    expect(within(species).getByText('Possible')).toBeInTheDocument();
-    expect(screen.getByTestId('generalization-note')).toHaveTextContent('5 × 5 km');
-    await waitFor(() => expect(screen.getByTestId('location-line')).toHaveTextContent('E76N887'));
-    expect(screen.getByTestId('location-line')).toHaveTextContent('July');
-    expect(screen.getByLabelText('Data sources')).toHaveTextContent('GBIF.org');
-  });
-
-  it('draws generalized cells on the map with a zoom floor', async () => {
-    renderRoute('/safety?lat=40.08571&lon=22.35861&month=7');
-    await screen.findByTestId('species-list');
-    await waitFor(() =>
-      expect(FakeMap.instances.at(-1)?.getLayer('cells-wildlife-fill')).toBeDefined(),
-    );
-    const map = FakeMap.instances.at(-1);
-    expect(map?.getLayer('cells-herd-fill')).toBeDefined();
-    expect(map?.minZoom).toBeGreaterThan(8);
-  });
-
-  it('uses the device location when asked', async () => {
-    mockGeolocation({ lat: 40.1, lon: 22.3, alt: 2100 });
-    const { user, router } = renderRoute('/safety');
-    await screen.findByTestId('location-line');
-    expect(screen.getByTestId('location-line')).toHaveTextContent('Mount Olympus (example)');
-    await user.click(screen.getByRole('button', { name: 'Use my location' }));
-    await waitFor(() => expect(router.state.location.search).toContain('lat=40.10000'));
-    expect(router.state.location.search).toContain('alt=2100');
-  });
-
-  it('shows error states', async () => {
-    setScenario('error');
+  it('asks for a place when there is none', async () => {
     renderRoute('/safety');
-    await waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Herds and wildlife' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('No place chosen yet')).toBeInTheDocument();
+    expect(screen.getByText('Choose a place')).toBeInTheDocument();
+    expect(screen.queryByText('Flocks and sheepdogs')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Map; tap to choose a place' })).toBeInTheDocument();
+  });
+
+  it('shows herds and wildlife for the generalized cell of a linked place', async () => {
+    const urls = recordRequests();
+    renderRoute(LINK);
+    expect(await screen.findByText('The summit you were looking at')).toBeInTheDocument();
+    expect(await screen.findByText('Cell E76N887 · 5 km')).toBeInTheDocument();
+
+    expect(await screen.findByText('Moderate risk')).toBeInTheDocument();
+    expect(
+      screen.getByText('Known summer pasture, grazed May–October (confidence: low).'),
+    ).toBeInTheDocument();
+
+    const species = screen.getByRole('region', { name: 'Wildlife you may meet' });
+    const cards = within(species).getAllByRole('article');
+    expect(cards).toHaveLength(2);
+    expect(within(el(cards[0])).getByRole('heading', { name: 'Brown bear' })).toBeInTheDocument();
+    expect(within(species).getByText('High if close')).toBeInTheDocument();
+    expect(within(species).getByRole('img', { name: 'Presence: Likely' })).toBeInTheDocument();
+    expect(
+      within(species).getByText('2 records in this cell since 2000 (GBIF)'),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/shown for 5 km grid cells, never exact locations/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/data updated/)).toBeInTheDocument();
+
+    const wildlife = urls.find((u) => u.pathname.endsWith('/wildlife/species'));
+    expect(wildlife?.searchParams.get('lat')).toBe('40.0839');
+    expect(wildlife?.searchParams.get('lon')).toBe('22.3627');
+    expect(wildlife?.searchParams.get('alt')).toBe('2650');
+    expect(wildlife?.searchParams.get('month')).toBe(String(monthOf(useTrip.getState().date)));
+  });
+
+  it('draws the cell and never lets it shrink below ~40 px (D-10)', async () => {
+    renderRoute(LINK);
+    await screen.findByText('Cell E76N887 · 5 km');
+    await waitFor(() => {
+      const cells = lastMap()?.getSource('cells')?.data as { features: unknown[] } | undefined;
+      expect(cells?.features).toHaveLength(1);
+    });
+    const floor = cellMinZoom(5, 40.08391);
+    expect(floor).toBeGreaterThan(4);
+    await waitFor(() => expect(lastMap()?.minZoom).toBeCloseTo(floor, 5));
+    // Only the chosen place is drawn as a point: no species observation locations.
+    const points = lastMap()?.getSource('points')?.data as {
+      features: { properties: { kind: string } }[];
+    };
+    expect(points.features.map((f) => f.properties.kind)).toEqual(['pick']);
+    expect(lastMap()?.calls.some((c) => c.method === 'fitBounds')).toBe(true);
+  });
+
+  it('uses the high point of the planned trip', async () => {
+    useTrip.getState().setRoute(routeOk.polyline, 'Mytikas day');
+    renderRoute('/safety');
+    expect(await screen.findByText('Highest point of “Mytikas day”')).toBeInTheDocument();
+    expect(await screen.findByText('Cell E76N887 · 5 km')).toBeInTheDocument();
+  });
+
+  it('a tap on the map chooses the place', async () => {
+    const urls = recordRequests();
+    renderRoute(LINK);
+    await screen.findByText('Cell E76N887 · 5 km');
+    lastMap()?.click(21.7, 39.9);
+    expect(await screen.findByText('The point you tapped on the map')).toBeInTheDocument();
+    await waitFor(() => expect(urls.some((u) => u.searchParams.get('lon') === '21.7')).toBe(true));
+  });
+
+  it('uses the device location on request', async () => {
+    mockGeolocation({ lat: 40.1, lon: 22.4, alt: 2000 });
+    const { user } = renderRoute('/safety');
+    await user.click(await screen.findByRole('button', { name: 'Use my location' }));
+    expect(await screen.findByText('Your current location')).toBeInTheDocument();
+    expect(await screen.findByText('Cell E76N887 · 5 km')).toBeInTheDocument();
+  });
+
+  it('explains a denied location permission', async () => {
+    mockGeolocation(null);
+    const { user } = renderRoute('/safety');
+    await user.click(await screen.findByRole('button', { name: 'Use my location' }));
+    expect(await screen.findByText('Location permission was denied.')).toBeInTheDocument();
+  });
+
+  it('re-queries for another month', async () => {
+    const urls = recordRequests();
+    const { user } = renderRoute(LINK);
+    await screen.findByText('Cell E76N887 · 5 km');
+    await user.selectOptions(screen.getByLabelText('Month'), 'January');
+    await waitFor(() => expect(urls.some((u) => u.searchParams.get('month') === '1')).toBe(true));
   });
 
   it('shows loading states', async () => {
-    server.use(http.get('*/api/wildlife/species', () => new Promise<never>(() => undefined)));
-    server.use(http.get('*/api/safety/animals', () => new Promise<never>(() => undefined)));
-    renderRoute('/safety');
-    expect((await screen.findAllByRole('status')).length).toBeGreaterThan(0);
+    server.use(
+      http.get('*/api/wildlife/species', () => new Promise<never>(() => undefined)),
+      http.get('*/api/safety/animals', () => new Promise<never>(() => undefined)),
+    );
+    renderRoute(LINK);
+    expect(await screen.findAllByRole('status', { name: 'Loading…' })).toHaveLength(2);
   });
 
-  it('shows the GBIF-unavailable warning (degraded)', async () => {
-    server.use(
-      http.get('*/api/wildlife/species', async () => {
-        const base = (await import('@contracts/examples/getWildlifeSpecies.ok.json')).default;
-        return HttpResponse.json({
-          ...base,
-          meta: { ...base.meta, warnings: ['gbif.unavailable'] },
-        });
-      }),
-    );
-    renderRoute('/safety');
-    expect(await screen.findByText(/GBIF\) are currently unavailable/)).toBeInTheDocument();
+  it('shows error states for each section', async () => {
+    setScenario('error');
+    renderRoute(LINK);
+    await waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
+    for (const a of screen.getAllByRole('alert'))
+      expect(a).toHaveTextContent('temporarily unavailable');
   });
 });

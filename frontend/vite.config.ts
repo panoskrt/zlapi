@@ -1,6 +1,8 @@
 /// <reference types="vitest/config" />
+import { rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, loadEnv, type ProxyOptions } from 'vite';
+import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import tailwindcss from 'tailwindcss';
@@ -10,23 +12,38 @@ const contractsDir = fileURLToPath(new URL('../contracts', import.meta.url));
 const dataDir = fileURLToPath(new URL('../data', import.meta.url));
 const bff = 'http://localhost:5080';
 
+/** The local basemap (hundreds of MB) is served separately (BFF wwwroot/tiles or a mount), never bundled. */
+function dropBasemapFromBuild(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'zlapi-drop-basemap',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      rmSync(resolve(outDir, 'tiles/greece.pmtiles'), { force: true });
+      rmSync(resolve(outDir, 'tiles/greece.pmtiles.sha256'), { force: true });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const mocks = env.VITE_MOCKS === '1';
 
-  // In mock mode (MSW) nothing is proxied: /api is answered by the MSW worker and
-  // /tiles/* is served from public/ (style.json, plus greece.pmtiles after `make tiles`).
+  // In mock mode (MSW) nothing is proxied: /api is answered by the MSW worker.
   const proxy: Record<string, ProxyOptions> = mocks
     ? {}
     : {
+        // The basemap (`make tiles`) is served from public/tiles in every dev mode.
         '/api': { target: bff, changeOrigin: false },
-        // style.json lives in public/; everything else under /tiles comes from the BFF.
-        '^/tiles/(?!style\\.json).*': { target: bff, changeOrigin: false },
       };
 
   return {
     plugins: [
       react(),
+      dropBasemapFromBuild(),
       // Serves /mockServiceWorker.js from the installed msw package (dev + mock mode only).
       ...(mocks ? [msw({ mode: 'worker-only' })] : []),
       VitePWA({

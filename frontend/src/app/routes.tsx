@@ -1,12 +1,12 @@
 import { Navigate, type RouteObject } from 'react-router';
-import { Layout } from './Layout';
+import { Shell } from './Shell';
 import { NotFound, RouteError } from './RouteError';
 
 /** Every route from PLAN §9. Feature screens are code-split. No /report in v1 (D-12). */
 export const routes: RouteObject[] = [
   {
     path: '/',
-    element: <Layout />,
+    element: <Shell />,
     errorElement: <RouteError />,
     hydrateFallbackElement: <div aria-busy="true" />,
     children: [
@@ -24,7 +24,7 @@ export const routes: RouteObject[] = [
       {
         path: 'summits/:id',
         lazy: async () => ({
-          Component: (await import('../features/summits/SummitDetailPage')).SummitDetailPage,
+          Component: (await import('../features/summits/SummitPage')).SummitPage,
         }),
       },
       {

@@ -78,3 +78,20 @@ export async function settle(page: Page): Promise<void> {
   await expect(page.getByRole('status').filter({ hasText: /…/ })).toHaveCount(0);
   await page.waitForTimeout(300);
 }
+
+/** A date `days` after today in Europe/Athens (shared links ignore past dates). */
+export function dateInAthens(days: number): string {
+  const [y, m, d] = todayInAthens().split('-').map(Number);
+  const dt = new Date(Date.UTC(y ?? 2026, (m ?? 1) - 1, (d ?? 1) + days, 12));
+  return dt.toISOString().slice(0, 10);
+}
+
+/** The shareable trip fragment for the example route. */
+export function tripHash(days = 1, time = '06:30'): string {
+  return `r=${encodeURIComponent(examplePolyline())}&d=${dateInAthens(days)}&t=${time}`;
+}
+
+/** Sets the UI language before the app boots. */
+export async function setLanguage(page: Page, lang: 'el' | 'en' = 'en'): Promise<void> {
+  await page.addInitScript((l) => localStorage.setItem('zlapi.lang', l), lang);
+}

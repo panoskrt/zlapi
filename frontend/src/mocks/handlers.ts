@@ -37,8 +37,20 @@ function problem(body: { status: number }) {
 }
 
 /** Rewrites every occurrence of the example's date so hourly times follow the requested date. */
+/** Moves an example (July, +03:00) to another date, keeping wall-clock times in Europe/Athens. */
+function moveDate(json: string, from: string, to: string): string {
+  const name = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Athens',
+    timeZoneName: 'shortOffset',
+  })
+    .formatToParts(new Date(`${to}T12:00:00Z`))
+    .find((p) => p.type === 'timeZoneName')?.value;
+  const offset = name === 'GMT+2' ? '+02:00' : '+03:00';
+  return json.split(from).join(to).split('+03:00').join(offset);
+}
+
 function withDate<T extends { date: string }>(example: T, date: string): T {
-  return JSON.parse(JSON.stringify(example).split(example.date).join(date)) as T;
+  return JSON.parse(moveDate(JSON.stringify(example), example.date, date)) as T;
 }
 
 function fold(s: string): string {
@@ -99,7 +111,7 @@ export const handlers = [
     return HttpResponse.json({ ...summitOk, summit });
   }),
 
-  http.post('*/api/routes/analyze', () => {
+  http.post('*/api/routes/analyze', async ({ request }) => {
     switch (getScenario()) {
       case 'error':
         return problem(unavailable);
@@ -107,8 +119,15 @@ export const handlers = [
         return problem(routeOutOfArea);
       case 'too_large':
         return problem(routeTooLarge);
-      default:
-        return HttpResponse.json(routeOk);
+      default: {
+        // Echo the submitted geometry so the mocked route is drawn where the user put it.
+        const body = (await request.json().catch(() => ({}))) as { polyline?: unknown };
+        const polyline =
+          typeof body.polyline === 'string' && body.polyline.length > 0
+            ? body.polyline
+            : routeOk.polyline;
+        return HttpResponse.json({ ...routeOk, polyline });
+      }
     }
   }),
 
@@ -118,7 +137,7 @@ export const handlers = [
     const example = getScenario() === 'fire_degraded' ? briefingFireDegraded : briefingOk;
     const exampleDate = example.schedule[0]?.time.slice(0, 10) ?? '2026-07-02';
     const date = body.date ?? exampleDate;
-    const json = JSON.stringify(example).split(exampleDate).join(date);
+    const json = moveDate(JSON.stringify(example), exampleDate, date);
     return HttpResponse.json(JSON.parse(json) as Schemas['Briefing']);
   }),
 

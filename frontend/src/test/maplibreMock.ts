@@ -1,4 +1,4 @@
-/* A recording fake of the maplibre-gl surface used by MapView (unit tests run without WebGL). */
+/* A recording fake of the maplibre-gl surface used by MapCanvas (unit tests run without WebGL). */
 type Handler = (e: unknown) => void;
 
 interface FakeSource {
@@ -16,10 +16,17 @@ export class Map {
   readonly calls: { method: string; args: unknown[] }[] = [];
   minZoom = 0;
   zoom: number;
+  center: { lng: number; lat: number };
+  /** What `queryRenderedFeatures` answers (set by tests to simulate clicking a drawn point). */
+  renderedFeatures: { properties: Record<string, unknown> }[] = [];
+  readonly canvas = { style: { cursor: '' } };
 
   constructor(options: Record<string, unknown>) {
     this.options = options;
     this.zoom = typeof options.zoom === 'number' ? options.zoom : 0;
+    this.minZoom = typeof options.minZoom === 'number' ? options.minZoom : 0;
+    const c = Array.isArray(options.center) ? (options.center as number[]) : [0, 0];
+    this.center = { lng: c[0] ?? 0, lat: c[1] ?? 0 };
     Map.instances.push(this);
     queueMicrotask(() => this.emit('load', {}));
   }
@@ -67,6 +74,27 @@ export class Map {
 
   getZoom(): number {
     return this.zoom;
+  }
+
+  getCenter(): { lng: number; lat: number } {
+    return this.center;
+  }
+
+  getCanvas(): { style: { cursor: string } } {
+    return this.canvas;
+  }
+
+  queryRenderedFeatures(): { properties: Record<string, unknown> }[] {
+    return this.renderedFeatures;
+  }
+
+  resize(): void {
+    this.calls.push({ method: 'resize', args: [] });
+  }
+
+  /** Simulates a click on the map at a position (and on whatever `renderedFeatures` holds). */
+  click(lng: number, lat: number): void {
+    this.emit('click', { point: { x: 0, y: 0 }, lngLat: { lng, lat } });
   }
 
   fitBounds(...args: unknown[]): void {

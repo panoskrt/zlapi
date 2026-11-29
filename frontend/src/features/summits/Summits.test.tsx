@@ -1,152 +1,231 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
+import routeOk from '@contracts/examples/analyzeRoute.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
-import { renderRoute } from '../../test/render';
 import { addDays, todayInAthens } from '../../lib/format';
+import { listSummits } from '../../lib/offline/store';
+import { useTrip } from '../../state/trip';
+import { Map as FakeMap } from '../../test/maplibreMock';
+import { renderRoute } from '../../test/render';
+
+const featuredList = () =>
+  screen.getByRole('heading', { name: 'Featured summits' }).nextElementSibling as HTMLElement;
 
 describe('/summits', () => {
   it('lists featured summits and searches accent-insensitively', async () => {
     const { user } = renderRoute('/summits');
-    const featured = await screen.findByTestId('featured-list');
-    expect(within(featured).getAllByRole('link')).toHaveLength(3);
-    await user.type(screen.getByRole('searchbox', { name: 'Search summits' }), 'μυτικας');
-    const results = await screen.findByTestId('search-results');
-    await waitFor(() => expect(within(results).getAllByRole('link')).toHaveLength(1));
-    expect(within(results).getByRole('link')).toHaveAttribute('href', '/summits/olympus-mytikas');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Is the summit a go?' }),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(within(featuredList()).getAllByRole('link')).toHaveLength(3));
+    expect(within(featuredList()).getByRole('link', { name: /Mytikas/ })).toHaveAttribute(
+      'href',
+      '/summits/olympus-mytikas',
+    );
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search summits' }), 'γκαμηλα');
+    const heading = await screen.findByRole('heading', { name: 'Search results' });
+    await waitFor(() =>
+      expect(within(heading.nextElementSibling as HTMLElement).getAllByRole('link')).toHaveLength(
+        1,
+      ),
+    );
+    expect(screen.getByRole('link', { name: /Gamila/ })).toHaveAttribute(
+      'href',
+      '/summits/tymfi-gamila',
+    );
   });
 
-  it('shows an empty search result', async () => {
+  it('says so when nothing matches', async () => {
     const { user } = renderRoute('/summits');
-    await screen.findByTestId('featured-list');
-    await user.type(screen.getByRole('searchbox'), 'zzz');
-    expect(await screen.findByText('No summits match your search.')).toBeInTheDocument();
+    await screen.findByRole('link', { name: /Mytikas/ });
+    await user.type(screen.getByRole('searchbox', { name: 'Search summits' }), 'zzz');
+    expect(await screen.findByText(/No summit matches that name/)).toBeInTheDocument();
   });
 
-  it('shows an error state', async () => {
+  it('highlights the summit of the current trip', async () => {
+    useTrip.getState().setSummit('smolikas');
+    renderRoute('/summits');
+    const links = await screen.findAllByRole('link', { name: /Smolikas/ });
+    expect(links[0]).toHaveTextContent('your trip');
+  });
+
+  it('opens a summit from the map', async () => {
+    const { router } = renderRoute('/summits');
+    await screen.findByRole('link', { name: /Mytikas/ });
+    await waitFor(() => {
+      const pts = FakeMap.instances.at(-1)?.getSource('points')?.data as
+        { features: unknown[] } | undefined;
+      expect(pts?.features).toHaveLength(3);
+    });
+    const map = FakeMap.instances.at(-1);
+    if (!map) throw new Error('map');
+    map.renderedFeatures = [{ properties: { id: 'smolikas' } }];
+    map.click(20.9, 40.1);
+    await waitFor(() => expect(router.state.location.pathname).toBe('/summits/smolikas'));
+  });
+
+  it('shows a loading state', async () => {
+    server.use(http.get('*/api/summits', () => new Promise<never>(() => undefined)));
+    renderRoute('/summits');
+    expect(await screen.findByRole('status', { name: 'Loading…' })).toBeInTheDocument();
+  });
+
+  it('shows an error state with retry', async () => {
     setScenario('error');
     renderRoute('/summits');
-    expect(await screen.findByRole('alert')).toHaveTextContent('temporarily unavailable');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('temporarily unavailable');
+    expect(within(alert).getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 });
 
 describe('/summits/:id', () => {
-  it('renders header, date strip, verdict with text, factors, hourly table, disclaimer and freshness', async () => {
+  it('renders the go window with score, reasons, hourly table, disclaimer and sources', async () => {
     const today = todayInAthens();
     renderRoute(`/summits/olympus-mytikas?date=${today}`);
     expect(await screen.findByRole('heading', { level: 1, name: 'Mytikas' })).toBeInTheDocument();
     expect(screen.getByText('2,918 m')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Save/ })).toBeInTheDocument();
-    const strip = await screen.findByTestId('date-strip');
-    expect(within(strip).getAllByRole('button')).toHaveLength(5);
 
-    const window = await screen.findByTestId('window');
-    expect(window).toHaveAttribute('data-date', today);
-    // Default scenario: day 0 → go. Verdict is text, not colour alone.
-    expect(screen.getByTestId('verdict-text')).toHaveTextContent('Good to go');
-    expect(screen.getByRole('img', { name: 'Score 95 of 100' })).toBeInTheDocument();
-    expect(screen.getByTestId('headline')).toHaveTextContent('Good conditions expected.');
-    const factors = screen.getByTestId('factor-list');
-    expect(within(factors).getAllByRole('listitem')).toHaveLength(7);
-    expect(within(factors).getByText('Wind gusts')).toBeInTheDocument();
-    expect(
-      screen.getByRole('table', { name: 'Hourly forecast at summit altitude' }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText('Best window').length).toBeGreaterThan(0);
-    expect(screen.getAllByTestId('disclaimer').length).toBeGreaterThan(0);
-    expect(screen.getByTestId('freshness')).toHaveTextContent('Forecast issued');
-    expect(screen.getByLabelText('Data sources')).toHaveTextContent('Open-Meteo');
-  });
+    const strip = screen.getByRole('radiogroup', { name: 'Choose a date' });
+    const days = within(strip).getAllByRole('radio');
+    expect(days).toHaveLength(5);
+    expect(days[0]).toHaveAttribute('aria-checked', 'true');
+    expect(days[0]).toHaveTextContent('Today');
+    // Default mock cycle: today go, +1 caution, +2 no-go. Verdicts are words, not colours alone.
+    await waitFor(() => expect(days[1]).toHaveTextContent('Caution'));
+    expect(days[2]).toHaveTextContent('No-go');
 
-  it('switching the date updates the factors', async () => {
-    const today = todayInAthens();
-    const { user } = renderRoute(`/summits/olympus-mytikas?date=${today}`);
-    await screen.findByTestId('window');
-    expect(screen.getByTestId('verdict-text')).toHaveTextContent('Good to go');
-    const strip = screen.getByTestId('date-strip');
-    const [, second] = within(strip).getAllByRole('button');
-    if (!second) throw new Error('missing day');
-    await user.click(second);
-    await waitFor(() =>
-      expect(screen.getByTestId('window')).toHaveAttribute('data-date', addDays(today, 1)),
+    expect(await screen.findByText('Good conditions expected.')).toBeInTheDocument();
+    expect(screen.getByText('95')).toBeInTheDocument();
+    expect(screen.getByText('Best window 08:00–17:00')).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { name: 'Why this score' })).toBeInTheDocument();
+    expect(screen.getByText('Wind gusts')).toBeInTheDocument();
+    expect(screen.getByText('Caution −5')).toBeInTheDocument();
+
+    const table = screen.getByRole('table', { name: /Hourly forecast at summit altitude/ });
+    expect(within(table).getAllByRole('row').length).toBeGreaterThan(5);
+    expect(within(table).getAllByText('(best window)').length).toBeGreaterThan(0);
+
+    expect(screen.getByText('Advisory only.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the disclaimer' })).toHaveAttribute(
+      'href',
+      '/disclaimer',
     );
-    expect(screen.getByTestId('verdict-text')).toHaveTextContent('Go with caution');
-    const gusts = screen.getByTestId('factor-list').querySelector('[data-factor="gusts"]');
-    expect(gusts).toHaveTextContent('Caution');
+    expect(screen.getByText(/Forecast fetched/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '© EFFIS / Copernicus EMS' })).toBeInTheDocument();
   });
 
-  it('greys out a stale score and says the forecast is old', async () => {
+  it('switches date from the strip and keeps it in the URL', async () => {
+    const { user, router } = renderRoute('/summits/olympus-mytikas');
+    await screen.findByText('Good conditions expected.');
+    const day2 = within(screen.getByRole('radiogroup', { name: 'Choose a date' })).getAllByRole(
+      'radio',
+    )[2];
+    if (!day2) throw new Error('day');
+    await user.click(day2);
+    expect(day2).toHaveAttribute('aria-checked', 'true');
+    expect(router.state.location.search).toBe(`?date=${addDays(todayInAthens(), 2)}`);
+    expect(
+      await screen.findByText('Thunderstorms are likely — do not go above the tree line.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/No window of two or more hours/)).toBeInTheDocument();
+  });
+
+  it('greys out a stale forecast and says why', async () => {
     setScenario('stale');
     renderRoute('/summits/olympus-mytikas');
-    expect(await screen.findByTestId('stale-message')).toHaveTextContent('The forecast is old');
-    expect(screen.getByTestId('score-ring')).toHaveAttribute('data-stale', 'true');
-    expect(screen.getByText(/older than expected/)).toBeInTheDocument();
+    expect(await screen.findByText('Forecast is old')).toBeInTheDocument();
+    expect(screen.getByText(/score is greyed out/)).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Warnings' })).toHaveTextContent(
+      'The forecast is older than expected',
+    );
+    expect(screen.getByText('95')).toHaveClass('text-muted');
   });
 
-  it('climatology shows a seasonal outlook and no score', async () => {
+  it('shows typical conditions beyond the forecast horizon', async () => {
+    renderRoute(`/summits/olympus-mytikas?date=${addDays(todayInAthens(), 20)}`);
+    expect(await screen.findByText('Seasonal outlook')).toBeInTheDocument();
+    expect(screen.getByText(/beyond the forecast horizon/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Typical conditions' })).toBeInTheDocument();
+    expect(screen.getByText('Max temperature')).toBeInTheDocument();
+    expect(screen.getByText('Max wind')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.queryByText('Why this score')).not.toBeInTheDocument();
+    expect(screen.getByText('Advisory only.')).toBeInTheDocument();
+  });
+
+  it('shows the climatology scenario for a date in range', async () => {
     setScenario('climatology');
     renderRoute('/summits/olympus-mytikas');
-    expect(await screen.findByTestId('seasonal-outlook')).toHaveTextContent('Seasonal outlook');
-    expect(screen.queryByTestId('score-ring')).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Typical conditions' })).toBeInTheDocument();
     expect(
-      screen.getByRole('table', { name: 'Typical conditions (p10 / p50 / p90)' }),
+      screen.getByText('Beyond the forecast range: seasonal outlook only.'),
     ).toBeInTheDocument();
   });
 
-  it('labels days beyond the forecast horizon as seasonal', async () => {
-    server.use(
-      http.get('*/api/config', () =>
-        HttpResponse.json({
-          features: { calibratedTimeModel: false },
-          client: {
-            mapStyleUrl: '/tiles/style.json',
-            supportedLanguages: ['el', 'en'],
-            forecastHorizonDays: 2,
-            staleAfterHours: 6,
-          },
-        }),
-      ),
+  it('saves and unsaves the summit on this device', async () => {
+    const { user } = renderRoute('/summits/olympus-mytikas');
+    const save = await screen.findByRole('button', { name: 'Save' });
+    expect(save).toHaveAttribute('aria-pressed', 'false');
+    await user.click(save);
+    expect(await screen.findByRole('button', { name: 'Saved' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
     );
+    expect(await listSummits()).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Saved' }));
+    expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument();
+    expect(await listSummits()).toHaveLength(0);
+  });
+
+  it('suggests planning a route when there is no trip, and links to safety', async () => {
     renderRoute('/summits/olympus-mytikas');
-    const strip = await screen.findByTestId('date-strip');
-    await waitFor(() => expect(within(strip).getAllByText('Seasonal')).toHaveLength(3));
+    expect(await screen.findByRole('link', { name: 'Plan a route' })).toHaveAttribute(
+      'href',
+      '/plan',
+    );
+    expect(await screen.findByRole('link', { name: 'Wildlife & herds here' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/safety\?lat=40\.\d+&lon=22\.\d+&alt=2918$/),
+    );
   });
 
-  it('shows no-go with its text', async () => {
-    setScenario('no_go');
+  it('hands the chosen date to the trip briefing', async () => {
+    useTrip.getState().setRoute(routeOk.polyline, 'Mytikas');
+    const date = addDays(todayInAthens(), 1);
+    const { user, router } = renderRoute(`/summits/smolikas?date=${date}`);
+    await user.click(await screen.findByRole('link', { name: 'Briefing for this date' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/briefing'));
+    expect(useTrip.getState()).toMatchObject({ date, summitId: 'smolikas' });
+  });
+
+  it('shows a loading state for the window', async () => {
+    server.use(http.get('*/api/summits/:id/window', () => new Promise<never>(() => undefined)));
     renderRoute('/summits/olympus-mytikas');
-    expect(await screen.findByTestId('verdict-text')).toHaveTextContent('Do not go');
-    expect(screen.getByTestId('headline')).toHaveTextContent('Thunderstorms are likely');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mytikas' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading…' })).toBeInTheDocument();
   });
 
-  it('shows not found for an unknown summit', async () => {
-    renderRoute('/summits/nowhere');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Not found.');
-  });
-
-  it('shows an error state when the window fails', async () => {
+  it('shows an error when the window fails', async () => {
     server.use(
       http.get('*/api/summits/:id/window', () =>
-        HttpResponse.json({ status: 503, code: 'upstream.unavailable' }, { status: 503 }),
+        HttpResponse.json(
+          { title: 'x', status: 503, code: 'upstream.unavailable' },
+          { status: 503, headers: { 'Content-Type': 'application/problem+json' } },
+        ),
       ),
     );
     renderRoute('/summits/olympus-mytikas');
     expect(await screen.findByRole('alert')).toHaveTextContent('temporarily unavailable');
   });
 
-  it('saves the summit on this device', async () => {
-    const { user } = renderRoute('/summits/olympus-mytikas');
-    await screen.findByRole('heading', { level: 1, name: 'Mytikas' });
-    await user.click(screen.getByRole('button', { name: /Save/ }));
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Saved/ })).toHaveAttribute('aria-pressed', 'true'),
-    );
-  });
-
-  it('shows loading while the window loads', async () => {
-    server.use(http.get('*/api/summits/:id/window', () => new Promise<never>(() => undefined)));
-    renderRoute('/summits/olympus-mytikas');
-    expect(await screen.findByText('Loading the forecast…')).toBeInTheDocument();
+  it('shows an error for an unknown summit', async () => {
+    renderRoute('/summits/nowhere');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
   });
 });

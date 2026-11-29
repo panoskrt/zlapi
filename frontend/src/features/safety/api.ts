@@ -15,7 +15,8 @@ export interface SafetyQuery {
   alt?: number | undefined;
 }
 
-export function useWildlife({ lat, lon, month, alt }: SafetyQuery) {
+export function useWildlife(q: SafetyQuery | null) {
+  const { lat, lon, month, alt } = q ?? { lat: 0, lon: 0, month: 1, alt: undefined };
   const query = {
     lat: round(lat),
     lon: round(lon),
@@ -26,15 +27,18 @@ export function useWildlife({ lat, lon, month, alt }: SafetyQuery) {
     queryKey: ['wildlife', query],
     queryFn: ({ signal }) =>
       unwrap(api.GET('/api/wildlife/species', { params: { query }, signal })),
+    enabled: q !== null,
     staleTime: 60 * 60 * 1000,
   });
 }
 
-export function useHerdSafety({ lat, lon, month }: SafetyQuery) {
+export function useHerdSafety(q: SafetyQuery | null) {
+  const { lat, lon, month } = q ?? { lat: 0, lon: 0, month: 1 };
   const query = { lat: round(lat), lon: round(lon), month };
   return useQuery({
     queryKey: ['herd', query],
     queryFn: ({ signal }) => unwrap(api.GET('/api/safety/animals', { params: { query }, signal })),
+    enabled: q !== null,
     staleTime: 60 * 60 * 1000,
   });
 }

@@ -1,25 +1,4 @@
 {
-  "nav": {
-    "plan": "Plan",
-    "decide": "Decide",
-    "briefing": "Briefing",
-    "safety": "Safety",
-    "help": "Help",
-    "saved": "Saved",
-    "about": "Methodology",
-    "data": "Data & licences",
-    "disclaimer": "Disclaimer",
-    "main": "Main",
-    "tabs": "Sections",
-    "footer": "About zlAPI",
-    "skip": "Skip to content",
-    "language": "Language",
-    "breadcrumb": "Breadcrumb",
-    "lang": {
-      "el": "ΕΛ",
-      "en": "EN"
-    }
-  },
   "actions": {
     "retry": "Try again",
     "cancel": "Cancel"
@@ -194,8 +173,9 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "locate": "Show my location",
-    "toggle3d": "Toggle 3D view",
-    "noWebGL": "The map needs WebGL, which is not available in this browser. All route information is still shown in the panels."
+    "toggle3d": "Tilt the map",
+    "noWebGL": "The map needs WebGL, which is not available in this browser. All route information is still shown in the panels.",
+    "noBasemap": "Basemap not installed (make tiles) — overlays still work"
   },
   "steepness": {
     "band": {
@@ -206,260 +186,193 @@
     }
   },
   "plan": {
-    "title": "Plan a route",
-    "subtitle": "Upload a GPX/KML/GeoJSON track or pick two points on the map.",
-    "mode": {
-      "label": "Route input",
-      "file": "File",
-      "waypoints": "Two waypoints"
+    "panel": "Route panel",
+    "mapRegion": "Route map",
+    "mapLabel": "Map of the route, coloured by steepness",
+    "analysing": "Analysing the route…",
+    "map": {
+      "start": "Start",
+      "end": "Finish"
     },
-    "drop": {
-      "title": "Drop a route file here",
-      "formats": "GPX, KML or GeoJSON — parsed on your device",
-      "choose": "Choose file"
+    "start": {
+      "eyebrow": "Step 1 · Plan",
+      "title": "Where are you heading?",
+      "body": "Bring a route and get distance, climb, moving time, difficulty, steep and exposed sections, all on the map.",
+      "dropTitle": "Drop a GPX, KML or GeoJSON file",
+      "dropFormats": "Parsed on your device. Up to 50,000 points.",
+      "choose": "Choose a file",
+      "drawTitle": "Draw it on the map",
+      "drawBody": "Pick a start and a finish; we find a hiking route between them.",
+      "samples": "Or try a classic route",
+      "try": "Try it",
+      "privacy": "Your route stays on this device and in the page link. There are no accounts."
     },
-    "chip": {
-      "points": "{{points}} points",
-      "pointsSimplified": "{{points}} points → {{simplified}} simplified"
-    },
-    "waypoints": {
-      "hint": "Click the map to set the start, then the end — or type coordinates.",
+    "draw": {
+      "eyebrow": "Two points",
+      "title": "Pick start and finish",
+      "body": "Tap the map once for the start and once for the finish.",
+      "tapMap": "Tap the map…",
       "from": "Start",
-      "to": "End",
-      "lat": "Latitude",
-      "lon": "Longitude",
-      "analyze": "Analyse route"
+      "to": "Finish",
+      "orsNote": "The route between the points comes from openrouteservice (foot-hiking). It needs an API key on the server.",
+      "analyse": "Find route",
+      "reset": "Start over",
+      "name": "Route between two points",
+      "hintStart": "Tap the start point",
+      "hintEnd": "Now tap the finish",
+      "hintDone": "Ready — or tap again to restart"
     },
-    "analyzing": "Analysing the route…",
-    "empty": "No route yet. Your route stays on this device and in the page link.",
-    "stats": {
+    "result": {
+      "eyebrow": "Your route",
+      "untitled": "Untitled route",
+      "points": "{{input}} points → {{simplified}} after simplification",
+      "change": "New route",
       "distance": "Distance",
       "ascent": "Ascent",
-      "maxAlt": "Max altitude",
-      "descent": "Descent"
-    },
-    "time": {
-      "title": "Walking time",
-      "range": "{{from}} – {{to}}",
-      "moving": "Moving time, no breaks.",
-      "model": {
-        "naismith": "Naismith",
-        "tobler": "Tobler",
-        "calibrated": "Calibrated"
-      },
-      "notEnabled": "Not enabled",
-      "breaksNote": "Add about 10 min per hour for breaks, plus time for photos, navigation and the group's pace."
+      "descent": "Descent",
+      "maxAlt": "Highest point",
+      "minAlt": "lowest {{alt}} m",
+      "timeTitle": "Moving time",
+      "movingTime": "Range of the time models, without breaks.",
+      "calibrated": "Calibrated",
+      "breaks": "Add about 10 minutes per hour for breaks, more for a group or heavy packs.",
+      "difficulty": "Difficulty",
+      "steepness": "Steepness along the route",
+      "exposedTitle": "Steep and exposed sections",
+      "exposedNone": "No sustained steep sections were found.",
+      "exposedNote": "Based on terrain only; ridges and scrambles are not yet detected.",
+      "profile": "Elevation profile",
+      "tripTitle": "When are you going?",
+      "date": "Date",
+      "start": "Start time",
+      "briefing": "Build trip briefing",
+      "window": "Check summit window"
     },
     "grade": {
-      "title": "Difficulty",
-      "provisional": "Provisional grade from terrain steepness only (SAC-style T1–T6).",
-      "code": {
-        "T1": "Hiking",
-        "T2": "Mountain hiking",
-        "T3": "Demanding mountain hiking",
-        "T4": "Alpine hiking",
-        "T5": "Demanding alpine hiking",
-        "T6": "Difficult alpine hiking"
-      },
-      "reason": {
-        "max_grade_100m": "Steepest 100 m stretch",
-        "high_altitude": "High altitude (≥ 2,500 m)",
-        "exposed_sections": "Steep exposed sections"
-      }
+      "T1": "T1 · Easy hike",
+      "T2": "T2 · Mountain hike",
+      "T3": "T3 · Demanding",
+      "T4": "T4 · Alpine hike",
+      "T5": "T5 · Demanding alpine",
+      "T6": "T6 · Difficult alpine"
     },
-    "steepness": {
-      "title": "Steepness"
+    "reason": {
+      "max_grade_100m": "Steepest 100 m stretch sets the grade",
+      "high_altitude": "Reaches high altitude (2,500 m or more)",
+      "exposed_sections": "Has steep, exposed sections"
     },
     "exposed": {
-      "title": "Exposed sections",
-      "none": "No steep exposed sections detected.",
-      "km": "km {{from}}–{{to}}",
-      "severity": {
-        "high": "High",
-        "caution": "Caution"
-      },
-      "reason": {
-        "steep": "Very steep (≥ 40 %) for 100 m or more",
-        "sustained_steep": "Sustained steep ground (≥ 30 %) for 300 m or more"
-      }
+      "steep": "very steep (≥ 40 %)",
+      "sustained_steep": "sustained steep (≥ 30 %)"
     },
-    "cta": {
-      "window": "Check summit window",
-      "briefing": "Build trip briefing"
-    },
-    "map": {
-      "label": "Route map",
-      "layer": {
-        "route": "Steepness",
-        "exposed": "Exposed"
-      }
-    },
-    "profile": {
-      "title": "Elevation profile",
-      "caption": "Elevation profile along the route",
-      "position": "Position along route",
-      "readout": "km {{km}} · {{alt}} m · {{grade}} %",
-      "hint": "Hover the profile or move the slider"
+    "severity": {
+      "high": "High",
+      "caution": "Caution"
     }
   },
-  "summits": {
-    "title": "Decide: summit window",
-    "subtitle": "Go / no-go for a summit and a day, from the forecast at summit altitude.",
-    "search": {
-      "label": "Search summits",
-      "placeholder": "e.g. Mytikas, Μύτικας, Smolikas"
-    },
-    "results": "Results",
-    "noResults": "No summits match your search.",
-    "featured": "Featured summits",
-    "open": "open"
-  },
-  "summit": {
-    "back": "All summits",
-    "save": "Save",
-    "saved": "Saved",
-    "dates": "Choose a day",
-    "seasonalShort": "Seasonal",
-    "otherDate": "Other date",
-    "horizon": "Forecast available {{days}} days ahead; later dates show a seasonal outlook.",
-    "loadingWindow": "Loading the forecast…",
-    "scoreLabel": "Score {{score}} of 100",
-    "noScore": "No score",
-    "staleShort": "forecast is old",
-    "verdictText": {
-      "go": "Good to go",
-      "caution": "Go with caution",
-      "no_go": "Do not go",
-      "unknown": "No verdict"
-    },
-    "stale": "The forecast is old (issued {{time}}). The score is greyed out — check again before you go.",
-    "seasonalOutlook": "Seasonal outlook",
-    "climatologyNote": "This date is beyond the forecast range, so there is no score — only typical conditions for this time of year (2005–2024).",
-    "why": "Why this score",
-    "factor": {
-      "noData": "no data",
-      "penalty": "−{{penalty}}"
-    },
-    "hourly": {
-      "title": "Hourly at summit altitude ({{alt}} m)",
-      "best": "Best window",
-      "noBest": "No window of 2+ hours without a bad factor.",
-      "caption": "Hourly forecast at summit altitude",
-      "time": "Time",
-      "temp": "Temp",
-      "chill": "Feels",
-      "wind": "Wind",
-      "gust": "Gust",
-      "precip": "Rain",
-      "storm": "Storm",
-      "units": "Temperatures in °C, wind in km/h, rain in mm/h."
-    },
-    "climatology": {
-      "title": "Typical conditions (p10 / p50 / p90)",
-      "p10": "p10",
-      "p50": "Median",
-      "p90": "p90",
-      "tempMax": "Max temperature",
-      "windMax": "Max wind"
-    },
-    "freshness": "Forecast issued {{time}}.",
-    "freshnessClimatology": "Seasonal statistics, not a forecast."
-  },
   "briefing": {
-    "title": "Trip briefing",
-    "meta": "{{date}} · start {{time}} · {{km}} km · +{{ascent}} m",
-    "noRoute": "No route yet. Analyse a route first, then build its briefing.",
-    "goPlan": "Go to Plan",
-    "date": "Date",
-    "start": "Start time",
-    "loading": "Building the briefing…",
+    "eyebrow": "Trip briefing",
+    "breadcrumb": "Breadcrumb",
+    "startAt": "start {{time}}",
     "copyLink": "Copy link",
     "copied": "Link copied",
     "print": "Print A4",
-    "save": {
-      "button": "Save offline ({{size}})",
-      "saving": "Saving…",
-      "size": "Briefing {{data}} + map area ≈ {{tiles}} ({{count}} tiles)",
-      "done": "Saved on this device.",
-      "noTiles": "Map tiles were not available, so only the briefing and rescue context were saved.",
-      "error": "Could not save on this device."
+    "saveOffline": "Save offline ({{size}})",
+    "saved": "Saved on this device with {{size}} of map tiles. It will open offline from Saved and Help.",
+    "savedNoTiles": "Saved on this device (without map tiles: the basemap is not installed).",
+    "controlsNote": "Changing the date or start time updates the forecast window, the schedule and the link.",
+    "loading": "Building your briefing…",
+    "details": "Details",
+    "mapLabel": "Map of {{name}}",
+    "empty": {
+      "title": "No trip yet",
+      "body": "A briefing needs a route and a date. Plan a route first.",
+      "action": "Plan a route"
     },
-    "advisory": "Advisory only: plan with official forecasts and local knowledge, and turn back if conditions worsen.",
     "verdict": {
-      "go": "Go — conditions look suitable",
-      "caution": "Caution — go prepared, with a turnaround plan",
-      "no_go": "No-go — postpone or choose another route",
-      "unknown": "No verdict — some information is missing"
+      "label": "Overall",
+      "go": "Looks good",
+      "caution": "Go with caution",
+      "no_go": "Don't go",
+      "unknown": "Can't tell yet",
+      "noWindow": "The summit forecast is not available, so no overall verdict can be given."
+    },
+    "section": {
+      "degraded": "Incomplete",
+      "unavailable": "Unavailable"
     },
     "stage": {
       "plan": "Plan",
       "decide": "Decide",
-      "safe": "Stay safe",
+      "safety": "Stay safe",
       "help": "Get help"
     },
-    "max": "max",
-    "movingTime": "moving time",
-    "exposedCount_one": "{{count}} exposed section",
-    "exposedCount_other": "{{count}} exposed sections",
-    "fire": "Fire danger",
-    "herds": "Herds & sheepdogs",
-    "windowUnavailable": "Summit forecast unavailable.",
-    "rescueUnavailable": "Rescue context unavailable.",
-    "emergency": "Emergency: call 112",
-    "openPlan": "Open in Plan",
-    "openSummit": "Open summit window",
-    "openSafety": "Open Safety",
-    "openHelp": "Open Help",
+    "decide": {
+      "score": "Score",
+      "verdict": "Verdict",
+      "window": "Best window",
+      "noWindow": "none",
+      "unavailable": "The summit forecast is unavailable right now."
+    },
+    "safety": {
+      "fire": "Fire danger",
+      "herds": "Flocks & sheepdogs",
+      "noHerd": "No known pasture"
+    },
+    "help": {
+      "note": "Rough, provisional estimates. Save offline so this is available without signal.",
+      "unavailable": "Rescue context is unavailable right now."
+    },
     "schedule": {
       "title": "Suggested schedule",
       "start": "Start",
       "refuge": "Refuge",
       "highest_point": "Highest point",
-      "turnaround": "Turnaround time",
+      "turnaround": "Turn back by",
       "sunset": "Sunset",
-      "turnaroundNote": "Turn back at this time even if you have not reached the top."
-    },
-    "tripName": "Route {{km}} km · {{date}}"
+      "turnaroundNote": "Earlier of: bad weather arriving, or the time you need to be down before dark.",
+      "turnaroundBeforeStart": "This is before your start time — conditions are already bad."
+    }
   },
   "safety": {
-    "title": "Stay safe: wildlife & herds",
-    "location": "{{place}} · {{month}}",
-    "defaultPlace": "Mount Olympus (example)",
-    "cell": "cell {{id}} ({{size}} km)",
-    "useMyLocation": "Use my location",
+    "eyebrow": "Step 3 · Stay safe",
+    "title": "Herds and wildlife",
+    "body": "Sheepdogs guarding flocks are the most common animal encounter in the Greek mountains. See what to expect around your route and how to behave.",
+    "location": "Place",
+    "noLocation": "No place chosen yet",
+    "source": {
+      "link": "The summit you were looking at",
+      "trip": "Highest point of “{{name}}”",
+      "map": "The point you tapped on the map",
+      "gps": "Your current location"
+    },
+    "cell": "Cell {{id}} · {{km}} km",
+    "useGps": "Use my location",
+    "orTap": "or tap anywhere on the map",
+    "month": "Month",
+    "emptyTitle": "Choose a place",
+    "emptyBody": "Plan a route, use your location, or tap the map to see herds and wildlife there.",
     "herd": {
-      "title": "Herds & sheepdogs",
-      "risk": {
-        "low": "Low risk",
-        "moderate": "Moderate risk",
-        "high": "High risk"
-      },
-      "active": "Grazing season now",
-      "inactive": "Outside grazing season",
-      "season": "{{from}}–{{to}}",
-      "confidence": {
-        "low": "low confidence",
-        "medium": "medium confidence",
-        "high": "high confidence"
-      },
-      "none": "No known herd zone"
+      "title": "Flocks and sheepdogs",
+      "offSeason": "Off season",
+      "zone": "Known summer pasture, grazed {{from}}–{{to}} (confidence: {{confidence}}).",
+      "noZone": "No known summer pasture here, but flocks and dogs can appear anywhere in the mountains."
+    },
+    "confidence": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
     },
     "species": {
       "title": "Wildlife you may meet",
-      "none": "No notable species expected here this month.",
-      "presenceLabel": "Presence of {{name}}",
-      "protection": "Protection",
-      "noProtection": "none listed",
-      "gbif_one": "{{n}} GBIF record in this cell",
-      "gbif_other": "{{n}} GBIF records in this cell"
+      "presence": "Presence",
+      "records_one": "{{n}} record in this cell since 2000 (GBIF)",
+      "records_other": "{{n}} records in this cell since 2000 (GBIF)",
+      "none": "No species of note are expected here this month."
     },
-    "generalization": "Locations are generalized to {{size}} × {{size}} km cells to protect sensitive species. They show where a species may be, not where it was seen.",
-    "map": {
-      "label": "Wildlife and herd map",
-      "wildlife": "Wildlife",
-      "herd": "Herds",
-      "legend": "Shaded cells: generalized areas"
-    }
+    "generalization": "Protected-species information is shown for {{km}} km grid cells, never exact locations, so it cannot be used to find animals.",
+    "mapRegion": "Map of the generalized cell",
+    "mapLabel": "Map; tap to choose a place"
   },
   "geo": {
     "locating": "Finding your position…",
@@ -468,53 +381,67 @@
   },
   "help": {
     "title": "Get help",
+    "online": "Online",
+    "offline": "Offline",
+    "offlineSaved": "Offline · saved {{time}}",
     "call112": "Call 112",
-    "call112Hint": "112 works across the EU, also without credit. Tell them your position below.",
-    "badge": {
-      "online": "Online",
-      "offline": "Offline",
-      "saved": "saved {{time}}"
-    },
+    "call112Sub": "Free, works across the EU, even without credit",
     "position": {
       "title": "Your position",
-      "decimal": "Decimal",
-      "dms": "Degrees",
-      "egsa87": "ΕΓΣΑ87",
-      "utm": "UTM",
-      "altitude": "Altitude",
-      "accuracy": "Accuracy",
-      "unknown": "unknown",
-      "copy": "Copy position",
-      "copied": "Copied",
-      "sms": "Share by SMS",
-      "smsBody": "My position: {{decimal}} (ΕΓΣΑ87 {{egsa}})",
-      "fromSaved": "From the last saved trip — your device position is not available."
-    },
-    "savedContext": "Showing the last saved context: {{name}} (saved {{time}}).",
-    "nearest": {
-      "title": "Nearest",
-      "kind": {
-        "refuge": "Refuge",
-        "water": "Water",
-        "helipad": "Helipad",
-        "roadhead": "Road access"
+      "source": {
+        "gps": "From your phone's GPS",
+        "trip": "Highest point of your planned route (not your live position)",
+        "manual": "Entered by hand",
+        "saved": "From the last saved rescue context"
       },
-      "staffed": "staffed",
-      "unstaffed": "unstaffed",
-      "note": "Straight-line distance and bearing; time is a rough walking estimate."
+      "accuracy": "±{{m}} m",
+      "dms": "Degrees, minutes, seconds",
+      "altitude": "Altitude",
+      "altUnknown": "unknown",
+      "none": "Your position is not available yet. Allow location access, or choose another source below.",
+      "other": "Other ways to set the position",
+      "use": {
+        "gps": "My GPS",
+        "trip": "Route high point",
+        "saved": "Last saved"
+      },
+      "lat": "Latitude",
+      "lon": "Longitude"
+    },
+    "copy": "Copy all formats",
+    "copied": "Copied",
+    "sms": "Send by SMS",
+    "smsBody": "I need help. My position: {{decimal}} (ΕΓΣΑ87 {{egsa}})",
+    "nearest": {
+      "title": "Nearest help",
+      "staffed": "Staffed refuge",
+      "unstaffed": "Unstaffed shelter",
+      "needPosition": "Set a position to see the nearest refuge, water, helipad and road.",
+      "offline": "You are offline. Save a trip offline from its briefing to keep this list available."
+    },
+    "kind": {
+      "refuge": "Refuge",
+      "water": "Water",
+      "helipad": "Helipad",
+      "roadhead": "Road access"
+    },
+    "signal": {
+      "title": "Phone signal",
+      "unknown": "Unknown",
+      "body": "Coverage data is not available. 112 can reach any network; if a call fails, move higher and try SMS."
     },
     "rescue": {
-      "title": "Signal & rescue",
-      "signal": "Mobile signal",
-      "coverageUnknown": "Unknown",
-      "ground": "Ground rescue",
-      "helicopter": {
-        "weather_dependent": "Helicopter: weather dependent",
-        "unlikely_at_night": "Helicopter: unlikely at night"
+      "title": "Rough rescue time",
+      "hours": "{{min}}–{{max}} h",
+      "ground": "by a ground team from the nearest road",
+      "heli": {
+        "weather_dependent": "A helicopter may be possible, depending on weather.",
+        "unlikely_at_night": "A helicopter is unlikely at night."
       },
-      "provisional": "Rough, provisional estimate of how long a ground team may take to reach you."
+      "none": "Set a position to see an estimate.",
+      "failed": "No estimate right now: the rescue data could not be loaded."
     },
-    "noPosition": "Allow location access to see your coordinates and the nearest refuge, water and road access."
+    "offlineTip": "Tip: this page works offline. Coordinates are computed on your device."
   },
   "saved": {
     "title": "Saved trips",
@@ -613,5 +540,96 @@
     "10": "October",
     "11": "November",
     "12": "December"
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "home": "zlAPI home",
+    "tagline": "Greek mountains, safely",
+    "mainNav": "Main navigation",
+    "footerNav": "About this site",
+    "language": "Language",
+    "saved": "Saved",
+    "myTrip": "My trip",
+    "briefing": "Briefing",
+    "about": "Methodology",
+    "data": "Data & licences",
+    "disclaimer": "Disclaimer",
+    "footerNote": "Advisory only. In an emergency call 112.",
+    "nav": {
+      "plan": "Plan",
+      "decide": "Decide",
+      "safety": "Safety",
+      "help": "Help"
+    }
+  },
+  "ui": {
+    "scoreOf100": "of 100",
+    "profileCaption": "Elevation profile, coloured by steepness",
+    "profilePosition": "Position on route",
+    "profileReadout": "{{km}} km · {{alt}} m · {{grade}} %",
+    "profileHint": "Move along the profile to see the point on the map"
+  },
+  "decide": {
+    "list": {
+      "eyebrow": "Step 2 · Decide",
+      "title": "Is the summit a go?",
+      "body": "Pick a summit to see a go / no-go score for the next days, at summit altitude, with the reasons behind it.",
+      "search": "Search summits",
+      "placeholder": "Mytikas, Smolikas, Γκαμήλα…",
+      "tripSummit": "your trip",
+      "featured": "Featured summits",
+      "results": "Search results",
+      "none": "No summit matches that name. Try the Greek or the Latin spelling.",
+      "mapRegion": "Summit map",
+      "mapLabel": "Map of summits; select one to open its forecast"
+    },
+    "summit": {
+      "back": "All summits",
+      "eyebrow": "Summit window",
+      "save": "Save",
+      "saved": "Saved",
+      "dates": "Choose a date",
+      "today": "Today",
+      "seasonal": "Seasonal",
+      "forDate": "Conditions for {{date}}",
+      "windowHours": "08:00–16:00 at summit altitude",
+      "seasonalOutlook": "Seasonal outlook",
+      "staleBadge": "Forecast is old",
+      "staleBody": "This forecast is older than expected, so the score is greyed out. Conditions may have changed — check again before you go.",
+      "climatologyBody": "This date is beyond the forecast horizon. Below are typical conditions for this time of year (2005–2024), not a forecast.",
+      "bestWindow": "Best window {{from}}–{{to}}",
+      "noWindow": "No window of two or more hours without a bad factor.",
+      "whyTitle": "Why this score",
+      "hourlyTitle": "Hour by hour at the summit",
+      "hourlyCaption": "Hourly forecast at summit altitude; the best window is highlighted",
+      "hourlyNote": "Wind in km/h, precipitation in mm. Highlighted rows are the best window.",
+      "inBestWindow": "best window",
+      "time": "Time",
+      "temp": "Temp",
+      "chill": "Feels",
+      "wind": "Wind",
+      "gust": "Gusts",
+      "precip": "Rain",
+      "storm": "Storm",
+      "climatologyTitle": "Typical conditions",
+      "tempMax": "Max temperature",
+      "windMax": "Max wind",
+      "p10": "Cool / calm (10%)",
+      "p50": "Typical",
+      "p90": "Warm / windy (90%)",
+      "climatologyNote": "Percentiles over the day of year ± 7 days, 2005–2024 (Open-Meteo archive).",
+      "noClimatology": "No seasonal data is available for this summit yet.",
+      "issued": "Forecast fetched {{time}}",
+      "mapLabel": "Summit location",
+      "nextTitle": "Next step",
+      "nextWithTrip": "Use this date for your trip briefing, or check wildlife and herds around the summit.",
+      "nextNoTrip": "Plan a route to this summit to get a full trip briefing.",
+      "toBriefing": "Briefing for this date",
+      "toPlan": "Plan a route",
+      "toSafety": "Wildlife & herds here"
+    }
+  },
+  "info": {
+    "eyebrow": "About zlAPI"
   }
 }
