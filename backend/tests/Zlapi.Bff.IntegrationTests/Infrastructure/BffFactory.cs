@@ -35,6 +35,7 @@ public sealed class BffFactory(IReadOnlyDictionary<string, string?>? overrides =
                 ["Upstreams:OpenRouteService:BaseUrl"] = "http://127.0.0.1:9/ors/",
                 ["Upstreams:Effis:BaseUrl"] = "http://127.0.0.1:9/",
                 ["Upstreams:Gbif:BaseUrl"] = "http://127.0.0.1:9/gbif/",
+                ["Upstreams:MetNorway:BaseUrl"] = "http://127.0.0.1:9/metno/",
                 ["ReferenceData:Path"] = TestDataPath,
                 ["RateLimits:DefaultPerMinute"] = "10000",
                 ["RateLimits:AnalyzePerMinute"] = "10000",

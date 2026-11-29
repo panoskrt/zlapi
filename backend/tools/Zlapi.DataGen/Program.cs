@@ -14,7 +14,7 @@ Http.Refresh = args.Contains("--refresh");
 
 if (command is null || (command != "all" && !order.Contains(command)))
 {
-    Console.Error.WriteLine("usage: Zlapi.DataGen <osm|climatology|gbif-taxa|fixtures|validate|all> [--refresh] [--offline-meteo] [--plan] [--strict] [--plan] [--offline-meteo]");
+    Console.Error.WriteLine("usage: Zlapi.DataGen <osm|climatology|gbif-taxa|fixtures|validate|all> [--refresh] [--offline-meteo] [--om-budget=N] [--plan] [--strict]");
     return 2;
 }
 
@@ -26,6 +26,19 @@ Console.CancelKeyPress += (_, e) =>
 };
 
 using var http = new Http();
+if (args.FirstOrDefault(a => a.StartsWith("--om-budget=", StringComparison.Ordinal)) is { } budgetArg)
+{
+    if (!double.TryParse(budgetArg["--om-budget=".Length..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var budget) || budget < 0)
+    {
+        Console.Error.WriteLine("--om-budget=N needs a non-negative number of weighted Open-Meteo calls");
+        return 2;
+    }
+
+    http.OpenMeteoBudget = budget;
+}
+
+Console.WriteLine(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"Open-Meteo budget for this run: {http.OpenMeteoBudget:0} weighted calls (free tier: 10,000/day per IP)"));
+
 if (args.Contains("--offline-meteo"))
 {
     http.OpenMeteoBlocked = "--offline-meteo: Open-Meteo not called, cached data only";

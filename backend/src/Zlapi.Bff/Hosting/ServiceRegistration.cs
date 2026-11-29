@@ -6,6 +6,7 @@ using Zlapi.Bff.Services;
 using Zlapi.Integrations.Effis;
 using Zlapi.Integrations.Gbif;
 using Zlapi.Integrations.Http;
+using Zlapi.Integrations.MetNorway;
 using Zlapi.Integrations.OpenMeteo;
 using Zlapi.Integrations.OpenRouteService;
 using Zlapi.ReferenceData;
@@ -21,6 +22,7 @@ public static class ServiceRegistration
         services.AddHttpClient<OpenRouteServiceClient>(UpstreamNames.OpenRouteService);
         services.AddHttpClient<EffisClient>(UpstreamNames.Effis);
         services.AddHttpClient<GbifClient>(UpstreamNames.Gbif);
+        services.AddHttpClient<MetNorwayClient>(UpstreamNames.MetNorway);
         services.AddTransient(sp =>
         {
             var ors = sp.GetRequiredService<IOptions<UpstreamsOptions>>().Value.OpenRouteService;

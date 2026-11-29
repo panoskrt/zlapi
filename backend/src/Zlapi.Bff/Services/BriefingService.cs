@@ -77,7 +77,7 @@ public sealed class BriefingService(
 
         // Sections.
         var windowHealth = window is null ? SectionHealth.Unavailable
-            : window.Dto.Kind == WindowKind.Climatology || window.Dto.Meta.Warnings.Any(w => w.StartsWith("factor.unknown", StringComparison.Ordinal) || w == "forecast.stale")
+            : window.Dto.Kind == WindowKind.Climatology || window.Dto.Meta.Warnings.Any(w => w.StartsWith("factor.unknown", StringComparison.Ordinal) || w is "forecast.stale" or "forecast.reduced_detail")
                 ? SectionHealth.Degraded : SectionHealth.Ok;
         var fireHealth = fireResult is null ? SectionHealth.Unavailable : fireResult.Level == FireLevel.Unavailable ? SectionHealth.Degraded : SectionHealth.Ok;
         var wildHealth = wild is null ? SectionHealth.Unavailable : wild.Species.Any(s => s.Meta.Warnings.Count > 0) ? SectionHealth.Degraded : SectionHealth.Ok;

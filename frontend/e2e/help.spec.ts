@@ -21,7 +21,13 @@ test.describe('with GPS', () => {
   test('112, client-computed position, SMS body and nearest list (axe clean)', async ({ page }) => {
     await page.goto('/help');
     await expect(page.getByRole('heading', { level: 1, name: 'Get help' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Call 112/ })).toHaveAttribute('href', 'tel:112');
+    const call = page.getByRole('button', { name: /Call 112/ });
+    await expect(call).toHaveAccessibleDescription(/hold for 10 seconds/i);
+    // A short press must not dial: it only shows the "released too early" hint.
+    await call.dispatchEvent('pointerdown', { button: 0, pointerId: 1, isPrimary: true });
+    await page.waitForTimeout(400);
+    await call.dispatchEvent('pointerup', { button: 0, pointerId: 1, isPrimary: true });
+    await expect(call).toContainText(/Released too early/);
     await expect(page.getByTestId('coord-decimal')).toHaveText('40.08391, 22.36270');
     await expect(page.getByTestId('coord-egsa')).toHaveText('X 360 258 · Y 4 438 068');
     await expect(page.getByText('40°05′02″N 22°21′46″E')).toBeVisible();
@@ -120,7 +126,7 @@ test.describe('offline', () => {
       await expect(page.getByText(/^Offline · saved/)).toBeVisible();
       await expect(page.getByText('Spilios Agapitos refuge (A)')).toBeVisible();
     }
-    await expect(page.getByRole('link', { name: /Call 112/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Call 112/ })).toBeVisible();
     await context.setOffline(false);
   });
 });

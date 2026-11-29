@@ -19,6 +19,12 @@ public static class WeatherMath
     public static double LapseRateC(double tempC, double fromAltM, double toAltM) => tempC - (6.5 * (toAltM - fromAltM) / 1000);
 
     /// <summary>
+    /// Freezing level estimated from the temperature at <paramref name="altM"/> with the standard lapse rate
+    /// (6.5 °C/km): altM + T / 6.5 × 1000. Used only when the forecast has no freezing-level field (MET Norway).
+    /// </summary>
+    public static double FreezingLevelFromTemp(double tempC, double altM) => altM + (tempC / 6.5 * 1000);
+
+    /// <summary>
     /// Linear interpolation of pressure-level wind at <paramref name="altM"/> by geopotential height,
     /// clamped to the nearer level outside the 750–700 hPa span.
     /// </summary>

@@ -16,6 +16,10 @@ internal sealed class ClimatologyCommand(Http http)
     public const int WindowDays = 7;
     private static readonly double[] Quantiles = [0.1, 0.5, 0.9];
 
+    /// <summary>One summit's archive call (2 variables × 20 years) as Open-Meteo counts it: ≈ 522 calls.</summary>
+    public static readonly double ArchiveWeight =
+        Http.OpenMeteoWeight(2, new DateOnly(LastYear, 12, 31).DayNumber - new DateOnly(FirstYear, 1, 1).DayNumber + 1);
+
     public async Task RunAsync(CancellationToken ct)
     {
         var summits = JsonOut.ReadFile(Path.Combine(Repo.Data, "summits.geojson"))["features"]!.AsArray()
@@ -38,7 +42,7 @@ internal sealed class ClimatologyCommand(Http http)
                 $"https://archive-api.open-meteo.com/v1/archive?latitude={s.Lat}&longitude={s.Lon}&elevation={s.AltM}" +
                 $"&start_date={FirstYear}-01-01&end_date={LastYear}-12-31&daily=temperature_2m_max,wind_speed_10m_max&timezone=Europe%2FAthens");
             var body = Http.TryReadCache(url, "archive");
-            if (body is null && http.OpenMeteoBlocked is null)
+            if (body is null && http.TrySpendOpenMeteo(ArchiveWeight))
             {
                 try
                 {
@@ -78,7 +82,7 @@ internal sealed class ClimatologyCommand(Http http)
 
         if (pending.Count > 0)
         {
-            Console.WriteLine($"  climatology INCOMPLETE: {pending.Count} featured summits still need an archive call (Open-Meteo blocked): {string.Join(", ", pending)}");
+            Console.WriteLine($"  climatology INCOMPLETE: {pending.Count} featured summits still need an archive call (Open-Meteo blocked or the run budget spent; rerun to resume): {string.Join(", ", pending)}");
         }
 
         Manifest.Update(null);

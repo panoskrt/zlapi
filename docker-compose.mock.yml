@@ -18,3 +18,4 @@ services:
       Upstreams__OpenRouteService__ApiKey: offline-placeholder
       Upstreams__Effis__BaseUrl: http://wiremock/
       Upstreams__Gbif__BaseUrl: http://wiremock/gbif/
+      Upstreams__MetNorway__BaseUrl: ""   # offline: no forecast fallback

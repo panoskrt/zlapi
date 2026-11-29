@@ -111,11 +111,13 @@ public static class RouteAnalyzer
             segGrade[i] = GradeAt(d, h, (d[i] + d[i + 1]) / 2);
         }
 
-        // Times.
+        // Times. Tobler's slope for each 25 m segment is the centred 100 m window grade at its midpoint, not the
+        // raw Δh of the segment: with a ~90 m DEM a single 25 m step can rise 50–70 m (200–280 %), where
+        // Tobler's speed tends to zero and one segment alone adds hours (deviation from §11.2, approved).
         var tobler = new double[n];
         for (var i = 1; i < n; i++)
         {
-            tobler[i] = tobler[i - 1] + TimeModels.ToblerSegmentMin(segLen[i - 1], h[i] - h[i - 1]);
+            tobler[i] = tobler[i - 1] + TimeModels.ToblerSegmentMin(segLen[i - 1], segGrade[i - 1] / 100 * segLen[i - 1]);
         }
 
         var naismith = TimeModels.NaismithMin(route.DistanceKm, ascent);

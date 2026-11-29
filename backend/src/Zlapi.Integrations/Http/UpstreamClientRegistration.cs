@@ -10,8 +10,9 @@ public static class UpstreamNames
     public const string OpenRouteService = "OpenRouteService";
     public const string Effis = "Effis";
     public const string Gbif = "Gbif";
+    public const string MetNorway = "MetNorway";
 
-    public static IReadOnlyList<string> All { get; } = [OpenMeteo, OpenRouteService, Effis, Gbif];
+    public static IReadOnlyList<string> All { get; } = [OpenMeteo, OpenRouteService, Effis, Gbif, MetNorway];
 }
 
 /// <summary>Settings for one upstream client, independent of the BFF's options classes.</summary>
@@ -51,6 +52,13 @@ public static class UpstreamClientRegistration
             o.TotalRequestTimeout.Timeout = attempt * 3;
             var sampling = attempt * 2;
             o.CircuitBreaker.SamplingDuration = sampling > TimeSpan.FromSeconds(30) ? sampling : TimeSpan.FromSeconds(30);
+            // A 429, a spent budget or a 429 cooldown won't clear within the retry delays (Open-Meteo's daily limit
+            // sends Retry-After of several hours, which the retry would otherwise wait on until the total timeout):
+            // fail at once. UpstreamBudgetHandler records the cooldown from Retry-After.
+            o.Retry.ShouldHandle = args => ValueTask.FromResult(
+                args.Outcome.Exception is not UpstreamBudgetExceededException
+                && args.Outcome.Result?.StatusCode != System.Net.HttpStatusCode.TooManyRequests
+                && HttpClientResiliencePredicates.IsTransient(args.Outcome));
         });
 
         builder.AddHttpMessageHandler(sp =>

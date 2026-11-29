@@ -17,6 +17,13 @@ public sealed class WeatherMathGoldenTests
     public void LapseRate_1000MHigher_Is6_5CColder() => WeatherMath.LapseRateC(10, 1000, 2000).ShouldBe(3.5, 1e-9);
 
     [Theory]
+    [InlineData(-6.5, 2918, 1918)]
+    [InlineData(0, 2000, 2000)]
+    [InlineData(3.25, 1500, 2000)]
+    public void FreezingLevelFromTemp_UsesStandardLapseRate(double tempC, double altM, double expected) =>
+        WeatherMath.FreezingLevelFromTemp(tempC, altM).ShouldBe(expected, 1e-9);
+
+    [Theory]
     [InlineData(2500, 40, 2400, 60, 3000, 43.333)] // between levels
     [InlineData(2000, 40, 2400, 60, 3000, 40)] // below 750 hPa → clamp
     [InlineData(3200, 40, 2400, 60, 3000, 60)] // above 700 hPa → clamp

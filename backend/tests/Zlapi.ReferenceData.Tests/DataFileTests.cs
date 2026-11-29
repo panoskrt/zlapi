@@ -7,6 +7,10 @@ namespace Zlapi.ReferenceData.Tests;
 /// <summary>§5.4: every /data file validates against its schema; ids are unique; coordinates are inside Greece.</summary>
 public sealed class DataFileTests
 {
+    // One instance per schema: JsonSchema.Net registers each $id globally and refuses to load the same one twice,
+    // which several files sharing a schema (data/climatology/*.json) would otherwise trigger.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, JsonSchema> Schemas = new(StringComparer.Ordinal);
+
     public static TheoryData<string, string> Files
     {
         get
@@ -25,7 +29,7 @@ public sealed class DataFileTests
     [MemberData(nameof(Files))]
     public void ValidatesAgainstSchema(string file, string schema)
     {
-        var s = JsonSchema.FromText(File.ReadAllText(Path.Combine(RepoData.DataDir, "schemas", schema)));
+        var s = Schemas.GetOrAdd(schema, name => JsonSchema.FromText(File.ReadAllText(Path.Combine(RepoData.DataDir, "schemas", name))));
         using var instance = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(RepoData.DataDir, file)));
 
         var result = s.Evaluate(instance.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });

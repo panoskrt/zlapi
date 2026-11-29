@@ -7,6 +7,7 @@ using Zlapi.Bff.Dtos;
 using Zlapi.Bff.Errors;
 using Zlapi.Domain.Weather;
 using Zlapi.Integrations.Http;
+using Zlapi.Integrations.MetNorway;
 using Zlapi.Integrations.OpenMeteo;
 using Zlapi.Integrations.OpenRouteService;
 using Zlapi.ReferenceData;
@@ -20,6 +21,7 @@ public static class Sources
     public static readonly Source OpenMeteo = new() { Name = "Open-Meteo", Url = "https://open-meteo.com/", Licence = "CC-BY-4.0" };
     public static readonly Source Ors = new() { Name = "openrouteservice", Url = "https://openrouteservice.org/", Licence = "CC-BY-4.0" };
     public static readonly Source Effis = new() { Name = "EFFIS / Copernicus EMS", Url = "https://forest-fire.emergency.copernicus.eu/", Licence = "CC-BY-4.0" };
+    public static readonly Source MetNorway = new() { Name = "MET Norway", Url = "https://api.met.no/", Licence = "CC-BY-4.0" };
     public static readonly Source Gbif = new() { Name = "GBIF.org", Url = "https://www.gbif.org/", Licence = "CC-BY-4.0" };
     public static readonly Source ReferenceData = new() { Name = "zlAPI reference data", Url = "https://example.invalid/zlapi/data", Licence = "CC-BY-4.0" };
 
@@ -96,8 +98,18 @@ public static class Mapping
 }
 
 /// <summary>Serializable forecast cache entry.</summary>
-public sealed record ForecastEntry(DateTimeOffset FetchedAt, IReadOnlyList<HourlyWeather> Hours, IReadOnlyList<SunDay> Sun)
+/// <summary>Which upstream produced a forecast. MET Norway is the reduced-detail fallback.</summary>
+public enum ForecastSource
 {
+    OpenMeteo,
+    MetNorway,
+}
+
+public sealed record ForecastEntry(DateTimeOffset FetchedAt, IReadOnlyList<HourlyWeather> Hours, IReadOnlyList<SunDay> Sun, ForecastSource Source = ForecastSource.OpenMeteo)
+{
+    /// <summary>Attribution for the forecast's upstream.</summary>
+    public Source Attribution => Source == ForecastSource.MetNorway ? Sources.MetNorway : Sources.OpenMeteo;
+
     public (DateTimeOffset Sunrise, DateTimeOffset Sunset)? SunOn(DateOnly date) =>
         Sun.FirstOrDefault(s => s.Date == date) is { } d ? (d.Sunrise, d.Sunset) : null;
 }
@@ -105,10 +117,19 @@ public sealed record ForecastEntry(DateTimeOffset FetchedAt, IReadOnlyList<Hourl
 public sealed record SunDay(DateOnly Date, DateTimeOffset Sunrise, DateTimeOffset Sunset);
 
 /// <summary>
-/// Forecasts cached for <c>Cache:ForecastMinutes</c>; the last good copy is kept in memory for 24 h and served
-/// (marked stale by age) when the upstream fails. No runtime files or external cache (D-03).
+/// Forecasts cached for <c>Cache:ForecastMinutes</c>; the last good copy is kept in memory for 24 h. When Open-Meteo
+/// fails: a last good copy still within <c>Domain:StaleAfterHours</c> is served first; otherwise MET Norway's
+/// reduced-detail forecast (cached the same way); otherwise an older last good copy (marked stale by age).
+/// No runtime files or external cache (D-03).
 /// </summary>
-public sealed class ForecastProvider(OpenMeteoClient client, HybridCache cache, TimeProvider time, LastGoodForecasts lastGood, Microsoft.Extensions.Options.IOptions<Options.CacheOptions> cacheOptions)
+public sealed class ForecastProvider(
+    OpenMeteoClient client,
+    MetNorwayClient metNorway,
+    HybridCache cache,
+    TimeProvider time,
+    LastGoodForecasts lastGood,
+    Microsoft.Extensions.Options.IOptions<Options.CacheOptions> cacheOptions,
+    Microsoft.Extensions.Options.IOptions<Options.DomainOptions> domainOptions)
 {
     private static readonly TimeSpan LastGoodTtl = TimeSpan.FromHours(24);
     private readonly ConcurrentDictionary<string, ForecastEntry> _lastGood = lastGood.Entries;
@@ -116,6 +137,11 @@ public sealed class ForecastProvider(OpenMeteoClient client, HybridCache cache, 
     public async Task<(ForecastEntry Entry, bool FromFallback)> GetAsync(double lat, double lon, double altM, CancellationToken ct)
     {
         var key = string.Create(CultureInfo.InvariantCulture, $"fc:{lat:F4}:{lon:F4}:{altM:F0}");
+        var options = new HybridCacheEntryOptions
+        {
+            Expiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes),
+            LocalCacheExpiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes),
+        };
         try
         {
             var entry = await cache.TrackedAsync(
@@ -124,19 +150,51 @@ public sealed class ForecastProvider(OpenMeteoClient client, HybridCache cache, 
                 async token =>
                 {
                     var f = await client.GetForecastAsync(lat, lon, altM, token).ConfigureAwait(false);
-                    return new ForecastEntry(time.GetUtcNow(), f.Hours, f.Sun.Select(kv => new SunDay(kv.Key, kv.Value.Sunrise, kv.Value.Sunset)).ToList());
+                    return new ForecastEntry(time.GetUtcNow(), f.Hours, Sun(f));
                 },
-                new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes), LocalCacheExpiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes) },
+                options,
                 cancellationToken: ct).ConfigureAwait(false);
             _lastGood[key] = entry;
             Prune();
             return (entry, false);
         }
-        catch (Exception ex) when (Upstream.IsFailure(ex, ct) && _lastGood.TryGetValue(key, out var last) && time.GetUtcNow() - last.FetchedAt < LastGoodTtl)
+        catch (Exception ex) when (Upstream.IsFailure(ex, ct))
         {
-            return (last, true);
+            var age = _lastGood.TryGetValue(key, out var last) ? time.GetUtcNow() - last.FetchedAt : TimeSpan.MaxValue;
+            if (age < TimeSpan.FromHours(domainOptions.Value.StaleAfterHours))
+            {
+                return (last!, true);
+            }
+
+            try
+            {
+                var met = await cache.TrackedAsync(
+                    "forecast-metno",
+                    "met" + key,
+                    async token =>
+                    {
+                        var f = await metNorway.GetForecastAsync(lat, lon, altM, token).ConfigureAwait(false);
+                        return new ForecastEntry(time.GetUtcNow(), f.Hours, Sun(f), ForecastSource.MetNorway);
+                    },
+                    options,
+                    cancellationToken: ct).ConfigureAwait(false);
+                return (met, true);
+            }
+            catch (Exception metEx) when (Upstream.IsFailure(metEx, ct))
+            {
+                if (age < LastGoodTtl)
+                {
+                    return (last!, true);
+                }
+
+                // Report the primary upstream's failure (e.g. Open-Meteo's quota), not the fallback's.
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(ex).Throw();
+                throw;
+            }
         }
     }
+
+    private static List<SunDay> Sun(Forecast f) => f.Sun.Select(kv => new SunDay(kv.Key, kv.Value.Sunrise, kv.Value.Sunset)).ToList();
 
     private void Prune()
     {

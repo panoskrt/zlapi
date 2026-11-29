@@ -32,6 +32,11 @@ internal sealed class Elevation(Http http)
             var lats = string.Join(',', batch.Select(k => k.Split(',')[0]));
             var lons = string.Join(',', batch.Select(k => k.Split(',')[1]));
             var url = $"https://api.open-meteo.com/v1/elevation?latitude={lats}&longitude={lons}";
+            if (!http.TrySpendOpenMeteo(Http.OpenMeteoWeight(1, 1, batch.Count)))
+            {
+                break;
+            }
+
             string body;
             try
             {

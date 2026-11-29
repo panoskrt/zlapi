@@ -14,6 +14,7 @@ import { Spinner, cx } from '../../ui/primitives';
 import { useRouteAnalysis } from '../plan/api';
 import { useLatestRescue } from '../saved/api';
 import { useRescueContext } from './api';
+import { HoldToCall } from './HoldToCall';
 
 type Source = 'gps' | 'trip' | 'manual' | 'saved';
 interface HelpPosition {
@@ -213,16 +214,7 @@ export function HelpPage() {
         </span>
       </div>
 
-      <a
-        href="tel:112"
-        className="flex min-h-[88px] items-center justify-center gap-4 rounded-panel bg-emergency px-6 text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-help-accent"
-      >
-        <Icon name="phone" size={34} strokeWidth={2.2} />
-        <span>
-          <span className="block text-3xl font-extrabold leading-none">{t('help.call112')}</span>
-          <span className="mt-1 block text-sm font-medium text-white">{t('help.call112Sub')}</span>
-        </span>
-      </a>
+      <HoldToCall />
 
       <Panel title={t('help.position.title')} icon="pin">
         {pos && formats ? (

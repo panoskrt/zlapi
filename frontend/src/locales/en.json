@@ -115,7 +115,8 @@
     "label": "Warnings",
     "generic": "Data note: {{code}}",
     "forecast": {
-      "stale": "The forecast is older than expected; conditions may have changed."
+      "stale": "The forecast is older than expected; conditions may have changed.",
+      "reduced_detail": "Open-Meteo is unavailable, so this forecast comes from MET Norway with less detail: no gust, visibility or thunderstorm-probability data. Gusts are estimated from wind, the freezing level from temperature, and storm risk is scored only when thunder is forecast."
     },
     "fire": {
       "unavailable": "Fire danger data is currently unavailable."
@@ -386,6 +387,13 @@
     "offlineSaved": "Offline · saved {{time}}",
     "call112": "Call 112",
     "call112Sub": "Free, works across the EU, even without credit",
+    "hold": {
+      "hint": "Press and hold for 10 seconds to call. This prevents accidental calls.",
+      "keepHolding": "Keep holding… {{s}} s",
+      "secondsLeft": "{{s}} seconds",
+      "released": "Released too early. Hold for 10 seconds to call.",
+      "calling": "Calling 112…"
+    },
     "position": {
       "title": "Your position",
       "source": {

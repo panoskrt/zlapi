@@ -31,6 +31,53 @@ public sealed class UpstreamBudgetTracker(TimeProvider timeProvider)
         }
     }
 
+    private readonly ConcurrentDictionary<string, DateTimeOffset> _rateLimitedUntil = new(StringComparer.Ordinal);
+
+    /// <summary>Records that the upstream answered 429 and should not be called again before <paramref name="until"/>.</summary>
+    public void MarkRateLimited(string upstream, DateTimeOffset until)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(upstream);
+        _rateLimitedUntil.AddOrUpdate(upstream, until, (_, existing) => existing > until ? existing : until);
+    }
+
+    /// <summary>The tracker's clock (UTC).</summary>
+    public DateTimeOffset Now => timeProvider.GetUtcNow();
+
+    /// <summary>True while a 429 cooldown for the upstream is running.</summary>
+    public bool IsRateLimited(string upstream) =>
+        _rateLimitedUntil.TryGetValue(upstream, out var until) && timeProvider.GetUtcNow() < until;
+
+    /// <summary>When the upstream may be called again after a 429: <c>Retry-After</c> if given, else Open-Meteo's
+    /// limit name in the body (daily → next UTC midnight, hourly → next hour), else one minute.</summary>
+    public static DateTimeOffset CooldownEnd(DateTimeOffset now, TimeSpan? retryAfter, DateTimeOffset? retryAt, string? body)
+    {
+        var max = now.AddDays(1);
+        DateTimeOffset end;
+        if (retryAfter is { } delta && delta > TimeSpan.Zero)
+        {
+            end = now + delta;
+        }
+        else if (retryAt is { } at && at > now)
+        {
+            end = at;
+        }
+        else if (body?.Contains("daily", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            end = new DateTimeOffset(now.UtcDateTime.Date.AddDays(1), TimeSpan.Zero);
+        }
+        else if (body?.Contains("hourly", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            var u = now.UtcDateTime;
+            end = new DateTimeOffset(u.Year, u.Month, u.Day, u.Hour, 0, 0, TimeSpan.Zero).AddHours(1);
+        }
+        else
+        {
+            end = now.AddMinutes(1);
+        }
+
+        return end < max ? end : max;
+    }
+
     /// <summary>Calls made today (UTC) for the upstream.</summary>
     public int UsedToday(string upstream)
     {
@@ -41,18 +88,40 @@ public sealed class UpstreamBudgetTracker(TimeProvider timeProvider)
     private readonly record struct DailyCount(DateOnly Day, int Count);
 }
 
-/// <summary>Innermost handler on every upstream client: each real attempt (including retries) spends budget.</summary>
+/// <summary>
+/// Innermost handler on every upstream client: each real attempt (including retries) spends budget. After a 429
+/// it fails fast until the upstream's limit resets, so retries and later requests don't each wait for the
+/// resilience pipeline's timeouts while the upstream keeps refusing (a spent daily quota lasts until midnight UTC).
+/// </summary>
 public sealed class UpstreamBudgetHandler(string upstream, int dailyBudget, UpstreamBudgetTracker tracker) : DelegatingHandler
 {
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        if (!tracker.TryConsume(upstream, dailyBudget))
+        if (tracker.IsRateLimited(upstream) || !tracker.TryConsume(upstream, dailyBudget))
         {
             UpstreamMetrics.BudgetRejections.Add(1, new KeyValuePair<string, object?>("upstream", upstream));
             throw new UpstreamBudgetExceededException(upstream);
         }
 
-        return base.SendAsync(request, cancellationToken);
+        var response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
+        {
+            string? body = null;
+            try
+            {
+                await response.Content.LoadIntoBufferAsync(cancellationToken).ConfigureAwait(false);
+                body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            }
+            catch (HttpRequestException)
+            {
+                // No body: fall back to the header or the default cooldown.
+            }
+
+            var retry = response.Headers.RetryAfter;
+            tracker.MarkRateLimited(upstream, UpstreamBudgetTracker.CooldownEnd(tracker.Now, retry?.Delta, retry?.Date, body));
+        }
+
+        return response;
     }
 }
 

@@ -326,7 +326,7 @@ Agents stop at these and ask with `HUMAN-GATE: H<n>`. They may finish everything
 
 ### 11.2 Time models (minutes; round display ranges to 5 min)
 - **Naismith:** `t = 60 · (distanceKm / 5 + ascentM / 600)`.
-- **Tobler:** for each 25 m segment with slope `s = Δh/Δx`: `v = 6 · exp(−3.5 · |s + 0.05|)` km/h; `t = Σ 60 · Δx_km / v`.
+- **Tobler:** for each 25 m segment with slope `s` = the centred 100 m window grade at the segment midpoint (the same grade as `gradePct`, as a fraction): `v = 6 · exp(−3.5 · |s + 0.05|)` km/h; `t = Σ 60 · Δx_km / v`. *(Revised 2026-11-29: the raw per-segment `Δh/Δx` is unusable on the ~90 m DEM, where one 25 m step can rise 50–70 m; it gave 12,000 min for Prionia → Mytikas against 290 min with the 100 m window.)*
 - **Calibrated:** `null` unless `Features:CalibratedTimeModel=true`, then `t = a·Naismith + b·Tobler` with coefficients from `scoring.json` → `timeModel`.
 - **Range:** `[min, max]` of the non-null models. Moving time only. The UI adds the breaks note.
 
@@ -532,6 +532,7 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
 | OpenRouteService | `POST {ORS}/v2/directions/foot-hiking/geojson`, header `Authorization: <ApiKey>`, body `{"coordinates":[[lon,lat],[lon,lat]]}` |
 | GBIF | `GET {Gbif}/occurrence/search?taxonKey=<k>&geometry=<WKT polygon>&year=2000,*&limit=0` → `count`. Taxon keys are resolved by DataGen through `GET {Gbif}/species/match?name=<scientific name>` and stored in `species.json` (never hard-coded from memory) |
 | EFFIS | Fire danger for a point and date. **Interface found by spike T-007** and documented in `docs/spikes/effis.md` |
+| MET Norway (fallback) | `GET {MetNorway}/locationforecast/2.0/complete?lat&lon&altitude` (4 decimals; identifying User-Agent). Reduced-detail summit forecast used only when Open-Meteo fails; see docs/architecture.md §5.2.1. *(Added 2026-11-29.)* |
 
 ### 12.3 Upstream budgets
 

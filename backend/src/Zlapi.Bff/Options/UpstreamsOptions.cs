@@ -20,6 +20,9 @@ public sealed class UpstreamsOptions : IValidatableObject
 
     public required UpstreamOptions Gbif { get; init; }
 
+    /// <summary>MET Norway Locationforecast: reduced-detail forecast fallback when Open-Meteo fails. Empty BaseUrl = off.</summary>
+    public UpstreamOptions MetNorway { get; init; } = new();
+
     /// <summary>Client settings for a named upstream (see <see cref="UpstreamNames"/>).</summary>
     public UpstreamClientSettings ClientSettings(string name)
     {
@@ -29,6 +32,7 @@ public sealed class UpstreamsOptions : IValidatableObject
             UpstreamNames.OpenRouteService => OpenRouteService,
             UpstreamNames.Effis => Effis,
             UpstreamNames.Gbif => Gbif,
+            UpstreamNames.MetNorway => MetNorway,
             _ => throw new ArgumentOutOfRangeException(nameof(name), name, "Unknown upstream."),
         };
         return new UpstreamClientSettings(upstream.BaseUri, UserAgent, upstream.TimeoutSeconds, upstream.DailyBudget);
@@ -40,7 +44,7 @@ public sealed class UpstreamsOptions : IValidatableObject
         foreach (var (name, upstream) in new (string, UpstreamOptions?)[]
                  {
                      (nameof(OpenMeteo), OpenMeteo), (nameof(OpenRouteService), OpenRouteService),
-                     (nameof(Effis), Effis), (nameof(Gbif), Gbif),
+                     (nameof(Effis), Effis), (nameof(Gbif), Gbif), (nameof(MetNorway), MetNorway),
                  })
         {
             if (upstream is null)

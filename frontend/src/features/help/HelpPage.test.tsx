@@ -51,7 +51,9 @@ describe('/help', () => {
     mockGeolocation({ lat: 40.08391, lon: 22.3627, alt: 2650, accuracy: 12 });
     renderRoute('/help');
     expect(await screen.findByRole('heading', { level: 1, name: 'Get help' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Call 112/ })).toHaveAttribute('href', 'tel:112');
+    expect(screen.getByRole('button', { name: /Call 112/ })).toHaveAccessibleDescription(
+      /hold for 10 seconds/i,
+    );
     expect(screen.getByText('Online')).toBeInTheDocument();
 
     expect(await screen.findByTestId('coord-decimal')).toHaveTextContent('40.08391, 22.36270');
@@ -184,6 +186,6 @@ describe('/help', () => {
       screen.getByText('No estimate right now: the rescue data could not be loaded.'),
     ).toBeInTheDocument();
     expect(screen.queryByText('Set a position to see an estimate.')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Call 112/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Call 112/ })).toBeInTheDocument();
   });
 });

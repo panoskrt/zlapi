@@ -77,6 +77,57 @@ public sealed class UpstreamBudgetTests
         inner.Calls.ShouldBe(1);
     }
 
+    [Theory]
+    [InlineData(null, "{\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}", "2026-07-02T00:00:00Z")]
+    [InlineData(null, "{\"error\":true,\"reason\":\"Hourly API request limit exceeded.\"}", "2026-07-01T13:00:00Z")]
+    [InlineData(null, "{\"error\":true,\"reason\":\"Minutely API request limit exceeded.\"}", "2026-07-01T12:31:00Z")]
+    [InlineData(null, null, "2026-07-01T12:31:00Z")]
+    [InlineData(120, "Daily", "2026-07-01T12:32:00Z")] // Retry-After wins over the body
+    [InlineData(172_800, null, "2026-07-02T12:30:00Z")] // capped at one day
+    public void CooldownEnd_FollowsRetryAfterThenTheLimitName(int? retryAfterSeconds, string? body, string expected)
+    {
+        var now = new DateTimeOffset(2026, 7, 1, 12, 30, 0, TimeSpan.Zero);
+        TimeSpan? retryAfter = retryAfterSeconds is { } s ? TimeSpan.FromSeconds(s) : null;
+
+        UpstreamBudgetTracker.CooldownEnd(now, retryAfter, null, body).ShouldBe(DateTimeOffset.Parse(expected, System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    [Fact]
+    public async Task Handler_After429_FailsFastUntilTheLimitResets()
+    {
+        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 7, 1, 23, 0, 0, TimeSpan.Zero));
+        var tracker = new UpstreamBudgetTracker(clock);
+        var inner = new CountingHandler
+        {
+            Respond = () => new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+            {
+                Content = new StringContent("{\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"),
+            },
+        };
+        using var invoker = new HttpMessageInvoker(new UpstreamBudgetHandler("OpenMeteo", 0, tracker) { InnerHandler = inner });
+        var ct = TestContext.Current.CancellationToken;
+
+        using (var first = new HttpRequestMessage(HttpMethod.Get, "http://upstream.test/a"))
+        {
+            using var res = await invoker.SendAsync(first, ct);
+            res.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
+            (await res.Content.ReadAsStringAsync(ct)).ShouldContain("Daily"); // the body is still readable
+        }
+
+        using (var second = new HttpRequestMessage(HttpMethod.Get, "http://upstream.test/b"))
+        {
+            await Should.ThrowAsync<UpstreamBudgetExceededException>(() => invoker.SendAsync(second, ct));
+        }
+
+        inner.Calls.ShouldBe(1);
+
+        clock.Advance(TimeSpan.FromHours(1)); // midnight UTC: the daily quota is back
+        inner.Respond = () => new HttpResponseMessage(HttpStatusCode.OK);
+        using var third = new HttpRequestMessage(HttpMethod.Get, "http://upstream.test/c");
+        (await invoker.SendAsync(third, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        inner.Calls.ShouldBe(2);
+    }
+
     [Fact]
     public async Task NamedUpstreamClients_HaveBudgetHandlerAndUserAgent()
     {
@@ -136,10 +187,12 @@ public sealed class UpstreamBudgetTests
     {
         public int Calls { get; private set; }
 
+        public Func<HttpResponseMessage> Respond { get; set; } = () => new HttpResponseMessage(HttpStatusCode.OK);
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Calls++;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+            return Task.FromResult(Respond());
         }
     }
 }

@@ -135,9 +135,10 @@ public sealed class SummitsEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Window_Forecast503_Returns503()
+    public async Task Window_OpenMeteoAndMetNorwayFail_Returns503()
     {
         _stubs.Fail(UpstreamStubs.ForecastPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -148,9 +149,38 @@ public sealed class SummitsEndpointTests : IDisposable
     }
 
     [Fact]
+    public async Task Window_Forecast429_FailsFast_AndStopsCallingOpenMeteo()
+    {
+        // Open-Meteo's daily limit: 429 with Retry-After until the reset, hours away.
+        _stubs.Server.Given(WireMock.RequestBuilders.Request.Create().WithPath(UpstreamStubs.ForecastPath)).AtPriority(1)
+            .RespondWith(WireMock.ResponseBuilders.Response.Create().WithStatusCode(429).WithHeader("Retry-After", "23681")
+                .WithBody("{\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"));
+        _stubs.Fail(UpstreamStubs.MetNorwayPath, 429); // MET also rate-limited: this test is about failing fast, not the fallback
+        await using var f = new BffFactory(new Dictionary<string, string?> { ["Upstreams:OpenMeteo:TimeoutSeconds"] = "10" }, _stubs);
+        using var c = f.CreateClient();
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        using var first = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-29"), Ct);
+        first.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        watch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds(3)); // no retry waiting on Retry-After until the 30 s total timeout
+        var calls = _stubs.Count(UpstreamStubs.ForecastPath);
+        calls.ShouldBe(1); // the retry is refused locally instead of hitting the limit again
+
+        watch.Restart();
+        using var second = await c.GetAsync(U("/api/summits/olympus-skolio/window?date=2026-11-29"), Ct);
+        watch.Stop();
+
+        second.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        (await second.ProblemCode()).ShouldBe("upstream.quota_exhausted");
+        _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(calls);
+        watch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds(1));
+    }
+
+    [Fact]
     public async Task Window_ForecastTimeout_Returns503()
     {
         _stubs.Stall(UpstreamStubs.ForecastPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.MetNorwayPath, TimeSpan.FromSeconds(5));
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -167,6 +197,7 @@ public sealed class SummitsEndpointTests : IDisposable
         (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-29"), Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
 
         _stubs.Fail(UpstreamStubs.ForecastPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayPath);
         f.Clock.Advance(TimeSpan.FromHours(7));
         var cache = f.Services.GetRequiredService<Microsoft.Extensions.Caching.Hybrid.HybridCache>();
         await cache.RemoveAsync("fc:40.0857:22.3586:2918", Ct); // the 60-minute entry has expired; only the last good copy remains
@@ -175,4 +206,50 @@ public sealed class SummitsEndpointTests : IDisposable
         w.Stale.ShouldBeTrue();
         w.Meta.Warnings.ShouldContain("forecast.stale");
     }
+
+    [Fact]
+    public async Task Window_OpenMeteoFails_FallsBackToMetNorway_WithReducedDetail()
+    {
+        _stubs.Fail(UpstreamStubs.ForecastPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        var w = await (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct)).ReadStrict<SummitWindow>();
+
+        w.Kind.ShouldBe(WindowKind.Forecast);
+        w.Score.ShouldNotBeNull();
+        w.Hourly.ShouldNotBeEmpty();
+        w.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        w.Meta.Sources.Select(s => s.Name).ShouldNotContain("Open-Meteo");
+        w.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        w.Meta.Warnings.ShouldContain("factor.unknown.visibility");
+        Factor(w, FactorCode.Visibility).Status.ShouldBe(Status.Unknown);
+        Factor(w, FactorCode.FreezingLevel).Value.ShouldNotBeNull(); // derived from the summit temperature
+        Factor(w, FactorCode.Gusts).Value.ShouldNotBeNull(); // derived from wind × gust factor
+
+        var url = _stubs.Urls(UpstreamStubs.MetNorwayPath).Single();
+        url.ShouldContain("lat=40.0857");
+        url.ShouldContain("lon=22.3586");
+        url.ShouldContain("altitude=2918");
+    }
+
+    [Fact]
+    public async Task Window_FreshLastGoodOpenMeteo_IsPreferredOverMetNorway()
+    {
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+        (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        _stubs.Fail(UpstreamStubs.ForecastPath);
+        f.Clock.Advance(TimeSpan.FromHours(2));
+        var cache = f.Services.GetRequiredService<Microsoft.Extensions.Caching.Hybrid.HybridCache>();
+        await cache.RemoveAsync("fc:40.0857:22.3586:2918", Ct);
+
+        var w = await (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct)).ReadStrict<SummitWindow>();
+        w.Meta.Sources.Select(s => s.Name).ShouldContain("Open-Meteo");
+        w.Meta.Warnings.ShouldNotContain("forecast.reduced_detail");
+        _stubs.Count(UpstreamStubs.MetNorwayPath).ShouldBe(0);
+    }
+
+    private static Factor Factor(SummitWindow w, FactorCode code) => w.Factors.Single(x => x.Code == code);
 }

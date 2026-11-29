@@ -110,6 +110,11 @@ public sealed class SummitService(
             warnings.Add("forecast.stale");
         }
 
+        if (entry.Source == ForecastSource.MetNorway)
+        {
+            warnings.Add("forecast.reduced_detail");
+        }
+
         _ = fallback; // a fallback copy is only "stale" once it is older than StaleAfterHours (§11.4)
 
         var dto = new SummitWindow
@@ -142,7 +147,7 @@ public sealed class SummitService(
             Climatology = null,
             ForecastIssuedAt = AthensClock.ToLocal(entry.FetchedAt),
             Stale = stale,
-            Meta = Sources.Meta(entry.FetchedAt, [Sources.OpenMeteo, Sources.Effis, Sources.ReferenceData], warnings, provisional: true),
+            Meta = Sources.Meta(entry.FetchedAt, [entry.Attribution, Sources.Effis, Sources.ReferenceData], warnings, provisional: true),
         };
         return (new WindowOutcome(dto, eval, level, entry), null);
     }

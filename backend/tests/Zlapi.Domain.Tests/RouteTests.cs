@@ -178,6 +178,19 @@ public sealed class RouteAnalyzerTests
     }
 
     [Fact]
+    public void Analyze_StaircaseDem_ToblerStaysNearTheSmoothTime()
+    {
+        // A coarse DEM turns a steady 20 % climb into 54 m steps every 270 m. Raw 25 m slopes there reach
+        // ~216 % and Tobler would add hundreds of minutes per step; the 100 m window keeps it realistic.
+        var smooth = Analyze(2000, d => 500 + (0.2 * d));
+        var stairs = Analyze(2000, d => 500 + (0.2 * Math.Floor(d / 270) * 270));
+
+        ((double)stairs.Time.ToblerMin).ShouldBeLessThan(smooth.Time.ToblerMin * 2.0);
+        ((double)stairs.Time.ToblerMin).ShouldBeGreaterThan(smooth.Time.ToblerMin * 0.8);
+        stairs.CumulativeMin[^1].ShouldBe(stairs.Time.RangeMinHigh, 1e-6);
+    }
+
+    [Fact]
     public void Analyze_SteepTop_ExposedHighAndSustainedCaution()
     {
         // 0–1000 m flat, 1000–1500 m at 35 %, 1500–1700 m at 50 %.

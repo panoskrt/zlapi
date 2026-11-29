@@ -38,6 +38,46 @@ internal sealed class Http : IDisposable
     /// <summary>Set once Open-Meteo answers 429: later Open-Meteo calls are skipped and only cached data is used.</summary>
     public string? OpenMeteoBlocked { get; set; }
 
+    /// <summary>Default <see cref="OpenMeteoBudget"/>: leaves most of the free tier's 10,000 daily calls to the running app.</summary>
+    public const double DefaultOpenMeteoBudget = 3000;
+
+    /// <summary>
+    /// Open-Meteo calls this run may spend, weighted the way Open-Meteo counts them (<see cref="OpenMeteoWeight"/>).
+    /// The free tier is per IP and shared with any BFF running on the same machine, so DataGen stops well before it.
+    /// </summary>
+    public double OpenMeteoBudget { get; set; } = DefaultOpenMeteoBudget;
+
+    /// <summary>Weighted Open-Meteo calls spent so far this run.</summary>
+    public double OpenMeteoSpent { get; private set; }
+
+    /// <summary>
+    /// Reserves <paramref name="weight"/> calls of the run's Open-Meteo budget. When it would overspend, sets
+    /// <see cref="OpenMeteoBlocked"/> (later Open-Meteo work is reported as PENDING and resumes on the next run).
+    /// </summary>
+    public bool TrySpendOpenMeteo(double weight)
+    {
+        if (OpenMeteoBlocked is not null)
+        {
+            return false;
+        }
+
+        if (OpenMeteoSpent + weight > OpenMeteoBudget)
+        {
+            OpenMeteoBlocked = string.Create(
+                CultureInfo.InvariantCulture,
+                $"Open-Meteo budget for this run reached ({OpenMeteoSpent:0} of {OpenMeteoBudget:0} weighted calls; raise it with --om-budget=N)");
+            Console.Error.WriteLine($"  {OpenMeteoBlocked}");
+            return false;
+        }
+
+        OpenMeteoSpent += weight;
+        return true;
+    }
+
+    /// <summary>Open-Meteo's call weight: ×(variables / 10) and ×(days / 14), each factor at least 1; ×locations.</summary>
+    public static double OpenMeteoWeight(int variables, double days, int locations = 1) =>
+        Math.Max(1, variables / 10.0) * Math.Max(1, days / 14.0) * locations;
+
     /// <summary>When true, cached responses are ignored (but still refreshed on disk).</summary>
     public static bool Refresh { get; set; }
 

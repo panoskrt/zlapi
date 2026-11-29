@@ -19,6 +19,7 @@ public sealed class UpstreamStubs : IDisposable
     public const string OrsPath = "/ors/v2/directions/foot-hiking/geojson";
     public const string EffisPath = "/effis";
     public const string GbifCountPath = "/gbif/occurrence/search";
+    public const string MetNorwayPath = "/metno/locationforecast/2.0/complete";
 
     public UpstreamStubs()
     {
@@ -40,6 +41,9 @@ public sealed class UpstreamStubs : IDisposable
         Server.Given(Request.Create().WithPath(EffisPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/vnd.ogc.gml").WithBody(File.ReadAllText(Recording("effis-getfeatureinfo-empty.gml"))));
+        Server.Given(Request.Create().WithPath(MetNorwayPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("metno-locationforecast.json"))));
         Server.Given(Request.Create().WithPath(GbifCountPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody("""{"offset":0,"limit":0,"endOfRecords":true,"count":9,"results":[],"facets":[]}"""));
@@ -57,10 +61,12 @@ public sealed class UpstreamStubs : IDisposable
         ["Upstreams:OpenRouteService:ApiKey"] = "test-key",
         ["Upstreams:Effis:BaseUrl"] = $"{BaseUrl}/",
         ["Upstreams:Gbif:BaseUrl"] = $"{BaseUrl}/gbif/",
+        ["Upstreams:MetNorway:BaseUrl"] = $"{BaseUrl}/metno/",
         ["Upstreams:OpenMeteo:TimeoutSeconds"] = "1",
         ["Upstreams:OpenRouteService:TimeoutSeconds"] = "1",
         ["Upstreams:Effis:TimeoutSeconds"] = "1",
         ["Upstreams:Gbif:TimeoutSeconds"] = "1",
+        ["Upstreams:MetNorway:TimeoutSeconds"] = "1",
     };
 
     public void Fail(string path, int status = 503) =>

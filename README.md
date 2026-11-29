@@ -4,7 +4,7 @@ A React progressive web app and ASP.NET Core backend-for-frontend (BFF) for plan
 
 The guidance is **advisory only**. It does not replace official forecasts or emergency services. In an emergency, call **112**.
 
-The implementation plan, architecture, API contract, task board and acceptance criteria are in [PLAN.md](./PLAN.md). Agent rules are in [CLAUDE.md](./CLAUDE.md).
+The implementation plan, task board and acceptance criteria are in [PLAN.md](./PLAN.md). **How the system is built** (components, request flows, the HTTP API, every third-party service and how it is cached, budgeted and degraded) is described in [docs/architecture.md](./docs/architecture.md). Agent rules are in [CLAUDE.md](./CLAUDE.md).
 
 ## Quick start with Docker
 
@@ -48,7 +48,7 @@ Then open http://localhost:8080.
 | `make verify` | The definition-of-done gate: format, build (warnings = errors), backend tests, lint, typecheck, frontend tests, contract drift and data validation. Runs offline. |
 | `make contract` | Regenerates `contracts/openapi.json` and `frontend/src/api/schema.d.ts` |
 | `make e2e` / `make e2e-real` | Playwright against Vite + MSW, or against the production image + WireMock |
-| `make data` | Rebuilds `/data` from OpenStreetMap, Open-Meteo and GBIF. Needs network; never run in CI. |
+| `make data` | Rebuilds `/data` from OpenStreetMap, Open-Meteo and GBIF. Needs network; never run in CI. Each run stops after 3,000 weighted Open-Meteo calls, leaving most of the 10,000/day free tier to the app; rerun to resume, or pass `--om-budget=N`. |
 | `make tiles` | Extracts the Greece basemap to `frontend/public/tiles/greece.pmtiles`. Needs network. |
 | `make docker` | Builds the production image (`zlapi:local`) |
 
@@ -67,6 +67,7 @@ This is a non-commercial project. It uses the following sources, and attribution
 
 - © OpenStreetMap contributors (ODbL)
 - Open-Meteo (CC BY 4.0)
+- MET Norway (CC BY 4.0), forecast fallback
 - openrouteservice
 - EFFIS / Copernicus EMS
 - GBIF.org

@@ -91,6 +91,7 @@ public sealed class BriefingEndpointTests : IDisposable
     public async Task Forecast503_WindowUnavailable_VerdictUnknown_Still200()
     {
         _stubs.Fail(UpstreamStubs.ForecastPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
