@@ -1,16 +1,52 @@
 # zlAPI Web
 
-A React progressive web app and ASP.NET Core backend-for-frontend for planning
-and assessing hiking trips in the Greek mountains. Its guidance is advisory and
-does not replace official forecasts or emergency services.
+A React progressive web app and ASP.NET Core backend-for-frontend (BFF) for planning hiking trips in the Greek mountains. It answers one question: *is this outing a good idea, and what should I know before I go?* There are four stages: **Plan** (route analysis), **Decide** (summit go / no-go), **Stay safe** (wildlife and herds) and **Get help** (rescue context). A **Trip Briefing** combines all four for one route on one date.
 
-The implementation plan, architecture, API contracts, task dependencies, and
-acceptance criteria are maintained in [PLAN.md](./PLAN.md).
+The guidance is **advisory only**. It does not replace official forecasts or emergency services. In an emergency, call **112**.
 
-## Development
+The implementation plan, architecture, API contract, task board and acceptance criteria are in [PLAN.md](./PLAN.md). Agent rules are in [CLAUDE.md](./CLAUDE.md).
 
-Use the Makefile as the canonical interface. Run `make help` to list the
-available commands. Targets not implemented yet print their planned task ID.
+## Requirements
 
-The project is non-commercial. Upstream data sources require attribution; the
-browser communicates only with the same-origin BFF.
+- .NET SDK 10 (pinned in `global.json`)
+- Node 24 with corepack (pnpm)
+- Docker, for `make dev` (WireMock upstreams), `make e2e-real` and `make docker`
+
+## Commands
+
+`make help` lists every target. The main ones:
+
+| Command | What it does |
+| --- | --- |
+| `make setup` | Restores .NET and pnpm dependencies and installs Playwright Chromium |
+| `make dev` | Runs the BFF on http://localhost:5080 against WireMock upstreams, plus the Vite dev server (which proxies `/api` and `/tiles`) |
+| `make verify` | The definition-of-done gate: format, build (warnings = errors), backend tests, lint, typecheck, frontend tests, contract drift and data validation. Runs offline. |
+| `make contract` | Regenerates `contracts/openapi.json` and `frontend/src/api/schema.d.ts` |
+| `make e2e` / `make e2e-real` | Playwright against Vite + MSW, or against the production image + WireMock |
+| `make data` | Rebuilds `/data` from OpenStreetMap, Open-Meteo and GBIF. Needs network; never run in CI. |
+| `make tiles` | Extracts the Greece basemap to `frontend/public/tiles/greece.pmtiles`. Needs network. |
+| `make docker` | Builds the production image (`zlapi:local`) |
+
+## Configuration and secrets
+
+Configuration comes only from `backend/src/Zlapi.Bff/appsettings*.json` and environment variables (ADR-003). The one secret is the openrouteservice key, which is needed only for two-waypoint routing. Set it with:
+
+- `dotnet user-secrets set Upstreams:OpenRouteService:ApiKey <key>` in development;
+- the `Upstreams__OpenRouteService__ApiKey` environment variable when deployed.
+
+Never commit it.
+
+## Data and attribution
+
+This is a non-commercial project. It uses the following sources, and attribution is shown wherever their data appears:
+
+- © OpenStreetMap contributors (ODbL)
+- Open-Meteo (CC BY 4.0)
+- openrouteservice
+- EFFIS / Copernicus EMS
+- GBIF.org
+- Protomaps basemap
+
+Protected-species locations are only ever published as ≥5 km grid cells.
+
+The approved "topo field guide" design canvas is private and shared with maintainers separately. Agents use the design tokens and screen specs in PLAN.md §8–§9.
