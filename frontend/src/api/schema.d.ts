@@ -386,6 +386,7 @@ export interface components {
             status?: null | number;
             detail?: null | string;
             instance?: null | string;
+            code?: string;
         };
         ProfilePoint: {
             /** Format: double */

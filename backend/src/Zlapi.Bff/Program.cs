@@ -40,7 +40,17 @@ builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = ProblemCodes
 builder.Services.AddExceptionHandler<UpstreamExceptionHandler>();
 
 // ── OpenAPI (build-time generation to contracts/openapi.json, D-09) ─────────
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(o => o.AddSchemaTransformer((schema, context, _) =>
+{
+    // Every problem response carries a machine-readable `code` (§5.2); declare it for generated clients.
+    if (context.JsonTypeInfo.Type == typeof(Microsoft.AspNetCore.Mvc.ProblemDetails))
+    {
+        schema.Properties ??= new Dictionary<string, Microsoft.OpenApi.IOpenApiSchema>();
+        schema.Properties["code"] = new Microsoft.OpenApi.OpenApiSchema { Type = Microsoft.OpenApi.JsonSchemaType.String };
+    }
+
+    return Task.CompletedTask;
+}));
 
 // ── Caching, rate limits, health ────────────────────────────────────────────
 builder.Services.AddHybridCache();
@@ -72,7 +82,11 @@ if (!string.IsNullOrWhiteSpace(otlpEndpoint))
 var app = builder.Build();
 
 // Load reference data eagerly so a missing or invalid /data fails startup, not the first request.
-_ = app.Services.GetRequiredService<Zlapi.ReferenceData.ReferenceDataStore>();
+// Skipped when the build-time OpenAPI generator (GetDocument.Insider) hosts the app: it only needs endpoint metadata.
+if (System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name != "GetDocument.Insider")
+{
+    _ = app.Services.GetRequiredService<Zlapi.ReferenceData.ReferenceDataStore>();
+}
 
 app.UseSecurityHeaders(app.Environment);
 app.UseExceptionHandler();
