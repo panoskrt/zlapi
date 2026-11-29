@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.4369,
+          40.0919
+        ]
+      },
+      "properties": {
+        "id": "roadhead-n30",
+        "names": {
+          "el": "Πριόνια",
+          "en": "Prionia"
+        },
+        "altM": 1100,
+        "source": "trailhead"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.502,
+          40.103
+        ]
+      },
+      "properties": {
+        "id": "roadhead-n31",
+        "names": {
+          "el": "Λιτόχωρο",
+          "en": "Litochoro"
+        },
+        "altM": 300,
+        "source": "settlement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.79,
+          39.962
+        ]
+      },
+      "properties": {
+        "id": "roadhead-n32",
+        "names": {
+          "el": "Μικρό Πάπιγκο",
+          "en": "Mikro Papigko"
+        },
+        "altM": 1050,
+        "source": "settlement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72,
+          37.975
+        ]
+      },
+      "properties": {
+        "id": "roadhead-n33",
+        "names": {
+          "el": "Αθήνα",
+          "en": "Athens"
+        },
+        "altM": 100,
+        "source": "settlement"
+      }
+    }
+  ]
+}

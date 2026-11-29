@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.425,
+          40.089
+        ]
+      },
+      "properties": {
+        "id": "water-n10",
+        "names": {
+          "el": "Πηγή",
+          "en": "Spring"
+        },
+        "altM": 1500,
+        "kind": "spring"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.81,
+          39.978
+        ]
+      },
+      "properties": {
+        "id": "water-n11",
+        "names": {
+          "el": "Πηγή",
+          "en": "Spring"
+        },
+        "altM": 1800,
+        "kind": "spring"
+      }
+    }
+  ]
+}

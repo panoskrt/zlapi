@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.35861,
+          40.08571
+        ]
+      },
+      "properties": {
+        "id": "olympus-mytikas",
+        "names": {
+          "el": "Μύτικας",
+          "en": "Mytikas"
+        },
+        "altM": 2918,
+        "demAltM": 2890,
+        "region": {
+          "el": "Θεσσαλία",
+          "en": "Thessaly"
+        },
+        "featured": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.3542,
+          40.0864
+        ]
+      },
+      "properties": {
+        "id": "olympus-skolio",
+        "names": {
+          "el": "Σκολιό",
+          "en": "Skolio"
+        },
+        "altM": 2911,
+        "demAltM": 2880,
+        "region": {
+          "el": "Κεντρική Μακεδονία",
+          "en": "Central Macedonia"
+        },
+        "featured": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9225,
+          40.0875
+        ]
+      },
+      "properties": {
+        "id": "smolikas",
+        "names": {
+          "el": "Σμόλικας",
+          "en": "Smolikas"
+        },
+        "altM": 2637,
+        "demAltM": 2610,
+        "region": {
+          "el": "Ήπειρος",
+          "en": "Epirus"
+        },
+        "featured": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.8136,
+          39.9811
+        ]
+      },
+      "properties": {
+        "id": "tymfi-gamila",
+        "names": {
+          "el": "Γκαμήλα",
+          "en": "Gamila"
+        },
+        "altM": 2497,
+        "demAltM": 2470,
+        "region": {
+          "el": "Ήπειρος",
+          "en": "Epirus"
+        },
+        "featured": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.716,
+          37.971
+        ]
+      },
+      "properties": {
+        "id": "lykavittos",
+        "names": {
+          "el": "Λυκαβηττός",
+          "en": "Lycabettus"
+        },
+        "altM": 277,
+        "demAltM": 270,
+        "region": {
+          "el": "Αττική",
+          "en": "Attica"
+        },
+        "featured": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using Microsoft.Extensions.Caching.Hybrid;
+using Polly.CircuitBreaker;
+using Polly.Timeout;
+using Zlapi.Bff.Dtos;
+using Zlapi.Bff.Errors;
+using Zlapi.Domain.Weather;
+using Zlapi.Integrations.Http;
+using Zlapi.Integrations.OpenMeteo;
+using Zlapi.Integrations.OpenRouteService;
+using Zlapi.ReferenceData;
+
+namespace Zlapi.Bff.Services;
+
+/// <summary>Attribution for every upstream and dataset (§7.2: show sources wherever upstream data is displayed).</summary>
+public static class Sources
+{
+    public static readonly Source Osm = new() { Name = "OpenStreetMap contributors", Url = "https://www.openstreetmap.org/copyright", Licence = "ODbL-1.0" };
+    public static readonly Source OpenMeteo = new() { Name = "Open-Meteo", Url = "https://open-meteo.com/", Licence = "CC-BY-4.0" };
+    public static readonly Source Ors = new() { Name = "openrouteservice", Url = "https://openrouteservice.org/", Licence = "CC-BY-4.0" };
+    public static readonly Source Effis = new() { Name = "EFFIS / Copernicus EMS", Url = "https://forest-fire.emergency.copernicus.eu/", Licence = "CC-BY-4.0" };
+    public static readonly Source Gbif = new() { Name = "GBIF.org", Url = "https://www.gbif.org/", Licence = "CC-BY-4.0" };
+    public static readonly Source ReferenceData = new() { Name = "zlAPI reference data", Url = "https://example.invalid/zlapi/data", Licence = "CC-BY-4.0" };
+
+    public static Meta Meta(DateTimeOffset updatedAt, IEnumerable<Source> sources, IEnumerable<string>? warnings = null, bool provisional = false)
+    {
+        var list = sources.DistinctBy(s => s.Name).ToList();
+        return new Meta
+        {
+            DataUpdatedAt = updatedAt,
+            Sources = list,
+            Attribution = string.Join(" · ", list.Select(s => "© " + s.Name)),
+            Warnings = (warnings ?? []).Distinct(StringComparer.Ordinal).ToList(),
+            Provisional = provisional,
+        };
+    }
+}
+
+/// <summary>Classifies upstream failures. Callers degrade the section (§7.2) or return a 503 ProblemDetails.</summary>
+public static class Upstream
+{
+    public static bool IsFailure(Exception ex, CancellationToken requestToken) => ex switch
+    {
+        HttpRequestException or TimeoutRejectedException or BrokenCircuitException or UpstreamBudgetExceededException
+            or UpstreamNotConfiguredException or System.Text.Json.JsonException => true,
+        OperationCanceledException => !requestToken.IsCancellationRequested,
+        _ => false,
+    };
+
+    public static ApiProblem ToProblem(Exception ex, string upstream) =>
+        ex is UpstreamBudgetExceededException ? ApiProblem.QuotaExhausted(upstream) : ApiProblem.Unavailable(upstream);
+}
+
+public static class Mapping
+{
+    public static LocalizedText L(Text t) => new() { El = t.El, En = t.En };
+
+    public static Verdict ToDto(WeatherVerdict v) => v switch
+    {
+        WeatherVerdict.Go => Verdict.Go,
+        WeatherVerdict.Caution => Verdict.Caution,
+        WeatherVerdict.NoGo => Verdict.NoGo,
+        _ => Verdict.Unknown,
+    };
+
+    public static FireLevel ToDto(FireDangerLevel l) => l switch
+    {
+        FireDangerLevel.VeryLow => FireLevel.VeryLow,
+        FireDangerLevel.Low => FireLevel.Low,
+        FireDangerLevel.Moderate => FireLevel.Moderate,
+        FireDangerLevel.High => FireLevel.High,
+        FireDangerLevel.VeryHigh => FireLevel.VeryHigh,
+        FireDangerLevel.Extreme => FireLevel.Extreme,
+        _ => FireLevel.Unavailable,
+    };
+
+    public static SummitRef ToRef(Summit s) => new()
+    {
+        Id = s.Id,
+        Names = L(s.Names),
+        AltM = s.AltM,
+        Lat = Math.Round(s.Lat, 5),
+        Lon = Math.Round(s.Lon, 5),
+        Region = L(s.Region),
+        Featured = s.Featured,
+    };
+
+    public static GeoJsonPolygon Polygon(IReadOnlyList<Domain.Geo.GeoPoint> ring) => new()
+    {
+        Type = "Polygon",
+        Coordinates = [ring.Select(p => (IReadOnlyList<double>)[p.Lon, p.Lat]).ToList()],
+    };
+
+    public static Cell ToDto(Domain.Geo.GridCell c) => new() { Id = c.Id, SizeKm = c.SizeKm, Polygon = Polygon(c.Ring) };
+}
+
+/// <summary>Serializable forecast cache entry.</summary>
+public sealed record ForecastEntry(DateTimeOffset FetchedAt, IReadOnlyList<HourlyWeather> Hours, IReadOnlyList<SunDay> Sun)
+{
+    public (DateTimeOffset Sunrise, DateTimeOffset Sunset)? SunOn(DateOnly date) =>
+        Sun.FirstOrDefault(s => s.Date == date) is { } d ? (d.Sunrise, d.Sunset) : null;
+}
+
+public sealed record SunDay(DateOnly Date, DateTimeOffset Sunrise, DateTimeOffset Sunset);
+
+/// <summary>
+/// Forecasts cached for <c>Cache:ForecastMinutes</c>; the last good copy is kept in memory for 24 h and served
+/// (marked stale by age) when the upstream fails. No runtime files or external cache (D-03).
+/// </summary>
+public sealed class ForecastProvider(OpenMeteoClient client, HybridCache cache, TimeProvider time, LastGoodForecasts lastGood, Microsoft.Extensions.Options.IOptions<Options.CacheOptions> cacheOptions)
+{
+    private static readonly TimeSpan LastGoodTtl = TimeSpan.FromHours(24);
+    private readonly ConcurrentDictionary<string, ForecastEntry> _lastGood = lastGood.Entries;
+
+    public async Task<(ForecastEntry Entry, bool FromFallback)> GetAsync(double lat, double lon, double altM, CancellationToken ct)
+    {
+        var key = string.Create(CultureInfo.InvariantCulture, $"fc:{lat:F4}:{lon:F4}:{altM:F0}");
+        try
+        {
+            var entry = await cache.GetOrCreateAsync(
+                key,
+                async token =>
+                {
+                    var f = await client.GetForecastAsync(lat, lon, altM, token).ConfigureAwait(false);
+                    return new ForecastEntry(time.GetUtcNow(), f.Hours, f.Sun.Select(kv => new SunDay(kv.Key, kv.Value.Sunrise, kv.Value.Sunset)).ToList());
+                },
+                new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes), LocalCacheExpiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes) },
+                cancellationToken: ct).ConfigureAwait(false);
+            _lastGood[key] = entry;
+            Prune();
+            return (entry, false);
+        }
+        catch (Exception ex) when (Upstream.IsFailure(ex, ct) && _lastGood.TryGetValue(key, out var last) && time.GetUtcNow() - last.FetchedAt < LastGoodTtl)
+        {
+            return (last, true);
+        }
+    }
+
+    private void Prune()
+    {
+        var now = time.GetUtcNow();
+        foreach (var (k, v) in _lastGood)
+        {
+            if (now - v.FetchedAt > LastGoodTtl)
+            {
+                _lastGood.TryRemove(k, out _);
+            }
+        }
+    }
+}
+
+/// <summary>Singleton in-memory store of last good forecasts (bounded by a 24 h TTL).</summary>
+public sealed class LastGoodForecasts
+{
+    public ConcurrentDictionary<string, ForecastEntry> Entries { get; } = new(StringComparer.Ordinal);
+}
+
+/// <summary>Local time helpers (Europe/Athens, §5.1).</summary>
+public sealed class AthensClock(TimeProvider time)
+{
+    public static readonly TimeZoneInfo Zone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Athens");
+
+    public DateTimeOffset Now => TimeZoneInfo.ConvertTime(time.GetUtcNow(), Zone);
+
+    public DateOnly Today => DateOnly.FromDateTime(Now.DateTime);
+
+    public static DateTimeOffset At(DateOnly date, TimeOnly t)
+    {
+        var wall = date.ToDateTime(t);
+        return new DateTimeOffset(wall, Zone.GetUtcOffset(wall));
+    }
+
+    public static DateTimeOffset ToLocal(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, Zone);
+}

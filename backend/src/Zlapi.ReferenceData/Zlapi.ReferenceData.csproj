@@ -1,9 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- In-memory reference datasets and spatial indexes, loaded at startup (D-04). Filled by T-005 and later. -->
+  <!-- In-memory reference datasets and spatial indexes, loaded once at startup (D-04). -->
   <PropertyGroup>
     <RootNamespace>Zlapi.ReferenceData</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="NetTopologySuite" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Zlapi.Domain\Zlapi.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zlapi.ReferenceData.Tests" />
+    <InternalsVisibleTo Include="Zlapi.Bff.IntegrationTests" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "provisional": true,
+  "humanGate": "H4",
+  "defaultGuidance": [
+    {
+      "el": "Γενική οδηγία 1",
+      "en": "General advice 1"
+    },
+    {
+      "el": "Γενική οδηγία 2",
+      "en": "General advice 2"
+    },
+    {
+      "el": "Γενική οδηγία 3",
+      "en": "General advice 3"
+    }
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.3,
+              40.0
+            ],
+            [
+              22.5,
+              40.0
+            ],
+            [
+              22.5,
+              40.15
+            ],
+            [
+              22.3,
+              40.15
+            ],
+            [
+              22.3,
+              40.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "herd-olympus",
+        "names": {
+          "el": "Βοσκοτόπια Ολύμπου",
+          "en": "Olympus pastures"
+        },
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low",
+        "guidance": [
+          {
+            "el": "Κρατήστε απόσταση.",
+            "en": "Keep your distance."
+          },
+          {
+            "el": "Σταθείτε ακίνητοι.",
+            "en": "Stand still."
+          },
+          {
+            "el": "Μιλήστε ήρεμα.",
+            "en": "Speak calmly."
+          }
+        ]
+      }
+    }
+  ]
+}

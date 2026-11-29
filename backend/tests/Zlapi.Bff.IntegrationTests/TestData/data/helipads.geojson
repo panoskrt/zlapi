@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.413,
+          40.085
+        ]
+      },
+      "properties": {
+        "id": "helipad-n20",
+        "names": {
+          "el": "Ελικοδρόμιο",
+          "en": "Helipad"
+        },
+        "altM": 2050
+      }
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
@@ -23,6 +22,7 @@ builder.Services.AddValidatedOptions<ReferenceDataOptions>(ReferenceDataOptions.
 builder.Services.AddValidatedOptions<FeaturesOptions>(FeaturesOptions.Section);
 builder.Services.AddValidatedOptions<ClientOptions>(ClientOptions.Section);
 builder.Services.AddValidatedOptions<TelemetryOptions>(TelemetryOptions.Section);
+builder.Services.AddValidatedOptions<BriefingOptions>(BriefingOptions.Section);
 
 builder.Services.AddSingleton(TimeProvider.System);
 
@@ -41,7 +41,7 @@ builder.Services.AddHybridCache();
 builder.Services.AddOutputCache();
 builder.Services.AddZlapiRateLimiting();
 builder.Services.AddHealthChecks()
-    .AddCheck("startup", () => HealthCheckResult.Healthy(), tags: ["ready"]);
+    .AddCheck<ReferenceDataHealthCheck>("reference-data", tags: ["ready"]);
 
 // ── Upstream HttpClients: resilience + User-Agent + daily budget (§12.3) ────
 builder.Services.AddSingleton<UpstreamBudgetTracker>();
@@ -49,6 +49,8 @@ foreach (var name in UpstreamNames.All)
 {
     builder.Services.AddUpstreamClient(name, sp => sp.GetRequiredService<IOptions<UpstreamsOptions>>().Value.ClientSettings(name));
 }
+
+builder.Services.AddZlapiServices();
 
 // ── OpenTelemetry (OTLP exporter only when configured) ──────────────────────
 var otel = builder.Services.AddOpenTelemetry()
@@ -62,12 +64,16 @@ if (!string.IsNullOrWhiteSpace(otlpEndpoint))
 
 var app = builder.Build();
 
+// Load reference data eagerly so a missing or invalid /data fails startup, not the first request.
+_ = app.Services.GetRequiredService<Zlapi.ReferenceData.ReferenceDataStore>();
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.UseBodyLimits();
 app.UseRateLimiter();
 app.UseOutputCache();
 

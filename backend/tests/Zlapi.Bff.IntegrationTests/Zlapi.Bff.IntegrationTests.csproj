@@ -1,8 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="WireMock.Net" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Zlapi.Bff\Zlapi.Bff.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Small deterministic reference dataset; scoring and grades come from the real /data files. -->
+    <None Include="TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\data\scoring.json" Link="TestData\data\scoring.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\data\grades.json" Link="TestData\data\grades.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Recorded upstream responses (T-007) and canonical contract examples. -->
+    <None Include="..\wiremock\__files\*" Link="Recordings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\contracts\examples\*.json" Link="Examples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

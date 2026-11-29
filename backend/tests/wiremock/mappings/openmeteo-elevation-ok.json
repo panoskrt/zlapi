@@ -1,0 +1,25 @@
+{
+  "Guid": "1d4b0c3e-0002-4000-8000-000000000002",
+  "Title": "openmeteo-elevation-ok",
+  "Priority": 10,
+  "Request": {
+    "Path": {
+      "Matchers": [
+        {
+          "Name": "WildcardMatcher",
+          "Pattern": "/openmeteo/elevation"
+        }
+      ]
+    },
+    "Methods": [
+      "GET"
+    ]
+  },
+  "Response": {
+    "StatusCode": 200,
+    "Headers": {
+      "Content-Type": "application/json"
+    },
+    "BodyAsFile": "__files/openmeteo-elevation.json"
+  }
+}

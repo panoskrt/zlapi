@@ -1,0 +1,85 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.4133,
+          40.0855
+        ]
+      },
+      "properties": {
+        "id": "refuge-n1",
+        "names": {
+          "el": "Καταφύγιο Σπήλιος Αγαπητός",
+          "en": "Spilios Agapitos refuge"
+        },
+        "altM": 2060,
+        "staffed": true,
+        "kind": "alpine_hut"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.367,
+          40.0929
+        ]
+      },
+      "properties": {
+        "id": "refuge-n2",
+        "names": {
+          "el": "Καταφύγιο Χρήστος Κάκκαλος",
+          "en": "Christos Kakkalos refuge"
+        },
+        "altM": 2650,
+        "staffed": true,
+        "kind": "alpine_hut"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.806,
+          39.975
+        ]
+      },
+      "properties": {
+        "id": "refuge-n3",
+        "names": {
+          "el": "Καταφύγιο Αστράκας",
+          "en": "Astraka refuge"
+        },
+        "altM": 1950,
+        "staffed": true,
+        "kind": "alpine_hut"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.39,
+          40.07
+        ]
+      },
+      "properties": {
+        "id": "refuge-w4",
+        "names": {
+          "el": "Καταφύγιο",
+          "en": "Shelter"
+        },
+        "altM": 2300,
+        "staffed": null,
+        "kind": "shelter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "Guid": "1d4b0c3e-0005-4000-8000-000000000005",
+  "Title": "gbif-occurrence-count-ok",
+  "Priority": 10,
+  "Request": {
+    "Path": {
+      "Matchers": [
+        {
+          "Name": "WildcardMatcher",
+          "Pattern": "/gbif/occurrence/search"
+        }
+      ]
+    },
+    "Methods": [
+      "GET"
+    ]
+  },
+  "Response": {
+    "StatusCode": 200,
+    "Headers": {
+      "Content-Type": "application/json"
+    },
+    "BodyAsFile": "__files/gbif-occurrence-count.json"
+  }
+}

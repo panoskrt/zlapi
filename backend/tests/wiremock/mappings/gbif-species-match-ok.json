@@ -1,0 +1,25 @@
+{
+  "Guid": "1d4b0c3e-0004-4000-8000-000000000004",
+  "Title": "gbif-species-match-ok",
+  "Priority": 10,
+  "Request": {
+    "Path": {
+      "Matchers": [
+        {
+          "Name": "WildcardMatcher",
+          "Pattern": "/gbif/species/match"
+        }
+      ]
+    },
+    "Methods": [
+      "GET"
+    ]
+  },
+  "Response": {
+    "StatusCode": 200,
+    "Headers": {
+      "Content-Type": "application/json"
+    },
+    "BodyAsFile": "__files/gbif-species-match.json"
+  }
+}

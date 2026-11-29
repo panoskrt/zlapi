@@ -1,0 +1,13 @@
+{
+  "dataUpdatedAt": "2026-11-28T12:00:00Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL-1.0"
+    }
+  ],
+  "counts": {
+    "summits": 5
+  }
+}

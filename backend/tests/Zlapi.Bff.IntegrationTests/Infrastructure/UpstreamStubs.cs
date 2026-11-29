@@ -1,0 +1,100 @@
+using System.Globalization;
+using System.Text.Json;
+using WireMock.RequestBuilders;
+using WireMock.ResponseBuilders;
+using WireMock.Server;
+using WireMock.Types;
+using WireMock.Util;
+
+namespace Zlapi.Bff.IntegrationTests.Infrastructure;
+
+/// <summary>
+/// In-process WireMock for all four upstreams, serving the recorded responses (T-007).
+/// Elevation is synthetic and deterministic so any batch size works. Tests can make an upstream fail or stall.
+/// </summary>
+public sealed class UpstreamStubs : IDisposable
+{
+    public const string ForecastPath = "/openmeteo/forecast";
+    public const string ElevationPath = "/openmeteo/elevation";
+    public const string OrsPath = "/ors/v2/directions/foot-hiking/geojson";
+    public const string EffisPath = "/effis";
+    public const string GbifCountPath = "/gbif/occurrence/search";
+
+    public UpstreamStubs()
+    {
+        Server = WireMockServer.Start();
+        Server.Given(Request.Create().WithPath(ForecastPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("openmeteo-forecast.json"))));
+        Server.Given(Request.Create().WithPath(ElevationPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithCallback(req => new WireMock.ResponseMessage
+            {
+                StatusCode = 200,
+                Headers = new Dictionary<string, WireMockList<string>> { ["Content-Type"] = new("application/json") },
+                BodyData = new BodyData { BodyAsString = Elevations(req.Query), DetectedBodyType = BodyType.String },
+            }));
+        Server.Given(Request.Create().WithPath(OrsPath).UsingPost())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/geo+json").WithBody(File.ReadAllText(Recording("ors-directions.json"))));
+        Server.Given(Request.Create().WithPath(EffisPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/vnd.ogc.gml").WithBody(File.ReadAllText(Recording("effis-getfeatureinfo-empty.gml"))));
+        Server.Given(Request.Create().WithPath(GbifCountPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody("""{"offset":0,"limit":0,"endOfRecords":true,"count":9,"results":[],"facets":[]}"""));
+    }
+
+    public WireMockServer Server { get; }
+
+    public string BaseUrl => Server.Url!;
+
+    /// <summary>Configuration pointing every upstream at the stubs, with short timeouts so failure tests stay fast.</summary>
+    public Dictionary<string, string?> Config() => new(StringComparer.Ordinal)
+    {
+        ["Upstreams:OpenMeteo:BaseUrl"] = $"{BaseUrl}/openmeteo/",
+        ["Upstreams:OpenRouteService:BaseUrl"] = $"{BaseUrl}/ors/",
+        ["Upstreams:OpenRouteService:ApiKey"] = "test-key",
+        ["Upstreams:Effis:BaseUrl"] = $"{BaseUrl}/",
+        ["Upstreams:Gbif:BaseUrl"] = $"{BaseUrl}/gbif/",
+        ["Upstreams:OpenMeteo:TimeoutSeconds"] = "1",
+        ["Upstreams:OpenRouteService:TimeoutSeconds"] = "1",
+        ["Upstreams:Effis:TimeoutSeconds"] = "1",
+        ["Upstreams:Gbif:TimeoutSeconds"] = "1",
+    };
+
+    public void Fail(string path, int status = 503) =>
+        Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status));
+
+    public void Stall(string path, TimeSpan delay) =>
+        Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(200).WithBody("{}").WithDelay(delay));
+
+    public void Delay(string path, TimeSpan delay, string body) =>
+        Server.Given(Request.Create().WithPath(path)).AtPriority(2).RespondWith(Response.Create().WithStatusCode(200).WithHeader("Content-Type", "application/json").WithBody(body).WithDelay(delay));
+
+    public int Count(string path) => Server.LogEntries.Count(e => e.RequestMessage?.Path == path);
+
+    public IReadOnlyList<string> Urls(string path) => Server.LogEntries.Where(e => e.RequestMessage?.Path == path).Select(e => e.RequestMessage!.Url).ToList();
+
+    public void Dispose() => Server.Dispose();
+
+    public static string Recording(string name) => Path.Combine(AppContext.BaseDirectory, "Recordings", name);
+
+    /// <summary>Deterministic synthetic DEM: a cone around Mytikas, 2,900 m at the top and ~1,000 m 8 km away.</summary>
+    public static double Dem(double lat, double lon)
+    {
+        var dKm = Math.Sqrt(Math.Pow((lat - 40.08571) * 111.0, 2) + Math.Pow((lon - 22.35861) * 85.0, 2));
+        return Math.Round(Math.Max(300, 2900 - (240 * dKm)));
+    }
+
+    private static string Elevations(IDictionary<string, WireMockList<string>>? query)
+    {
+        static double[] Parse(IDictionary<string, WireMockList<string>>? q, string key) =>
+            q is not null && q.TryGetValue(key, out var v)
+                ? string.Join(',', v).Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => double.Parse(s, CultureInfo.InvariantCulture)).ToArray()
+                : [];
+        var lat = Parse(query, "latitude");
+        var lon = Parse(query, "longitude");
+        return JsonSerializer.Serialize(new { elevation = lat.Zip(lon, Dem).ToArray() });
+    }
+}
