@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *" # nightly e2e-real
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: make setup-ci
+      - name: make verify (format, build, tests, lint, typecheck, contract drift, data schemas)
+        run: make verify
+      - name: CLAUDE.md and AGENTS.md are identical
+        run: cmp CLAUDE.md AGENTS.md
+      - name: No API keys committed
+        run: |
+          if grep -rEn '"ApiKey"\s*:\s*"[^"]+' --include='appsettings*.json' backend/; then
+            echo "Non-empty ApiKey found in appsettings"; exit 1
+          fi
+
+  e2e:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: cd frontend && pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+      - run: make e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+
+  docker:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make docker
+      - name: Image ships no non-empty ApiKey
+        run: |
+          docker create --name probe zlapi:local
+          docker cp probe:/app ./image-app
+          if grep -rEn '"ApiKey"\s*:\s*"[^"]+' image-app/appsettings*.json; then exit 1; fi
+      - name: Serves / and /api/config
+        run: |
+          docker run -d --rm -p 8080:8080 --name zlapi zlapi:local
+          for i in $(seq 1 30); do curl -fsS http://localhost:8080/health/ready && break; sleep 2; done
+          curl -fsS http://localhost:8080/ | grep -q '<div id="root"'
+          curl -fsS http://localhost:8080/api/config | grep -q supportedLanguages
+
+  e2e-real:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: cd frontend && pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+      - run: make e2e-real

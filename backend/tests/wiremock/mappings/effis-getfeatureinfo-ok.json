@@ -20,6 +20,6 @@
     "Headers": {
       "Content-Type": "application/vnd.ogc.gml"
     },
-    "BodyAsFile": "__files/effis-getfeatureinfo-empty.gml"
+    "BodyAsFile": "/app/__admin/__files/effis-getfeatureinfo-empty.gml"
   }
 }

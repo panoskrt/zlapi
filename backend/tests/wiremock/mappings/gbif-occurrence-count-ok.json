@@ -20,6 +20,6 @@
     "Headers": {
       "Content-Type": "application/json"
     },
-    "BodyAsFile": "__files/gbif-occurrence-count.json"
+    "BodyAsFile": "/app/__admin/__files/gbif-occurrence-count.json"
   }
 }

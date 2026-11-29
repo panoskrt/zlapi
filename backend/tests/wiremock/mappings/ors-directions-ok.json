@@ -20,6 +20,6 @@
     "Headers": {
       "Content-Type": "application/geo+json"
     },
-    "BodyAsFile": "__files/ors-directions.json"
+    "BodyAsFile": "/app/__admin/__files/ors-directions.json"
   }
 }

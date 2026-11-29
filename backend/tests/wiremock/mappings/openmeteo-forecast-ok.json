@@ -20,6 +20,6 @@
     "Headers": {
       "Content-Type": "application/json"
     },
-    "BodyAsFile": "__files/openmeteo-forecast.json"
+    "BodyAsFile": "/app/__admin/__files/openmeteo-forecast.json"
   }
 }

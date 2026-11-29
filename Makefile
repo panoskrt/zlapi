@@ -1,47 +1,67 @@
 # Canonical commands (PLAN.md §6). Agents use only these targets.
-# Targets not implemented yet print "TODO <task>" and exit 0.
 
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
 
 SLN := backend/Zlapi.sln
 BFF := backend/src/Zlapi.Bff
+DATAGEN := backend/tools/Zlapi.DataGen
+FE := frontend
 
-.PHONY: help setup dev verify contract e2e e2e-real data tiles docker
+.PHONY: help setup setup-ci dev verify verify-backend verify-frontend contract contract-drift e2e e2e-real data data-validate tiles docker
 
 help: ## List all targets
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
-setup: ## Install toolchains and dependencies (network)
+setup: setup-ci ## Install toolchains and dependencies (network)
+	cd $(FE) && pnpm exec playwright install chromium
+
+setup-ci: ## Restore .NET and pnpm dependencies (network)
+	corepack enable
 	dotnet restore $(SLN)
-	@echo "TODO T-003: corepack enable, pnpm install, Playwright browsers"
+	dotnet tool restore || true
+	cd $(FE) && pnpm install --frozen-lockfile
 
-dev: ## Run the BFF (WireMock upstreams) and the Vite dev server
-	dotnet watch --project $(BFF) run --launch-profile http
-	@echo "TODO T-003: vite dev server"
+dev: ## Run the BFF (WireMock upstreams via compose) and the Vite dev server
+	docker compose up -d wiremock
+	trap 'kill 0' EXIT; \
+	  dotnet watch --project $(BFF) run --launch-profile http & \
+	  (cd $(FE) && pnpm dev) & \
+	  wait
 
-verify: ## Definition-of-done gate (offline)
+verify: verify-backend verify-frontend contract-drift data-validate ## Definition-of-done gate (offline)
+
+verify-backend: ## dotnet format, build (warnings = errors) and all backend tests
 	dotnet format $(SLN) --verify-no-changes --no-restore
 	dotnet build $(SLN) --no-restore
 	dotnet test --solution $(SLN) --no-build
-	@echo "TODO T-003: pnpm lint, pnpm typecheck, pnpm test"
-	@echo "TODO T-004: contract drift check; T-005: data schema validation"
+
+verify-frontend: ## pnpm lint, typecheck and unit tests
+	cd $(FE) && pnpm lint && pnpm typecheck && pnpm test
 
 contract: ## Regenerate contracts/openapi.json and frontend/src/api/schema.d.ts
 	dotnet build $(BFF) -p:GenerateContract=true
-	@echo "TODO T-003/C-101: regenerate frontend/src/api/schema.d.ts"
+	cd $(FE) && pnpm gen:api && pnpm exec prettier --write src/api/schema.d.ts
+
+contract-drift: contract ## Fail if the generated contract or client differ from what is committed
+	git diff --exit-code -- contracts/ $(FE)/src/api/
 
 e2e: ## Playwright against Vite + MSW
-	@echo "TODO T-003: Playwright (MSW mode)"
+	cd $(FE) && pnpm e2e
 
 e2e-real: ## Playwright against docker compose (bff + wiremock)
-	@echo "TODO T-004: docker compose up + Playwright"
+	docker compose up -d --build
+	for i in $$(seq 1 60); do curl -fsS http://localhost:8080/health/ready >/dev/null && break; sleep 2; done
+	cd $(FE) && E2E_BASE_URL=http://localhost:8080 pnpm e2e; status=$$?; cd .. && docker compose down; exit $$status
 
 data: ## Rebuild /data with Zlapi.DataGen (network, never in CI)
-	@echo "TODO T-005: dotnet run --project backend/tools/Zlapi.DataGen"
+	dotnet run --project $(DATAGEN) -- all
+
+data-validate: ## Validate every /data file against data/schemas (offline)
+	dotnet run --project $(DATAGEN) -- validate
 
 tiles: ## Download and extract the Greece basemap (network)
 	@./scripts/tiles.sh
 
 docker: ## Build the production image
-	@echo "TODO T-004: docker build"
+	docker build -t zlapi:local .

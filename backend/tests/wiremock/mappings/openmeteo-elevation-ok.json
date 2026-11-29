@@ -20,6 +20,6 @@
     "Headers": {
       "Content-Type": "application/json"
     },
-    "BodyAsFile": "__files/openmeteo-elevation.json"
+    "BodyAsFile": "/app/__admin/__files/openmeteo-elevation.json"
   }
 }
