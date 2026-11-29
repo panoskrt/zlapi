@@ -1,0 +1,110 @@
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Options;
+using OpenTelemetry;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Trace;
+using Scalar.AspNetCore;
+using Zlapi.Bff.Endpoints;
+using Zlapi.Bff.Errors;
+using Zlapi.Bff.Hosting;
+using Zlapi.Bff.Options;
+using Zlapi.Integrations.Http;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// ── Options: one class per §12.1 section, validated on start ────────────────
+builder.Services.AddValidatedOptions<UpstreamsOptions>(UpstreamsOptions.Section);
+builder.Services.AddValidatedOptions<CacheOptions>(CacheOptions.Section);
+builder.Services.AddValidatedOptions<RateLimitsOptions>(RateLimitsOptions.Section);
+builder.Services.AddValidatedOptions<DomainOptions>(DomainOptions.Section);
+builder.Services.AddValidatedOptions<ReferenceDataOptions>(ReferenceDataOptions.Section);
+builder.Services.AddValidatedOptions<FeaturesOptions>(FeaturesOptions.Section);
+builder.Services.AddValidatedOptions<ClientOptions>(ClientOptions.Section);
+builder.Services.AddValidatedOptions<TelemetryOptions>(TelemetryOptions.Section);
+
+builder.Services.AddSingleton(TimeProvider.System);
+
+// Numbers are numbers: no "integer | string" in the contract or the generated TS client.
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
+
+// ── Errors: RFC 9457 ProblemDetails with a `code` extension ─────────────────
+builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = ProblemCodes.Customize);
+builder.Services.AddExceptionHandler<UpstreamExceptionHandler>();
+
+// ── OpenAPI (build-time generation to contracts/openapi.json, D-09) ─────────
+builder.Services.AddOpenApi();
+
+// ── Caching, rate limits, health ────────────────────────────────────────────
+builder.Services.AddHybridCache();
+builder.Services.AddOutputCache();
+builder.Services.AddZlapiRateLimiting();
+builder.Services.AddHealthChecks()
+    .AddCheck("startup", () => HealthCheckResult.Healthy(), tags: ["ready"]);
+
+// ── Upstream HttpClients: resilience + User-Agent + daily budget (§12.3) ────
+builder.Services.AddSingleton<UpstreamBudgetTracker>();
+foreach (var name in UpstreamNames.All)
+{
+    builder.Services.AddUpstreamClient(name, sp => sp.GetRequiredService<IOptions<UpstreamsOptions>>().Value.ClientSettings(name));
+}
+
+// ── OpenTelemetry (OTLP exporter only when configured) ──────────────────────
+var otel = builder.Services.AddOpenTelemetry()
+    .WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
+    .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation());
+var otlpEndpoint = builder.Configuration[$"{TelemetryOptions.Section}:{nameof(TelemetryOptions.OtlpEndpoint)}"];
+if (!string.IsNullOrWhiteSpace(otlpEndpoint))
+{
+    otel.UseOtlpExporter(OpenTelemetry.Exporter.OtlpExportProtocol.Grpc, new Uri(otlpEndpoint));
+}
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.UseRateLimiter();
+app.UseOutputCache();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+
+app.MapHealthChecks("/health", new HealthCheckOptions { Predicate = _ => false });
+app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
+
+app.MapConfigEndpoints();
+
+// Unknown /api paths are a ProblemDetails 404, never the SPA shell.
+app.MapFallback("/api/{**path}", () => TypedResults.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found"))
+    .ExcludeFromDescription();
+
+// SPA fallback: client-side routes (no file extension) get index.html.
+app.MapFallbackToFile("index.html");
+
+await app.RunAsync();
+
+/// <summary>Entry point; public so WebApplicationFactory can reference it.</summary>
+public partial class Program
+{
+    protected Program()
+    {
+    }
+}
+
+internal static class OptionsRegistration
+{
+    public static OptionsBuilder<T> AddValidatedOptions<T>(this IServiceCollection services, string section)
+        where T : class =>
+        services.AddOptions<T>()
+            .BindConfiguration(section)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+}

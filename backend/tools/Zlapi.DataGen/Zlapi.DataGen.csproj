@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Builds /data from OSM/Overpass, GBIF and the Open-Meteo archive (`make data`, network, never in CI). Commands arrive in T-005+. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Zlapi.DataGen</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Zlapi.Domain\Zlapi.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure domain logic (PLAN.md §5.2): no HttpClient, IConfiguration, file IO, DateTime.Now or logging. -->
+  <PropertyGroup>
+    <RootNamespace>Zlapi.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

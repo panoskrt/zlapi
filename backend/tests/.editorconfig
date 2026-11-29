@@ -1,0 +1,7 @@
+[*.cs]
+# Test names use Method_State_Expectation.
+dotnet_diagnostic.CA1707.severity = none
+# Test classes are discovered by reflection; xunit requires public types.
+dotnet_diagnostic.CA1515.severity = none
+# ConfigureAwait is irrelevant in tests.
+dotnet_diagnostic.CA2007.severity = none

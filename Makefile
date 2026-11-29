@@ -4,22 +4,32 @@
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
 
+SLN := backend/Zlapi.sln
+BFF := backend/src/Zlapi.Bff
+
 .PHONY: help setup dev verify contract e2e e2e-real data tiles docker
 
 help: ## List all targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
 setup: ## Install toolchains and dependencies (network)
-	@echo "TODO T-002/T-003: corepack enable, pnpm install, dotnet restore, dotnet tool restore, Playwright browsers"
+	dotnet restore $(SLN)
+	@echo "TODO T-003: corepack enable, pnpm install, Playwright browsers"
 
 dev: ## Run the BFF (WireMock upstreams) and the Vite dev server
-	@echo "TODO T-002/T-003: dotnet watch + vite dev server"
+	dotnet watch --project $(BFF) run --launch-profile http
+	@echo "TODO T-003: vite dev server"
 
 verify: ## Definition-of-done gate (offline)
-	@echo "TODO T-002/T-003/T-004: format, build, test, lint, typecheck, contract drift, data schemas"
+	dotnet format $(SLN) --verify-no-changes --no-restore
+	dotnet build $(SLN) --no-restore
+	dotnet test --solution $(SLN) --no-build
+	@echo "TODO T-003: pnpm lint, pnpm typecheck, pnpm test"
+	@echo "TODO T-004: contract drift check; T-005: data schema validation"
 
 contract: ## Regenerate contracts/openapi.json and frontend/src/api/schema.d.ts
-	@echo "TODO T-002/C-101: build BFF, regenerate OpenAPI and the TS client"
+	dotnet build $(BFF) -p:GenerateContract=true
+	@echo "TODO T-003/C-101: regenerate frontend/src/api/schema.d.ts"
 
 e2e: ## Playwright against Vite + MSW
 	@echo "TODO T-003: Playwright (MSW mode)"

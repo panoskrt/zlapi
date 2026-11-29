@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Zlapi.Domain\Zlapi.Domain.csproj" />
+  </ItemGroup>
+</Project>

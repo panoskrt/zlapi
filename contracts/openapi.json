@@ -1,0 +1,93 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Zlapi.Bff | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/config": {
+      "get": {
+        "tags": [
+          "Config"
+        ],
+        "summary": "Runtime configuration for the web client.",
+        "operationId": "getConfig",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ClientConfig": {
+        "required": [
+          "features",
+          "client"
+        ],
+        "type": "object",
+        "properties": {
+          "features": {
+            "$ref": "#/components/schemas/ClientFeatures"
+          },
+          "client": {
+            "$ref": "#/components/schemas/ClientSettings"
+          }
+        }
+      },
+      "ClientFeatures": {
+        "required": [
+          "calibratedTimeModel"
+        ],
+        "type": "object",
+        "properties": {
+          "calibratedTimeModel": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ClientSettings": {
+        "required": [
+          "mapStyleUrl",
+          "supportedLanguages",
+          "forecastHorizonDays",
+          "staleAfterHours"
+        ],
+        "type": "object",
+        "properties": {
+          "mapStyleUrl": {
+            "type": "string"
+          },
+          "supportedLanguages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forecastHorizonDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "staleAfterHours": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Config"
+    }
+  ]
+}

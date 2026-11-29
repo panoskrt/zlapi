@@ -3,7 +3,7 @@
 > **Audience: AI coding agents** (and the humans supervising them).
 > This document is the single source of truth. It holds fixed decisions, exact specs, a task graph with dependencies, file ownership, commands and machine-checkable acceptance criteria. An agent should be able to pick any task whose dependencies are done and finish it **without asking questions**, except at the explicit **human gates** (§10).
 
-**Revision history:** v1 FastAPI + PostGIS, no BFF → v2 .NET BFF, no DB, non-commercial → v3 restructured for agent execution (same architecture as v2) → **v4 gap fixes, implementation restarted from T-001** (see v4 change log below).
+**Revision history:** v3 restructured for agent execution → **v4 gap fixes, implementation restarted from T-001** (see v4 change log below).
 
 <details><summary><b>v4 change log</b> (2026-11-29)</summary>
 
@@ -25,6 +25,8 @@ Items marked **(proposed)** affect safety output. They're provisional until thei
 14. **Task board reset**: all tasks `[ ]`. The previous implementation is archived on the local branch `backup/pre-reset-2026-11-29`.
 15. **Cross-reference fix**: §5.4 now points to §14.
 16. **Makefile overlap resolved**: `make tiles` delegates to `scripts/tiles.sh`, which is owned by T-006 (§4, T-001, T-006).
+17. **Leftovers of the v1 design removed**: the `Features:Sightings` flag and the FastAPI/Python references are gone; sightings live only in §17.
+18. **Execution mode for the v1 build**: all tasks are implemented on one branch, `agent/v1-implementation`, and reviewed together instead of one PR per task.
 
 </details>
 
@@ -94,9 +96,9 @@ Agents must not change these. To challenge one, write an ADR proposal in `docs/a
 | D-09 | Contract-first: OpenAPI generated from the BFF at build time into `contracts/openapi.json`, with examples in `contracts/examples/`. The frontend client is generated from it |
 | D-10 | Protected-species locations leave the server only as **≥5×5 km cells** (EGSA87 grid, §11.6) |
 | D-11 | The server returns **codes, numbers and localized data text** (`{el,en}` from data files). UI chrome strings live in frontend i18n. The server never returns UI prose |
-| D-12 | Sightings (`POST /wildlife/sightings`) are **out of scope for v1**, and no sightings UI is built. `Features:Sightings` stays `false` and is kept in config only so v2 can switch it on |
+| D-12 | Sightings are **out of scope for v1**: no endpoint, no UI, no feature flag (§17) |
 | D-13 | Languages: **Greek (`el`) and English (`en`)** from the first screen |
-| D-14 | Toolchains: **.NET + Node only** (data generation is a .NET console tool, no Python) |
+| D-14 | Toolchains: **.NET + Node only** (data generation is a .NET console tool) |
 
 ---
 
@@ -436,7 +438,7 @@ type Meta = { dataUpdatedAt: string; sources: { name: string; url: string; licen
 type LatLon = { lat: number; lon: number };
 
 // GET /api/config
-type ClientConfig = { features: { sightings: boolean; calibratedTimeModel: boolean };
+type ClientConfig = { features: { calibratedTimeModel: boolean };
   client: { mapStyleUrl: string; supportedLanguages: ("el"|"en")[]; forecastHorizonDays: number; staleAfterHours: number } };
 
 // GET /api/summits?q=&bbox=minLon,minLat,maxLon,maxLat&featured=   ·   GET /api/summits/{id}
@@ -512,7 +514,7 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
   "RateLimits": { "AnalyzePerMinute": 10, "BriefingPerMinute": 10, "DefaultPerMinute": 120 },
   "Domain":     { "SensitiveCellKm": 5, "ForecastHorizonDays": 14, "StaleAfterHours": 6, "MaxUploadBytes": 2097152 },
   "ReferenceData": { "Path": "data" },
-  "Features":   { "Sightings": false, "CalibratedTimeModel": false },
+  "Features":   { "CalibratedTimeModel": false },
   "Client":     { "MapStyleUrl": "/tiles/style.json", "SupportedLanguages": ["el", "en"] },
   "Telemetry":  { "OtlpEndpoint": "" }
 }

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- In-memory reference datasets and spatial indexes, loaded at startup (D-04). Filled by T-005 and later. -->
+  <PropertyGroup>
+    <RootNamespace>Zlapi.ReferenceData</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Zlapi.Domain\Zlapi.Domain.csproj" />
+  </ItemGroup>
+</Project>
