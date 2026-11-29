@@ -1,0 +1,33 @@
+{
+  "provisional": true,
+  "humanGate": "H2",
+  "verdict": { "go": 70, "caution": 45 },
+  "penalties": {
+    "freezing_level": { "cautionWithinM": 300, "caution": 10, "bad": 25 },
+    "wind_chill": { "cautionBelowC": -10, "caution": 15, "badBelowC": -20, "bad": 30 },
+    "gusts": { "cautionAboveKmh": 50, "caution": 15, "badAboveKmh": 70, "bad": 35 },
+    "storm": { "cautionAbovePct": 20, "caution": 20, "badAbovePct": 40, "bad": 40 },
+    "fire": { "high": 10, "very_high": 20, "extreme": 40 },
+    "visibility": { "cautionBelowM": 1000, "caution": 5, "badBelowM": 200, "bad": 15 },
+    "precip": { "cautionAboveMmh": 1, "caution": 5, "badAboveMmh": 5, "bad": 15 }
+  },
+  "hardStops": { "stormAbovePct": 50, "gustsAboveKmh": 90, "fireLevel": "extreme" },
+  "storm": { "thunderCodes": [95, 96, 99], "capeHigh": 1000, "capeHighPct": 40, "capeMid": 500, "capeMidPct": 20 },
+  "summitWind": { "pressureLevelsFromAltM": 2000, "gustFactor": 1.4 },
+  "headlines": [
+    { "code": "summit.thunderstorms", "when": "hardStop:storm" },
+    { "code": "summit.dangerous_wind", "when": "hardStop:gusts" },
+    { "code": "summit.extreme_fire", "when": "hardStop:fire" },
+    { "code": "summit.marginal_ice_wind", "when": "top2:freezing_level+wind_chill|freezing_level+gusts" },
+    { "code": "summit.marginal_storm_wind", "when": "top2:storm+gusts" },
+    { "code": "summit.storm_risk", "when": "top1:storm" },
+    { "code": "summit.windy_cold", "when": "top1:gusts|wind_chill" },
+    { "code": "summit.icy", "when": "top1:freezing_level" },
+    { "code": "summit.poor_visibility_wet", "when": "top1:visibility|precip" },
+    { "code": "summit.fire_danger", "when": "top1:fire" },
+    { "code": "summit.good_conditions", "when": "noPenalty" },
+    { "code": "summit.seasonal_outlook", "when": "climatology" },
+    { "code": "summit.mixed_conditions", "when": "default" }
+  ],
+  "timeModel": { "a": 0.5, "b": 0.5, "provisional": true }
+}

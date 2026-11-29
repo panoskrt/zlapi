@@ -1,0 +1,7 @@
+{
+  "type": "https://datatracker.ietf.org/doc/html/rfc9110#section-15.5.14",
+  "title": "Route too large",
+  "status": 413,
+  "detail": "The route has 61,204 points; the limit is 50,000.",
+  "code": "route.too_large"
+}

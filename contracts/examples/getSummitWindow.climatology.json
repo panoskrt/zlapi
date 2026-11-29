@@ -1,0 +1,57 @@
+{
+  "summit": {
+    "id": "olympus-mytikas",
+    "names": {
+      "el": "Μύτικας",
+      "en": "Mytikas"
+    },
+    "altM": 2918,
+    "lat": 40.08571,
+    "lon": 22.35861,
+    "region": {
+      "el": "Θεσσαλία",
+      "en": "Thessaly"
+    },
+    "featured": true
+  },
+  "date": "2026-07-25",
+  "kind": "climatology",
+  "score": null,
+  "verdict": "unknown",
+  "headline": "summit.seasonal_outlook",
+  "factors": [],
+  "hourly": [],
+  "bestWindow": null,
+  "climatology": {
+    "tempMaxC": [
+      6.4,
+      10.1,
+      13.8
+    ],
+    "windMaxKmh": [
+      18.0,
+      31.0,
+      52.0
+    ]
+  },
+  "forecastIssuedAt": null,
+  "stale": false,
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© Open-Meteo · © zlAPI reference data",
+    "warnings": [],
+    "provisional": true
+  }
+}

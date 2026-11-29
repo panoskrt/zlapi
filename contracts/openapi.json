@@ -25,10 +25,762 @@
           }
         }
       }
+    },
+    "/api/routes/analyze": {
+      "post": {
+        "tags": [
+          "Routes"
+        ],
+        "summary": "Analyse a route given as an encoded polyline or two waypoints.",
+        "operationId": "analyzeRoute",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteAnalysis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/summits": {
+      "get": {
+        "tags": [
+          "Summits"
+        ],
+        "summary": "Search summits by Greek or Latin name (accent-insensitive), bbox or featured flag.",
+        "operationId": "listSummits",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "featured",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummitList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/summits/{id}": {
+      "get": {
+        "tags": [
+          "Summits"
+        ],
+        "operationId": "getSummit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummitDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/summits/{id}/window": {
+      "get": {
+        "tags": [
+          "Summits"
+        ],
+        "summary": "Go / no-go window at summit altitude for one date (forecast or climatology).",
+        "operationId": "getSummitWindow",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummitWindow"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fire/danger": {
+      "get": {
+        "tags": [
+          "Fire"
+        ],
+        "operationId": "getFireDanger",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FireDanger"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wildlife/species": {
+      "get": {
+        "tags": [
+          "Wildlife"
+        ],
+        "summary": "Species likely around a point, generalized to a ≥5 km cell (D-10).",
+        "operationId": "getWildlifeSpecies",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "alt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeciesAtCell"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/safety/animals": {
+      "get": {
+        "tags": [
+          "Safety"
+        ],
+        "summary": "Herd and sheepdog guidance for the cell around a point.",
+        "operationId": "getHerdSafety",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HerdSafety"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rescue/context": {
+      "get": {
+        "tags": [
+          "Rescue"
+        ],
+        "summary": "Position formats, nearest refuge/water/helipad/road access and a rough rescue estimate.",
+        "operationId": "getRescueContext",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "alt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RescueContext"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/briefings": {
+      "post": {
+        "tags": [
+          "Briefings"
+        ],
+        "summary": "Trip briefing for one route and date: route, summit window, fire, wildlife, safety, rescue, schedule.",
+        "operationId": "createBriefing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BriefingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Briefing"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AnalyzeRouteRequest": {
+        "type": "object",
+        "properties": {
+          "polyline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "from": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LatLon"
+              }
+            ]
+          },
+          "to": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LatLon"
+              }
+            ]
+          }
+        }
+      },
+      "Band": {
+        "enum": [
+          "lt10",
+          "10to25",
+          "25to40",
+          "gt40"
+        ]
+      },
+      "BandSegment": {
+        "required": [
+          "fromKm",
+          "toKm",
+          "band"
+        ],
+        "type": "object",
+        "properties": {
+          "fromKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "toKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "band": {
+            "$ref": "#/components/schemas/Band"
+          }
+        }
+      },
+      "Briefing": {
+        "required": [
+          "route",
+          "window",
+          "fire",
+          "wildlife",
+          "safety",
+          "rescue",
+          "schedule",
+          "verdict",
+          "sections",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "route": {
+            "$ref": "#/components/schemas/RouteAnalysis"
+          },
+          "window": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SummitWindow"
+              }
+            ]
+          },
+          "fire": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FireDanger"
+              }
+            ]
+          },
+          "wildlife": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeciesAtCell"
+            }
+          },
+          "safety": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HerdSafety"
+            }
+          },
+          "rescue": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RescueContext"
+              }
+            ]
+          },
+          "schedule": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScheduleItem"
+            }
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "sections": {
+            "$ref": "#/components/schemas/BriefingSections"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "BriefingRequest": {
+        "required": [
+          "polyline",
+          "date",
+          "startTime"
+        ],
+        "type": "object",
+        "properties": {
+          "polyline": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "summitId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "BriefingSections": {
+        "required": [
+          "window",
+          "fire",
+          "wildlife",
+          "safety",
+          "rescue"
+        ],
+        "type": "object",
+        "properties": {
+          "window": {
+            "$ref": "#/components/schemas/SectionState"
+          },
+          "fire": {
+            "$ref": "#/components/schemas/SectionState"
+          },
+          "wildlife": {
+            "$ref": "#/components/schemas/SectionState"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SectionState"
+          },
+          "rescue": {
+            "$ref": "#/components/schemas/SectionState"
+          }
+        }
+      },
+      "Cell": {
+        "required": [
+          "id",
+          "sizeKm",
+          "polygon"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sizeKm": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "polygon": {
+            "$ref": "#/components/schemas/GeoJsonPolygon"
+          }
+        }
+      },
       "ClientConfig": {
         "required": [
           "features",
@@ -82,12 +834,1185 @@
             "format": "int32"
           }
         }
+      },
+      "ClimatologySummary": {
+        "required": [
+          "tempMaxC",
+          "windMaxKmh"
+        ],
+        "type": "object",
+        "properties": {
+          "tempMaxC": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "windMaxKmh": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "Confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "CoordinateFormats": {
+        "required": [
+          "decimal",
+          "dms",
+          "egsa87",
+          "utm"
+        ],
+        "type": "object",
+        "properties": {
+          "decimal": {
+            "type": "string"
+          },
+          "dms": {
+            "type": "string"
+          },
+          "egsa87": {
+            "$ref": "#/components/schemas/GridCoordinate"
+          },
+          "utm": {
+            "$ref": "#/components/schemas/UtmCoordinate"
+          }
+        }
+      },
+      "Coverage": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "ExposedSection": {
+        "required": [
+          "fromKm",
+          "toKm",
+          "reason",
+          "severity"
+        ],
+        "type": "object",
+        "properties": {
+          "fromKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "toKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ExposureReason"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ExposureSeverity"
+          }
+        }
+      },
+      "ExposureReason": {
+        "enum": [
+          "steep",
+          "sustained_steep"
+        ]
+      },
+      "ExposureSeverity": {
+        "enum": [
+          "caution",
+          "high"
+        ]
+      },
+      "Factor": {
+        "required": [
+          "code",
+          "value",
+          "unit",
+          "status",
+          "penalty"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/FactorCode"
+          },
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "penalty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FactorCode": {
+        "enum": [
+          "freezing_level",
+          "wind_chill",
+          "gusts",
+          "storm",
+          "fire",
+          "visibility",
+          "precip"
+        ]
+      },
+      "FireDanger": {
+        "required": [
+          "level",
+          "fwi",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/FireLevel"
+          },
+          "fwi": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "FireLevel": {
+        "enum": [
+          "very_low",
+          "low",
+          "moderate",
+          "high",
+          "very_high",
+          "extreme",
+          "unavailable"
+        ]
+      },
+      "GeoJsonPolygon": {
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Grade": {
+        "required": [
+          "code",
+          "reasons"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/GradeCode"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "GradeCode": {
+        "enum": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ]
+      },
+      "GridCoordinate": {
+        "required": [
+          "x",
+          "y",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "HelicopterOutlook": {
+        "enum": [
+          "weather_dependent",
+          "unlikely_at_night"
+        ]
+      },
+      "HerdSafety": {
+        "required": [
+          "cell",
+          "herdZone",
+          "guidance",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "cell": {
+            "$ref": "#/components/schemas/Cell"
+          },
+          "herdZone": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HerdZone"
+              }
+            ]
+          },
+          "guidance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedText"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "HerdZone": {
+        "required": [
+          "active",
+          "risk",
+          "season",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskLevel"
+          },
+          "season": {
+            "$ref": "#/components/schemas/MonthRange"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/Confidence"
+          }
+        }
+      },
+      "HourlyPoint": {
+        "required": [
+          "time",
+          "tempC",
+          "windChillC",
+          "windKmh",
+          "gustKmh",
+          "precipMm",
+          "stormPct"
+        ],
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tempC": {
+            "type": "number",
+            "format": "double"
+          },
+          "windChillC": {
+            "type": "number",
+            "format": "double"
+          },
+          "windKmh": {
+            "type": "number",
+            "format": "double"
+          },
+          "gustKmh": {
+            "type": "number",
+            "format": "double"
+          },
+          "precipMm": {
+            "type": "number",
+            "format": "double"
+          },
+          "stormPct": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "LatLon": {
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "LocalizedText": {
+        "required": [
+          "el",
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "el": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "Meta": {
+        "required": [
+          "dataUpdatedAt",
+          "sources",
+          "attribution",
+          "warnings",
+          "provisional"
+        ],
+        "type": "object",
+        "properties": {
+          "dataUpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provisional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MonthRange": {
+        "required": [
+          "fromMonth",
+          "toMonth"
+        ],
+        "type": "object",
+        "properties": {
+          "fromMonth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "toMonth": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "NearestPlace": {
+        "required": [
+          "kind",
+          "id",
+          "names",
+          "distanceKm",
+          "bearingDeg",
+          "estMinutes",
+          "staffed"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/PlaceKind"
+          },
+          "id": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "bearingDeg": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "staffed": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "PlaceKind": {
+        "enum": [
+          "refuge",
+          "water",
+          "helipad",
+          "roadhead"
+        ]
+      },
+      "Position": {
+        "required": [
+          "lat",
+          "lon",
+          "altM",
+          "formats"
+        ],
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "altM": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "formats": {
+            "$ref": "#/components/schemas/CoordinateFormats"
+          }
+        }
+      },
+      "Presence": {
+        "enum": [
+          "possible",
+          "likely",
+          "very_likely"
+        ]
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ProfilePoint": {
+        "required": [
+          "km",
+          "altM",
+          "gradePct"
+        ],
+        "type": "object",
+        "properties": {
+          "km": {
+            "type": "number",
+            "format": "double"
+          },
+          "altM": {
+            "type": "number",
+            "format": "double"
+          },
+          "gradePct": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "RescueContext": {
+        "required": [
+          "position",
+          "nearest",
+          "coverage",
+          "rescueEstimate",
+          "emergencyNumber",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "nearest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NearestPlace"
+            }
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "rescueEstimate": {
+            "$ref": "#/components/schemas/RescueEstimate"
+          },
+          "emergencyNumber": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "RescueEstimate": {
+        "required": [
+          "groundHours",
+          "helicopter",
+          "provisional"
+        ],
+        "type": "object",
+        "properties": {
+          "groundHours": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "helicopter": {
+            "$ref": "#/components/schemas/HelicopterOutlook"
+          },
+          "provisional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RiskLevel": {
+        "enum": [
+          "low",
+          "moderate",
+          "high"
+        ]
+      },
+      "RouteAnalysis": {
+        "required": [
+          "routeKey",
+          "polyline",
+          "inputPoints",
+          "simplifiedPoints",
+          "distanceKm",
+          "ascentM",
+          "descentM",
+          "minAltM",
+          "maxAltM",
+          "profile",
+          "time",
+          "steepness",
+          "segments",
+          "exposed",
+          "grade",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "routeKey": {
+            "type": "string"
+          },
+          "polyline": {
+            "type": "string"
+          },
+          "inputPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "simplifiedPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "ascentM": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descentM": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minAltM": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxAltM": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfilePoint"
+            }
+          },
+          "time": {
+            "$ref": "#/components/schemas/RouteTime"
+          },
+          "steepness": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SteepnessShare"
+            }
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BandSegment"
+            }
+          },
+          "exposed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExposedSection"
+            }
+          },
+          "grade": {
+            "$ref": "#/components/schemas/Grade"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "RouteTime": {
+        "required": [
+          "naismithMin",
+          "toblerMin",
+          "calibratedMin",
+          "rangeMin"
+        ],
+        "type": "object",
+        "properties": {
+          "naismithMin": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "toblerMin": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "calibratedMin": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "rangeMin": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "ScheduleCode": {
+        "enum": [
+          "start",
+          "refuge",
+          "highest_point",
+          "turnaround",
+          "sunset"
+        ]
+      },
+      "ScheduleItem": {
+        "required": [
+          "time",
+          "code",
+          "km"
+        ],
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "code": {
+            "$ref": "#/components/schemas/ScheduleCode"
+          },
+          "km": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "SectionState": {
+        "enum": [
+          "ok",
+          "degraded",
+          "unavailable"
+        ]
+      },
+      "Source": {
+        "required": [
+          "name",
+          "url",
+          "licence"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          }
+        }
+      },
+      "SpeciesAtCell": {
+        "required": [
+          "cell",
+          "species",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "cell": {
+            "$ref": "#/components/schemas/Cell"
+          },
+          "species": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeciesPresence"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "SpeciesPresence": {
+        "required": [
+          "id",
+          "scientificName",
+          "names",
+          "presence",
+          "presenceScore",
+          "risk",
+          "guidance",
+          "protection",
+          "gbifRecordsInCell"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scientificName": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "presence": {
+            "$ref": "#/components/schemas/Presence"
+          },
+          "presenceScore": {
+            "type": "number",
+            "format": "double"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/SpeciesRisk"
+          },
+          "guidance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedText"
+            }
+          },
+          "protection": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gbifRecordsInCell": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "SpeciesRisk": {
+        "enum": [
+          "low",
+          "moderate",
+          "high",
+          "high_if_close",
+          "rockfall"
+        ]
+      },
+      "Status": {
+        "enum": [
+          "ok",
+          "caution",
+          "bad",
+          "unknown"
+        ]
+      },
+      "SteepnessShare": {
+        "required": [
+          "band",
+          "sharePct"
+        ],
+        "type": "object",
+        "properties": {
+          "band": {
+            "$ref": "#/components/schemas/Band"
+          },
+          "sharePct": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "SummitDetail": {
+        "required": [
+          "summit",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "summit": {
+            "$ref": "#/components/schemas/SummitRef"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "SummitList": {
+        "required": [
+          "items",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SummitRef"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "SummitRef": {
+        "required": [
+          "id",
+          "names",
+          "altM",
+          "lat",
+          "lon",
+          "region",
+          "featured"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "altM": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "region": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "featured": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SummitWindow": {
+        "required": [
+          "summit",
+          "date",
+          "kind",
+          "score",
+          "verdict",
+          "headline",
+          "factors",
+          "hourly",
+          "bestWindow",
+          "climatology",
+          "forecastIssuedAt",
+          "stale",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "summit": {
+            "$ref": "#/components/schemas/SummitRef"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/WindowKind"
+          },
+          "score": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Factor"
+            }
+          },
+          "hourly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HourlyPoint"
+            }
+          },
+          "bestWindow": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TimeWindow"
+              }
+            ]
+          },
+          "climatology": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ClimatologySummary"
+              }
+            ]
+          },
+          "forecastIssuedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "TimeWindow": {
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "UtmCoordinate": {
+        "required": [
+          "zone",
+          "e",
+          "n",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string"
+          },
+          "e": {
+            "type": "number",
+            "format": "double"
+          },
+          "n": {
+            "type": "number",
+            "format": "double"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "Verdict": {
+        "enum": [
+          "go",
+          "caution",
+          "no_go",
+          "unknown"
+        ]
+      },
+      "WindowKind": {
+        "enum": [
+          "forecast",
+          "climatology"
+        ]
       }
     }
   },
   "tags": [
     {
       "name": "Config"
+    },
+    {
+      "name": "Routes"
+    },
+    {
+      "name": "Summits"
+    },
+    {
+      "name": "Fire"
+    },
+    {
+      "name": "Wildlife"
+    },
+    {
+      "name": "Safety"
+    },
+    {
+      "name": "Rescue"
+    },
+    {
+      "name": "Briefings"
     }
   ]
 }

@@ -1,0 +1,183 @@
+{
+  "summit": {
+    "id": "olympus-mytikas",
+    "names": {
+      "el": "Μύτικας",
+      "en": "Mytikas"
+    },
+    "altM": 2918,
+    "lat": 40.08571,
+    "lon": 22.35861,
+    "region": {
+      "el": "Θεσσαλία",
+      "en": "Thessaly"
+    },
+    "featured": true
+  },
+  "date": "2026-07-02",
+  "kind": "forecast",
+  "score": 95,
+  "verdict": "go",
+  "headline": "summit.good_conditions",
+  "factors": [
+    {
+      "code": "freezing_level",
+      "value": 4100,
+      "unit": "m",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "wind_chill",
+      "value": 6.8,
+      "unit": "°C",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "gusts",
+      "value": 38,
+      "unit": "km/h",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "storm",
+      "value": 10,
+      "unit": "%",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "fire",
+      "value": 2,
+      "unit": "level",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "visibility",
+      "value": 24000,
+      "unit": "m",
+      "status": "ok",
+      "penalty": 0
+    },
+    {
+      "code": "precip",
+      "value": 0.2,
+      "unit": "mm/h",
+      "status": "caution",
+      "penalty": 5
+    }
+  ],
+  "hourly": [
+    {
+      "time": "2026-07-02T08:00:00+03:00",
+      "tempC": 9.5,
+      "windChillC": 7.0,
+      "windKmh": 18,
+      "gustKmh": 30,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-07-02T09:00:00+03:00",
+      "tempC": 10.8,
+      "windChillC": 10.8,
+      "windKmh": 20,
+      "gustKmh": 32,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-07-02T10:00:00+03:00",
+      "tempC": 12.0,
+      "windChillC": 12.0,
+      "windKmh": 22,
+      "gustKmh": 34,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-07-02T11:00:00+03:00",
+      "tempC": 13.1,
+      "windChillC": 13.1,
+      "windKmh": 24,
+      "gustKmh": 36,
+      "precipMm": 0,
+      "stormPct": 5
+    },
+    {
+      "time": "2026-07-02T12:00:00+03:00",
+      "tempC": 13.9,
+      "windChillC": 13.9,
+      "windKmh": 25,
+      "gustKmh": 37,
+      "precipMm": 0.2,
+      "stormPct": 10
+    },
+    {
+      "time": "2026-07-02T13:00:00+03:00",
+      "tempC": 14.2,
+      "windChillC": 14.2,
+      "windKmh": 26,
+      "gustKmh": 38,
+      "precipMm": 0.1,
+      "stormPct": 10
+    },
+    {
+      "time": "2026-07-02T14:00:00+03:00",
+      "tempC": 13.8,
+      "windChillC": 13.8,
+      "windKmh": 24,
+      "gustKmh": 36,
+      "precipMm": 0,
+      "stormPct": 5
+    },
+    {
+      "time": "2026-07-02T15:00:00+03:00",
+      "tempC": 12.9,
+      "windChillC": 12.9,
+      "windKmh": 22,
+      "gustKmh": 33,
+      "precipMm": 0,
+      "stormPct": 0
+    },
+    {
+      "time": "2026-07-02T16:00:00+03:00",
+      "tempC": 11.6,
+      "windChillC": 11.6,
+      "windKmh": 20,
+      "gustKmh": 30,
+      "precipMm": 0,
+      "stormPct": 0
+    }
+  ],
+  "bestWindow": {
+    "start": "2026-07-02T08:00:00+03:00",
+    "end": "2026-07-02T16:00:00+03:00"
+  },
+  "climatology": null,
+  "forecastIssuedAt": "2026-07-01T00:00:00+03:00",
+  "stale": true,
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "EFFIS / Copernicus EMS",
+        "url": "https://forest-fire.emergency.copernicus.eu/",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© Open-Meteo · © EFFIS / Copernicus EMS",
+    "warnings": [
+      "forecast.stale"
+    ],
+    "provisional": true
+  }
+}

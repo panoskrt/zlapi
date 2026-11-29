@@ -14,11 +14,18 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+    <PackageVersion Include="NetTopologySuite.IO.GeoJSON4STJ" Version="4.0.0" />
+    <PackageVersion Include="NetTopologySuite.IO.GPX" Version="1.1.1" />
+    <PackageVersion Include="ProjNet" Version="2.1.0" />
+    <PackageVersion Include="JsonSchema.Net" Version="9.7.0" />
   </ItemGroup>
   <ItemGroup Label="Backend tests">
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="WireMock.Net" Version="2.35.0" />
+    <PackageVersion Include="Verify.XunitV3" Version="33.7.3" />
   </ItemGroup>
 </Project>

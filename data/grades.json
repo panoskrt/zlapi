@@ -1,0 +1,12 @@
+{
+  "provisional": true,
+  "humanGate": "H2",
+  "rows": [
+    { "code": "T5", "minMaxGrade100": 60 },
+    { "code": "T4", "minMaxGrade100": 45 },
+    { "code": "T4", "minMaxGrade100": 30, "minMaxAltM": 2500 },
+    { "code": "T3", "minMaxGrade100": 30 },
+    { "code": "T2", "minMaxGrade100": 15 },
+    { "code": "T1", "minMaxGrade100": 0 }
+  ]
+}

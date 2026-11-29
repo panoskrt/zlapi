@@ -1,0 +1,69 @@
+{
+  "cell": {
+    "id": "E76N887",
+    "sizeKm": 5,
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            22.31958,
+            40.06281
+          ],
+          [
+            22.37838,
+            40.06321
+          ],
+          [
+            22.37888,
+            40.10821
+          ],
+          [
+            22.320079999999997,
+            40.10781
+          ],
+          [
+            22.31958,
+            40.06281
+          ]
+        ]
+      ]
+    }
+  },
+  "herdZone": {
+    "active": true,
+    "risk": "moderate",
+    "season": {
+      "fromMonth": 5,
+      "toMonth": 10
+    },
+    "confidence": "low"
+  },
+  "guidance": [
+    {
+      "el": "Κρατήστε απόσταση από το κοπάδι και περάστε από την άκρη.",
+      "en": "Keep your distance and pass around the flock."
+    },
+    {
+      "el": "Αν πλησιάσουν τσοπανόσκυλα, σταθείτε ακίνητοι και μιλήστε ήρεμα.",
+      "en": "If sheepdogs approach, stand still and speak calmly."
+    },
+    {
+      "el": "Μη χρησιμοποιείτε μπαστούνια απειλητικά.",
+      "en": "Do not wave poles at the dogs."
+    }
+  ],
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© zlAPI reference data",
+    "warnings": [],
+    "provisional": true
+  }
+}

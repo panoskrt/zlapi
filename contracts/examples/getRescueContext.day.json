@@ -1,0 +1,107 @@
+{
+  "position": {
+    "lat": 40.08391,
+    "lon": 22.3627,
+    "altM": 2650,
+    "formats": {
+      "decimal": "40.08391, 22.36270",
+      "dms": "40°05′02″N 22°21′46″E",
+      "egsa87": {
+        "x": 384870.0,
+        "y": 4437520.0,
+        "text": "X 384 870 · Y 4 437 520"
+      },
+      "utm": {
+        "zone": "34N",
+        "e": 616219.0,
+        "n": 4437856.0,
+        "text": "34N 616 219 E 4 437 856 N"
+      }
+    }
+  },
+  "nearest": [
+    {
+      "kind": "refuge",
+      "id": "refuge-spilios-agapitos",
+      "names": {
+        "el": "Καταφύγιο Σπήλιος Αγαπητός (Α)",
+        "en": "Spilios Agapitos refuge (A)"
+      },
+      "distanceKm": 1.9,
+      "bearingDeg": 112,
+      "estMinutes": 55,
+      "staffed": true
+    },
+    {
+      "kind": "water",
+      "id": "spring-prionia",
+      "names": {
+        "el": "Πηγή",
+        "en": "Spring"
+      },
+      "distanceKm": 2.1,
+      "bearingDeg": 118,
+      "estMinutes": 60,
+      "staffed": null
+    },
+    {
+      "kind": "helipad",
+      "id": "helipad-refuge-a",
+      "names": {
+        "el": "Ελικοδρόμιο καταφυγίου Α",
+        "en": "Refuge A helipad"
+      },
+      "distanceKm": 2.0,
+      "bearingDeg": 114,
+      "estMinutes": 55,
+      "staffed": null
+    },
+    {
+      "kind": "roadhead",
+      "id": "roadhead-prionia",
+      "names": {
+        "el": "Πριόνια",
+        "en": "Prionia"
+      },
+      "distanceKm": 5.6,
+      "bearingDeg": 96,
+      "estMinutes": 155,
+      "staffed": null
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "rescueEstimate": {
+    "groundHours": [
+      3.5,
+      5.5
+    ],
+    "helicopter": "weather_dependent",
+    "provisional": true
+  },
+  "emergencyNumber": "112",
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors · © Open-Meteo · © zlAPI reference data",
+    "warnings": [],
+    "provisional": true
+  }
+}

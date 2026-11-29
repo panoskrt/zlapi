@@ -1,0 +1,920 @@
+{
+  "route": {
+    "routeKey": "4f9c2d1e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f10",
+    "polyline": "o~rsFqgwfCoA_DwB{EiDsGeAeEsBqF}AiEcCoGeBkD_AqCqBaGcAsDcBkE",
+    "inputPoints": 4123,
+    "simplifiedPoints": 312,
+    "distanceKm": 10.6,
+    "ascentM": 1866,
+    "descentM": 48,
+    "minAltM": 1100,
+    "maxAltM": 2918,
+    "profile": [
+      {
+        "km": 0.0,
+        "altM": 1100,
+        "gradePct": 13.5
+      },
+      {
+        "km": 0.2,
+        "altM": 1127,
+        "gradePct": 14.2
+      },
+      {
+        "km": 0.4,
+        "altM": 1157,
+        "gradePct": 15.3
+      },
+      {
+        "km": 0.6,
+        "altM": 1188,
+        "gradePct": 15.0
+      },
+      {
+        "km": 0.8,
+        "altM": 1217,
+        "gradePct": 14.2
+      },
+      {
+        "km": 1.0,
+        "altM": 1245,
+        "gradePct": 13.5
+      },
+      {
+        "km": 1.2,
+        "altM": 1271,
+        "gradePct": 12.5
+      },
+      {
+        "km": 1.4,
+        "altM": 1295,
+        "gradePct": 11.7
+      },
+      {
+        "km": 1.6,
+        "altM": 1318,
+        "gradePct": 11.2
+      },
+      {
+        "km": 1.8,
+        "altM": 1340,
+        "gradePct": 11.0
+      },
+      {
+        "km": 2.0,
+        "altM": 1362,
+        "gradePct": 11.5
+      },
+      {
+        "km": 2.2,
+        "altM": 1386,
+        "gradePct": 12.0
+      },
+      {
+        "km": 2.4,
+        "altM": 1410,
+        "gradePct": 13.0
+      },
+      {
+        "km": 2.6,
+        "altM": 1438,
+        "gradePct": 14.5
+      },
+      {
+        "km": 2.8,
+        "altM": 1468,
+        "gradePct": 16.0
+      },
+      {
+        "km": 3.0,
+        "altM": 1502,
+        "gradePct": 17.5
+      },
+      {
+        "km": 3.2,
+        "altM": 1538,
+        "gradePct": 18.8
+      },
+      {
+        "km": 3.4,
+        "altM": 1577,
+        "gradePct": 20.0
+      },
+      {
+        "km": 3.6,
+        "altM": 1618,
+        "gradePct": 20.8
+      },
+      {
+        "km": 3.8,
+        "altM": 1660,
+        "gradePct": 21.0
+      },
+      {
+        "km": 4.0,
+        "altM": 1702,
+        "gradePct": 20.7
+      },
+      {
+        "km": 4.2,
+        "altM": 1743,
+        "gradePct": 20.2
+      },
+      {
+        "km": 4.4,
+        "altM": 1783,
+        "gradePct": 19.5
+      },
+      {
+        "km": 4.6,
+        "altM": 1821,
+        "gradePct": 18.3
+      },
+      {
+        "km": 4.8,
+        "altM": 1856,
+        "gradePct": 16.7
+      },
+      {
+        "km": 5.0,
+        "altM": 1888,
+        "gradePct": 15.7
+      },
+      {
+        "km": 5.2,
+        "altM": 1919,
+        "gradePct": 14.7
+      },
+      {
+        "km": 5.4,
+        "altM": 1947,
+        "gradePct": 14.0
+      },
+      {
+        "km": 5.6,
+        "altM": 1975,
+        "gradePct": 14.0
+      },
+      {
+        "km": 5.8,
+        "altM": 2003,
+        "gradePct": 14.0
+      },
+      {
+        "km": 6.0,
+        "altM": 2031,
+        "gradePct": 14.5
+      },
+      {
+        "km": 6.2,
+        "altM": 2061,
+        "gradePct": 15.7
+      },
+      {
+        "km": 6.4,
+        "altM": 2094,
+        "gradePct": 17.0
+      },
+      {
+        "km": 6.6,
+        "altM": 2129,
+        "gradePct": 18.5
+      },
+      {
+        "km": 6.8,
+        "altM": 2168,
+        "gradePct": 20.0
+      },
+      {
+        "km": 7.0,
+        "altM": 2209,
+        "gradePct": 21.0
+      },
+      {
+        "km": 7.2,
+        "altM": 2252,
+        "gradePct": 22.0
+      },
+      {
+        "km": 7.4,
+        "altM": 2297,
+        "gradePct": 22.8
+      },
+      {
+        "km": 7.6,
+        "altM": 2343,
+        "gradePct": 22.8
+      },
+      {
+        "km": 7.8,
+        "altM": 2388,
+        "gradePct": 22.5
+      },
+      {
+        "km": 8.0,
+        "altM": 2433,
+        "gradePct": 22.0
+      },
+      {
+        "km": 8.2,
+        "altM": 2476,
+        "gradePct": 20.7
+      },
+      {
+        "km": 8.4,
+        "altM": 2516,
+        "gradePct": 19.5
+      },
+      {
+        "km": 8.6,
+        "altM": 2554,
+        "gradePct": 18.2
+      },
+      {
+        "km": 8.8,
+        "altM": 2589,
+        "gradePct": 17.0
+      },
+      {
+        "km": 9.0,
+        "altM": 2622,
+        "gradePct": 16.3
+      },
+      {
+        "km": 9.2,
+        "altM": 2654,
+        "gradePct": 15.5
+      },
+      {
+        "km": 9.4,
+        "altM": 2684,
+        "gradePct": 15.2
+      },
+      {
+        "km": 9.6,
+        "altM": 2715,
+        "gradePct": 15.5
+      },
+      {
+        "km": 9.8,
+        "altM": 2746,
+        "gradePct": 16.2
+      },
+      {
+        "km": 10.0,
+        "altM": 2780,
+        "gradePct": 17.3
+      },
+      {
+        "km": 10.2,
+        "altM": 2815,
+        "gradePct": 44.0
+      },
+      {
+        "km": 10.4,
+        "altM": 2854,
+        "gradePct": 52.0
+      },
+      {
+        "km": 10.6,
+        "altM": 2895,
+        "gradePct": 38.0
+      }
+    ],
+    "time": {
+      "naismithMin": 315,
+      "toblerMin": 342,
+      "calibratedMin": null,
+      "rangeMin": [
+        315,
+        345
+      ]
+    },
+    "steepness": [
+      {
+        "band": "lt10",
+        "sharePct": 14.2
+      },
+      {
+        "band": "10to25",
+        "sharePct": 58.6
+      },
+      {
+        "band": "25to40",
+        "sharePct": 22.1
+      },
+      {
+        "band": "gt40",
+        "sharePct": 5.1
+      }
+    ],
+    "segments": [
+      {
+        "fromKm": 0.0,
+        "toKm": 1.2,
+        "band": "lt10"
+      },
+      {
+        "fromKm": 1.2,
+        "toKm": 6.4,
+        "band": "10to25"
+      },
+      {
+        "fromKm": 6.4,
+        "toKm": 9.9,
+        "band": "25to40"
+      },
+      {
+        "fromKm": 9.9,
+        "toKm": 10.6,
+        "band": "gt40"
+      }
+    ],
+    "exposed": [
+      {
+        "fromKm": 9.9,
+        "toKm": 10.6,
+        "reason": "steep",
+        "severity": "high"
+      },
+      {
+        "fromKm": 8.7,
+        "toKm": 9.3,
+        "reason": "sustained_steep",
+        "severity": "caution"
+      }
+    ],
+    "grade": {
+      "code": "T4",
+      "reasons": [
+        "max_grade_100m",
+        "high_altitude",
+        "exposed_sections"
+      ]
+    },
+    "meta": {
+      "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+      "sources": [
+        {
+          "name": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL-1.0"
+        },
+        {
+          "name": "Open-Meteo",
+          "url": "https://open-meteo.com/",
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "attribution": "© OpenStreetMap contributors · © Open-Meteo",
+      "warnings": [],
+      "provisional": true
+    }
+  },
+  "window": {
+    "summit": {
+      "id": "olympus-mytikas",
+      "names": {
+        "el": "Μύτικας",
+        "en": "Mytikas"
+      },
+      "altM": 2918,
+      "lat": 40.08571,
+      "lon": 22.35861,
+      "region": {
+        "el": "Θεσσαλία",
+        "en": "Thessaly"
+      },
+      "featured": true
+    },
+    "date": "2026-07-02",
+    "kind": "forecast",
+    "score": 95,
+    "verdict": "go",
+    "headline": "summit.good_conditions",
+    "factors": [
+      {
+        "code": "freezing_level",
+        "value": 4100,
+        "unit": "m",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "wind_chill",
+        "value": 6.8,
+        "unit": "°C",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "gusts",
+        "value": 38,
+        "unit": "km/h",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "storm",
+        "value": 10,
+        "unit": "%",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "fire",
+        "value": 2,
+        "unit": "level",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "visibility",
+        "value": 24000,
+        "unit": "m",
+        "status": "ok",
+        "penalty": 0
+      },
+      {
+        "code": "precip",
+        "value": 0.2,
+        "unit": "mm/h",
+        "status": "caution",
+        "penalty": 5
+      }
+    ],
+    "hourly": [
+      {
+        "time": "2026-07-02T08:00:00+03:00",
+        "tempC": 9.5,
+        "windChillC": 7.0,
+        "windKmh": 18,
+        "gustKmh": 30,
+        "precipMm": 0,
+        "stormPct": 0
+      },
+      {
+        "time": "2026-07-02T09:00:00+03:00",
+        "tempC": 10.8,
+        "windChillC": 10.8,
+        "windKmh": 20,
+        "gustKmh": 32,
+        "precipMm": 0,
+        "stormPct": 0
+      },
+      {
+        "time": "2026-07-02T10:00:00+03:00",
+        "tempC": 12.0,
+        "windChillC": 12.0,
+        "windKmh": 22,
+        "gustKmh": 34,
+        "precipMm": 0,
+        "stormPct": 0
+      },
+      {
+        "time": "2026-07-02T11:00:00+03:00",
+        "tempC": 13.1,
+        "windChillC": 13.1,
+        "windKmh": 24,
+        "gustKmh": 36,
+        "precipMm": 0,
+        "stormPct": 5
+      },
+      {
+        "time": "2026-07-02T12:00:00+03:00",
+        "tempC": 13.9,
+        "windChillC": 13.9,
+        "windKmh": 25,
+        "gustKmh": 37,
+        "precipMm": 0.2,
+        "stormPct": 10
+      },
+      {
+        "time": "2026-07-02T13:00:00+03:00",
+        "tempC": 14.2,
+        "windChillC": 14.2,
+        "windKmh": 26,
+        "gustKmh": 38,
+        "precipMm": 0.1,
+        "stormPct": 10
+      },
+      {
+        "time": "2026-07-02T14:00:00+03:00",
+        "tempC": 13.8,
+        "windChillC": 13.8,
+        "windKmh": 24,
+        "gustKmh": 36,
+        "precipMm": 0,
+        "stormPct": 5
+      },
+      {
+        "time": "2026-07-02T15:00:00+03:00",
+        "tempC": 12.9,
+        "windChillC": 12.9,
+        "windKmh": 22,
+        "gustKmh": 33,
+        "precipMm": 0,
+        "stormPct": 0
+      },
+      {
+        "time": "2026-07-02T16:00:00+03:00",
+        "tempC": 11.6,
+        "windChillC": 11.6,
+        "windKmh": 20,
+        "gustKmh": 30,
+        "precipMm": 0,
+        "stormPct": 0
+      }
+    ],
+    "bestWindow": {
+      "start": "2026-07-02T08:00:00+03:00",
+      "end": "2026-07-02T16:00:00+03:00"
+    },
+    "climatology": null,
+    "forecastIssuedAt": "2026-07-01T03:00:00+03:00",
+    "stale": false,
+    "meta": {
+      "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+      "sources": [
+        {
+          "name": "Open-Meteo",
+          "url": "https://open-meteo.com/",
+          "licence": "CC-BY-4.0"
+        },
+        {
+          "name": "EFFIS / Copernicus EMS",
+          "url": "https://forest-fire.emergency.copernicus.eu/",
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "attribution": "© Open-Meteo · © EFFIS / Copernicus EMS",
+      "warnings": [],
+      "provisional": true
+    }
+  },
+  "fire": {
+    "level": "high",
+    "fwi": 31.4,
+    "meta": {
+      "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+      "sources": [
+        {
+          "name": "EFFIS / Copernicus EMS",
+          "url": "https://forest-fire.emergency.copernicus.eu/",
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "attribution": "© EFFIS / Copernicus EMS",
+      "warnings": [],
+      "provisional": false
+    }
+  },
+  "wildlife": [
+    {
+      "cell": {
+        "id": "E76N887",
+        "sizeKm": 5,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.31958,
+                40.06281
+              ],
+              [
+                22.37838,
+                40.06321
+              ],
+              [
+                22.37888,
+                40.10821
+              ],
+              [
+                22.320079999999997,
+                40.10781
+              ],
+              [
+                22.31958,
+                40.06281
+              ]
+            ]
+          ]
+        }
+      },
+      "species": [
+        {
+          "id": "ursus-arctos",
+          "scientificName": "Ursus arctos",
+          "names": {
+            "el": "Καφέ αρκούδα",
+            "en": "Brown bear"
+          },
+          "presence": "possible",
+          "presenceScore": 0.31,
+          "risk": "high_if_close",
+          "guidance": [
+            {
+              "el": "Μιλάτε δυνατά σε πυκνή βλάστηση.",
+              "en": "Talk loudly in dense vegetation."
+            },
+            {
+              "el": "Μην πλησιάζετε ποτέ μικρά αρκουδάκια.",
+              "en": "Never approach cubs."
+            }
+          ],
+          "protection": [
+            "Habitats Directive Annex II/IV",
+            "Law 1335/1983"
+          ],
+          "gbifRecordsInCell": 2
+        },
+        {
+          "id": "rupicapra-rupicapra",
+          "scientificName": "Rupicapra rupicapra balcanica",
+          "names": {
+            "el": "Αγριόγιδο",
+            "en": "Balkan chamois"
+          },
+          "presence": "likely",
+          "presenceScore": 0.52,
+          "risk": "rockfall",
+          "guidance": [
+            {
+              "el": "Προσοχή σε πτώσεις πετρών κάτω από κοπάδια.",
+              "en": "Watch for rockfall below herds."
+            }
+          ],
+          "protection": [
+            "Habitats Directive Annex II/IV"
+          ],
+          "gbifRecordsInCell": 7
+        }
+      ],
+      "meta": {
+        "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+        "sources": [
+          {
+            "name": "zlAPI reference data",
+            "url": "https://example.invalid/zlapi/data",
+            "licence": "CC-BY-4.0"
+          },
+          {
+            "name": "GBIF.org",
+            "url": "https://www.gbif.org/",
+            "licence": "CC-BY-4.0"
+          }
+        ],
+        "attribution": "© zlAPI reference data · © GBIF.org",
+        "warnings": [],
+        "provisional": true
+      }
+    }
+  ],
+  "safety": [
+    {
+      "cell": {
+        "id": "E76N887",
+        "sizeKm": 5,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                22.31958,
+                40.06281
+              ],
+              [
+                22.37838,
+                40.06321
+              ],
+              [
+                22.37888,
+                40.10821
+              ],
+              [
+                22.320079999999997,
+                40.10781
+              ],
+              [
+                22.31958,
+                40.06281
+              ]
+            ]
+          ]
+        }
+      },
+      "herdZone": {
+        "active": true,
+        "risk": "moderate",
+        "season": {
+          "fromMonth": 5,
+          "toMonth": 10
+        },
+        "confidence": "low"
+      },
+      "guidance": [
+        {
+          "el": "Κρατήστε απόσταση από το κοπάδι και περάστε από την άκρη.",
+          "en": "Keep your distance and pass around the flock."
+        },
+        {
+          "el": "Αν πλησιάσουν τσοπανόσκυλα, σταθείτε ακίνητοι και μιλήστε ήρεμα.",
+          "en": "If sheepdogs approach, stand still and speak calmly."
+        },
+        {
+          "el": "Μη χρησιμοποιείτε μπαστούνια απειλητικά.",
+          "en": "Do not wave poles at the dogs."
+        }
+      ],
+      "meta": {
+        "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+        "sources": [
+          {
+            "name": "zlAPI reference data",
+            "url": "https://example.invalid/zlapi/data",
+            "licence": "CC-BY-4.0"
+          }
+        ],
+        "attribution": "© zlAPI reference data",
+        "warnings": [],
+        "provisional": true
+      }
+    }
+  ],
+  "rescue": {
+    "position": {
+      "lat": 40.08391,
+      "lon": 22.3627,
+      "altM": 2650,
+      "formats": {
+        "decimal": "40.08391, 22.36270",
+        "dms": "40°05′02″N 22°21′46″E",
+        "egsa87": {
+          "x": 384870.0,
+          "y": 4437520.0,
+          "text": "X 384 870 · Y 4 437 520"
+        },
+        "utm": {
+          "zone": "34N",
+          "e": 616219.0,
+          "n": 4437856.0,
+          "text": "34N 616 219 E 4 437 856 N"
+        }
+      }
+    },
+    "nearest": [
+      {
+        "kind": "refuge",
+        "id": "refuge-spilios-agapitos",
+        "names": {
+          "el": "Καταφύγιο Σπήλιος Αγαπητός (Α)",
+          "en": "Spilios Agapitos refuge (A)"
+        },
+        "distanceKm": 1.9,
+        "bearingDeg": 112,
+        "estMinutes": 55,
+        "staffed": true
+      },
+      {
+        "kind": "water",
+        "id": "spring-prionia",
+        "names": {
+          "el": "Πηγή",
+          "en": "Spring"
+        },
+        "distanceKm": 2.1,
+        "bearingDeg": 118,
+        "estMinutes": 60,
+        "staffed": null
+      },
+      {
+        "kind": "helipad",
+        "id": "helipad-refuge-a",
+        "names": {
+          "el": "Ελικοδρόμιο καταφυγίου Α",
+          "en": "Refuge A helipad"
+        },
+        "distanceKm": 2.0,
+        "bearingDeg": 114,
+        "estMinutes": 55,
+        "staffed": null
+      },
+      {
+        "kind": "roadhead",
+        "id": "roadhead-prionia",
+        "names": {
+          "el": "Πριόνια",
+          "en": "Prionia"
+        },
+        "distanceKm": 5.6,
+        "bearingDeg": 96,
+        "estMinutes": 155,
+        "staffed": null
+      }
+    ],
+    "coverage": {
+      "status": "unknown"
+    },
+    "rescueEstimate": {
+      "groundHours": [
+        3.5,
+        5.5
+      ],
+      "helicopter": "weather_dependent",
+      "provisional": true
+    },
+    "emergencyNumber": "112",
+    "meta": {
+      "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+      "sources": [
+        {
+          "name": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright",
+          "licence": "ODbL-1.0"
+        },
+        {
+          "name": "Open-Meteo",
+          "url": "https://open-meteo.com/",
+          "licence": "CC-BY-4.0"
+        },
+        {
+          "name": "zlAPI reference data",
+          "url": "https://example.invalid/zlapi/data",
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "attribution": "© OpenStreetMap contributors · © Open-Meteo · © zlAPI reference data",
+      "warnings": [],
+      "provisional": true
+    }
+  },
+  "schedule": [
+    {
+      "time": "2026-07-02T06:30:00+03:00",
+      "code": "start",
+      "km": 0.0
+    },
+    {
+      "time": "2026-07-02T09:25:00+03:00",
+      "code": "refuge",
+      "km": 5.7
+    },
+    {
+      "time": "2026-07-02T12:15:00+03:00",
+      "code": "highest_point",
+      "km": 10.6
+    },
+    {
+      "time": "2026-07-02T16:05:00+03:00",
+      "code": "turnaround",
+      "km": null
+    },
+    {
+      "time": "2026-07-02T20:52:00+03:00",
+      "code": "sunset",
+      "km": null
+    }
+  ],
+  "verdict": "go",
+  "sections": {
+    "window": "ok",
+    "fire": "ok",
+    "wildlife": "ok",
+    "safety": "ok",
+    "rescue": "ok"
+  },
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "EFFIS / Copernicus EMS",
+        "url": "https://forest-fire.emergency.copernicus.eu/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "GBIF.org",
+        "url": "https://www.gbif.org/",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors · © Open-Meteo · © EFFIS / Copernicus EMS · © GBIF.org · © zlAPI reference data",
+    "warnings": [],
+    "provisional": true
+  }
+}

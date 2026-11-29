@@ -1,0 +1,35 @@
+{
+  "summit": {
+    "id": "olympus-mytikas",
+    "names": {
+      "el": "Μύτικας",
+      "en": "Mytikas"
+    },
+    "altM": 2918,
+    "lat": 40.08571,
+    "lon": 22.35861,
+    "region": {
+      "el": "Θεσσαλία",
+      "en": "Thessaly"
+    },
+    "featured": true
+  },
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors · © zlAPI reference data",
+    "warnings": [],
+    "provisional": false
+  }
+}

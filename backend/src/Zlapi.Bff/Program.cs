@@ -81,6 +81,11 @@ app.MapHealthChecks("/health", new HealthCheckOptions { Predicate = _ => false }
 app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
 
 app.MapConfigEndpoints();
+app.MapRoutesEndpoints();
+app.MapSummitsEndpoints();
+app.MapSafetyEndpoints();
+app.MapRescueEndpoints();
+app.MapBriefingsEndpoints();
 
 // Unknown /api paths are a ProblemDetails 404, never the SPA shell.
 app.MapFallback("/api/{**path}", () => TypedResults.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found"))

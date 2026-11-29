@@ -1,0 +1,5 @@
+[*.cs]
+# Contract field names (e.g. formats.decimal) and parameter names (date) are dictated by PLAN.md §12;
+# VB/type-name keyword clashes are irrelevant for this C#-only codebase.
+dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1720.severity = none

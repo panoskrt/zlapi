@@ -1,0 +1,100 @@
+{
+  "cell": {
+    "id": "E76N887",
+    "sizeKm": 5,
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            22.31958,
+            40.06281
+          ],
+          [
+            22.37838,
+            40.06321
+          ],
+          [
+            22.37888,
+            40.10821
+          ],
+          [
+            22.320079999999997,
+            40.10781
+          ],
+          [
+            22.31958,
+            40.06281
+          ]
+        ]
+      ]
+    }
+  },
+  "species": [
+    {
+      "id": "ursus-arctos",
+      "scientificName": "Ursus arctos",
+      "names": {
+        "el": "Καφέ αρκούδα",
+        "en": "Brown bear"
+      },
+      "presence": "possible",
+      "presenceScore": 0.31,
+      "risk": "high_if_close",
+      "guidance": [
+        {
+          "el": "Μιλάτε δυνατά σε πυκνή βλάστηση.",
+          "en": "Talk loudly in dense vegetation."
+        },
+        {
+          "el": "Μην πλησιάζετε ποτέ μικρά αρκουδάκια.",
+          "en": "Never approach cubs."
+        }
+      ],
+      "protection": [
+        "Habitats Directive Annex II/IV",
+        "Law 1335/1983"
+      ],
+      "gbifRecordsInCell": 2
+    },
+    {
+      "id": "rupicapra-rupicapra",
+      "scientificName": "Rupicapra rupicapra balcanica",
+      "names": {
+        "el": "Αγριόγιδο",
+        "en": "Balkan chamois"
+      },
+      "presence": "likely",
+      "presenceScore": 0.52,
+      "risk": "rockfall",
+      "guidance": [
+        {
+          "el": "Προσοχή σε πτώσεις πετρών κάτω από κοπάδια.",
+          "en": "Watch for rockfall below herds."
+        }
+      ],
+      "protection": [
+        "Habitats Directive Annex II/IV"
+      ],
+      "gbifRecordsInCell": 7
+    }
+  ],
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "zlAPI reference data",
+        "url": "https://example.invalid/zlapi/data",
+        "licence": "CC-BY-4.0"
+      },
+      {
+        "name": "GBIF.org",
+        "url": "https://www.gbif.org/",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© zlAPI reference data · © GBIF.org",
+    "warnings": [],
+    "provisional": true
+  }
+}

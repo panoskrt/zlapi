@@ -1,0 +1,372 @@
+{
+  "routeKey": "4f9c2d1e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f10",
+  "polyline": "o~rsFqgwfCoA_DwB{EiDsGeAeEsBqF}AiEcCoGeBkD_AqCqBaGcAsDcBkE",
+  "inputPoints": 4123,
+  "simplifiedPoints": 312,
+  "distanceKm": 10.6,
+  "ascentM": 1866,
+  "descentM": 48,
+  "minAltM": 1100,
+  "maxAltM": 2918,
+  "profile": [
+    {
+      "km": 0.0,
+      "altM": 1100,
+      "gradePct": 13.5
+    },
+    {
+      "km": 0.2,
+      "altM": 1127,
+      "gradePct": 14.2
+    },
+    {
+      "km": 0.4,
+      "altM": 1157,
+      "gradePct": 15.3
+    },
+    {
+      "km": 0.6,
+      "altM": 1188,
+      "gradePct": 15.0
+    },
+    {
+      "km": 0.8,
+      "altM": 1217,
+      "gradePct": 14.2
+    },
+    {
+      "km": 1.0,
+      "altM": 1245,
+      "gradePct": 13.5
+    },
+    {
+      "km": 1.2,
+      "altM": 1271,
+      "gradePct": 12.5
+    },
+    {
+      "km": 1.4,
+      "altM": 1295,
+      "gradePct": 11.7
+    },
+    {
+      "km": 1.6,
+      "altM": 1318,
+      "gradePct": 11.2
+    },
+    {
+      "km": 1.8,
+      "altM": 1340,
+      "gradePct": 11.0
+    },
+    {
+      "km": 2.0,
+      "altM": 1362,
+      "gradePct": 11.5
+    },
+    {
+      "km": 2.2,
+      "altM": 1386,
+      "gradePct": 12.0
+    },
+    {
+      "km": 2.4,
+      "altM": 1410,
+      "gradePct": 13.0
+    },
+    {
+      "km": 2.6,
+      "altM": 1438,
+      "gradePct": 14.5
+    },
+    {
+      "km": 2.8,
+      "altM": 1468,
+      "gradePct": 16.0
+    },
+    {
+      "km": 3.0,
+      "altM": 1502,
+      "gradePct": 17.5
+    },
+    {
+      "km": 3.2,
+      "altM": 1538,
+      "gradePct": 18.8
+    },
+    {
+      "km": 3.4,
+      "altM": 1577,
+      "gradePct": 20.0
+    },
+    {
+      "km": 3.6,
+      "altM": 1618,
+      "gradePct": 20.8
+    },
+    {
+      "km": 3.8,
+      "altM": 1660,
+      "gradePct": 21.0
+    },
+    {
+      "km": 4.0,
+      "altM": 1702,
+      "gradePct": 20.7
+    },
+    {
+      "km": 4.2,
+      "altM": 1743,
+      "gradePct": 20.2
+    },
+    {
+      "km": 4.4,
+      "altM": 1783,
+      "gradePct": 19.5
+    },
+    {
+      "km": 4.6,
+      "altM": 1821,
+      "gradePct": 18.3
+    },
+    {
+      "km": 4.8,
+      "altM": 1856,
+      "gradePct": 16.7
+    },
+    {
+      "km": 5.0,
+      "altM": 1888,
+      "gradePct": 15.7
+    },
+    {
+      "km": 5.2,
+      "altM": 1919,
+      "gradePct": 14.7
+    },
+    {
+      "km": 5.4,
+      "altM": 1947,
+      "gradePct": 14.0
+    },
+    {
+      "km": 5.6,
+      "altM": 1975,
+      "gradePct": 14.0
+    },
+    {
+      "km": 5.8,
+      "altM": 2003,
+      "gradePct": 14.0
+    },
+    {
+      "km": 6.0,
+      "altM": 2031,
+      "gradePct": 14.5
+    },
+    {
+      "km": 6.2,
+      "altM": 2061,
+      "gradePct": 15.7
+    },
+    {
+      "km": 6.4,
+      "altM": 2094,
+      "gradePct": 17.0
+    },
+    {
+      "km": 6.6,
+      "altM": 2129,
+      "gradePct": 18.5
+    },
+    {
+      "km": 6.8,
+      "altM": 2168,
+      "gradePct": 20.0
+    },
+    {
+      "km": 7.0,
+      "altM": 2209,
+      "gradePct": 21.0
+    },
+    {
+      "km": 7.2,
+      "altM": 2252,
+      "gradePct": 22.0
+    },
+    {
+      "km": 7.4,
+      "altM": 2297,
+      "gradePct": 22.8
+    },
+    {
+      "km": 7.6,
+      "altM": 2343,
+      "gradePct": 22.8
+    },
+    {
+      "km": 7.8,
+      "altM": 2388,
+      "gradePct": 22.5
+    },
+    {
+      "km": 8.0,
+      "altM": 2433,
+      "gradePct": 22.0
+    },
+    {
+      "km": 8.2,
+      "altM": 2476,
+      "gradePct": 20.7
+    },
+    {
+      "km": 8.4,
+      "altM": 2516,
+      "gradePct": 19.5
+    },
+    {
+      "km": 8.6,
+      "altM": 2554,
+      "gradePct": 18.2
+    },
+    {
+      "km": 8.8,
+      "altM": 2589,
+      "gradePct": 17.0
+    },
+    {
+      "km": 9.0,
+      "altM": 2622,
+      "gradePct": 16.3
+    },
+    {
+      "km": 9.2,
+      "altM": 2654,
+      "gradePct": 15.5
+    },
+    {
+      "km": 9.4,
+      "altM": 2684,
+      "gradePct": 15.2
+    },
+    {
+      "km": 9.6,
+      "altM": 2715,
+      "gradePct": 15.5
+    },
+    {
+      "km": 9.8,
+      "altM": 2746,
+      "gradePct": 16.2
+    },
+    {
+      "km": 10.0,
+      "altM": 2780,
+      "gradePct": 17.3
+    },
+    {
+      "km": 10.2,
+      "altM": 2815,
+      "gradePct": 44.0
+    },
+    {
+      "km": 10.4,
+      "altM": 2854,
+      "gradePct": 52.0
+    },
+    {
+      "km": 10.6,
+      "altM": 2895,
+      "gradePct": 38.0
+    }
+  ],
+  "time": {
+    "naismithMin": 315,
+    "toblerMin": 342,
+    "calibratedMin": null,
+    "rangeMin": [
+      315,
+      345
+    ]
+  },
+  "steepness": [
+    {
+      "band": "lt10",
+      "sharePct": 14.2
+    },
+    {
+      "band": "10to25",
+      "sharePct": 58.6
+    },
+    {
+      "band": "25to40",
+      "sharePct": 22.1
+    },
+    {
+      "band": "gt40",
+      "sharePct": 5.1
+    }
+  ],
+  "segments": [
+    {
+      "fromKm": 0.0,
+      "toKm": 1.2,
+      "band": "lt10"
+    },
+    {
+      "fromKm": 1.2,
+      "toKm": 6.4,
+      "band": "10to25"
+    },
+    {
+      "fromKm": 6.4,
+      "toKm": 9.9,
+      "band": "25to40"
+    },
+    {
+      "fromKm": 9.9,
+      "toKm": 10.6,
+      "band": "gt40"
+    }
+  ],
+  "exposed": [
+    {
+      "fromKm": 9.9,
+      "toKm": 10.6,
+      "reason": "steep",
+      "severity": "high"
+    },
+    {
+      "fromKm": 8.7,
+      "toKm": 9.3,
+      "reason": "sustained_steep",
+      "severity": "caution"
+    }
+  ],
+  "grade": {
+    "code": "T4",
+    "reasons": [
+      "max_grade_100m",
+      "high_altitude",
+      "exposed_sections"
+    ]
+  },
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL-1.0"
+      },
+      {
+        "name": "Open-Meteo",
+        "url": "https://open-meteo.com/",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors · © Open-Meteo",
+    "warnings": [],
+    "provisional": true
+  }
+}

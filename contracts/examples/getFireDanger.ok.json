@@ -1,0 +1,17 @@
+{
+  "level": "high",
+  "fwi": 31.4,
+  "meta": {
+    "dataUpdatedAt": "2026-07-01T06:00:00+03:00",
+    "sources": [
+      {
+        "name": "EFFIS / Copernicus EMS",
+        "url": "https://forest-fire.emergency.copernicus.eu/",
+        "licence": "CC-BY-4.0"
+      }
+    ],
+    "attribution": "© EFFIS / Copernicus EMS",
+    "warnings": [],
+    "provisional": false
+  }
+}
