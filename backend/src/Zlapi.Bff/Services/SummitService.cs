@@ -201,7 +201,8 @@ public sealed class FireService(
     {
         try
         {
-            var r = await cache.GetOrCreateAsync(
+            var r = await cache.TrackedAsync(
+"fire",
                 string.Create(CultureInfo.InvariantCulture, $"fire:{lat:F2}:{lon:F2}:{date:yyyy-MM-dd}"),
                 async token =>
                 {

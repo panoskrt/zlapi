@@ -13,6 +13,12 @@ using Zlapi.Integrations.Http;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Request URLs carry coordinates; keep framework request/HttpClient logs out of Information (§7.1: no precise coordinates in logs).
+builder.Logging.AddFilter("System.Net.Http.HttpClient", LogLevel.Warning);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+builder.Logging.AddFilter("Microsoft.AspNetCore.HttpLogging", LogLevel.Warning);
+builder.Logging.AddFilter("Polly", LogLevel.Warning);
+
 // ── Options: one class per §12.1 section, validated on start ────────────────
 builder.Services.AddValidatedOptions<UpstreamsOptions>(UpstreamsOptions.Section);
 builder.Services.AddValidatedOptions<CacheOptions>(CacheOptions.Section);
@@ -55,7 +61,8 @@ builder.Services.AddZlapiServices();
 // ── OpenTelemetry (OTLP exporter only when configured) ──────────────────────
 var otel = builder.Services.AddOpenTelemetry()
     .WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
-    .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation());
+    .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation()
+        .AddMeter(ZlapiMetrics.MeterName, UpstreamMetrics.MeterName, "Microsoft.AspNetCore.RateLimiting"));
 var otlpEndpoint = builder.Configuration[$"{TelemetryOptions.Section}:{nameof(TelemetryOptions.OtlpEndpoint)}"];
 if (!string.IsNullOrWhiteSpace(otlpEndpoint))
 {
@@ -67,6 +74,7 @@ var app = builder.Build();
 // Load reference data eagerly so a missing or invalid /data fails startup, not the first request.
 _ = app.Services.GetRequiredService<Zlapi.ReferenceData.ReferenceDataStore>();
 
+app.UseSecurityHeaders(app.Environment);
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 

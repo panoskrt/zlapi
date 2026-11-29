@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.Metrics;
 
 namespace Zlapi.Integrations.Http;
 
@@ -47,6 +48,7 @@ public sealed class UpstreamBudgetHandler(string upstream, int dailyBudget, Upst
     {
         if (!tracker.TryConsume(upstream, dailyBudget))
         {
+            UpstreamMetrics.BudgetRejections.Add(1, new KeyValuePair<string, object?>("upstream", upstream));
             throw new UpstreamBudgetExceededException(upstream);
         }
 
@@ -75,4 +77,15 @@ public sealed class UpstreamBudgetExceededException : Exception
     }
 
     public string Upstream { get; }
+}
+
+/// <summary>Upstream metrics (exported by the BFF's OpenTelemetry set-up).</summary>
+public static class UpstreamMetrics
+{
+    public const string MeterName = "Zlapi.Upstreams";
+
+    private static readonly Meter Meter = new(MeterName);
+
+    /// <summary>Upstream calls refused because the daily budget was spent, tagged <c>upstream</c>.</summary>
+    public static readonly Counter<long> BudgetRejections = Meter.CreateCounter<long>("zlapi.upstream.budget_rejections");
 }

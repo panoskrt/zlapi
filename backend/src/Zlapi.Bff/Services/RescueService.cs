@@ -43,7 +43,8 @@ public sealed class RescueService(
             try
             {
                 usedElevation = true;
-                var elev = await cache.GetOrCreateAsync(
+                var elev = await cache.TrackedAsync(
+"elevation",
                     string.Create(CultureInfo.InvariantCulture, $"pos-elev:{lat:F4}:{lon:F4}"),
                     async token => (await openMeteo.GetElevationsAsync([new GeoPoint(Math.Round(lat, 4), Math.Round(lon, 4))], token).ConfigureAwait(false))[0],
                     new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.ElevationHours) },

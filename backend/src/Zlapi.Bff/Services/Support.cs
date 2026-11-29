@@ -118,7 +118,8 @@ public sealed class ForecastProvider(OpenMeteoClient client, HybridCache cache, 
         var key = string.Create(CultureInfo.InvariantCulture, $"fc:{lat:F4}:{lon:F4}:{altM:F0}");
         try
         {
-            var entry = await cache.GetOrCreateAsync(
+            var entry = await cache.TrackedAsync(
+                "forecast",
                 key,
                 async token =>
                 {
@@ -172,4 +173,31 @@ public sealed class AthensClock(TimeProvider time)
     }
 
     public static DateTimeOffset ToLocal(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, Zone);
+}
+
+/// <summary>HybridCache lookups that record hit/miss metrics (a miss = the factory ran).</summary>
+public static class TrackedCache
+{
+    public static async ValueTask<T> TrackedAsync<T>(
+        this HybridCache cache,
+        string area,
+        string key,
+        Func<CancellationToken, ValueTask<T>> factory,
+        HybridCacheEntryOptions options,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(cache);
+        var miss = false;
+        var value = await cache.GetOrCreateAsync(
+            key,
+            token =>
+            {
+                miss = true;
+                return factory(token);
+            },
+            options,
+            cancellationToken: cancellationToken).ConfigureAwait(false);
+        Hosting.ZlapiMetrics.CacheResult(area, hit: !miss);
+        return value;
+    }
 }

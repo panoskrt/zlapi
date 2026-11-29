@@ -32,6 +32,7 @@ public static class RateLimiting
 
             o.OnRejected = async (context, ct) =>
             {
+                ZlapiMetrics.RateLimitRejections.Add(1, new KeyValuePair<string, object?>("path", context.HttpContext.GetEndpoint()?.DisplayName ?? "unknown"));
                 if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
                 {
                     context.HttpContext.Response.Headers.RetryAfter = ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString(System.Globalization.CultureInfo.InvariantCulture);

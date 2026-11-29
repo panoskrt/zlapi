@@ -61,7 +61,8 @@ public sealed class RouteAnalysisService(
 
             try
             {
-                points = await cache.GetOrCreateAsync(
+                points = await cache.TrackedAsync(
+                    "routing",
                     string.Create(CultureInfo.InvariantCulture, $"ors:{from.Lat:F5}:{from.Lon:F5}:{to.Lat:F5}:{to.Lon:F5}"),
                     async token => (await ors.RouteAsync(from, to, token).ConfigureAwait(false)).ToList(),
                     new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.RoutingHours) },
@@ -87,7 +88,8 @@ public sealed class RouteAnalysisService(
         IReadOnlyList<double> elevations;
         try
         {
-            elevations = await cache.GetOrCreateAsync(
+            elevations = await cache.TrackedAsync(
+                "elevation",
                 "elev:" + key,
                 async token => (await openMeteo.GetElevationsAsync(prepared.Samples, token).ConfigureAwait(false)).ToArray(),
                 new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.ElevationHours) },

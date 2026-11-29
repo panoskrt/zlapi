@@ -63,7 +63,8 @@ public sealed class WildlifeService(
             {
                 try
                 {
-                    records = await cache.GetOrCreateAsync(
+                    records = await cache.TrackedAsync(
+"gbif",
                         string.Create(CultureInfo.InvariantCulture, $"gbif:{cell.Id}:{cell.SizeKm}:{taxon}"),
                         async token => await gbif.CountAsync(taxon, cell.Ring, token).ConfigureAwait(false),
                         new HybridCacheEntryOptions { Expiration = TimeSpan.FromDays(cacheOptions.Value.WildlifeDays) },
