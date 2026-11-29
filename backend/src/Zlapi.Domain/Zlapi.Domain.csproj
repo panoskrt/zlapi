@@ -3,4 +3,10 @@
   <PropertyGroup>
     <RootNamespace>Zlapi.Domain</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ProjNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zlapi.Domain.Tests" />
+  </ItemGroup>
 </Project>

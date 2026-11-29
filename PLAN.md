@@ -26,7 +26,8 @@ Items marked **(proposed)** affect safety output. They're provisional until thei
 15. **Cross-reference fix**: §5.4 now points to §14.
 16. **Makefile overlap resolved**: `make tiles` delegates to `scripts/tiles.sh`, which is owned by T-006 (§4, T-001, T-006).
 17. **Leftovers of the v1 design removed**: the `Features:Sightings` flag and the FastAPI/Python references are gone; sightings live only in §17.
-18. **Execution mode for the v1 build**: all tasks are implemented on one branch, `agent/v1-implementation`, and reviewed together instead of one PR per task.
+18. **EGSA87 example corrected** in §11.8: the v3 example was ~24 km off in X; PROJ 9.3 gives `X 360 258 · Y 4 438 068`.
+19. **Execution mode for the v1 build**: all tasks are implemented on one branch, `agent/v1-implementation`, and reviewed together instead of one PR per task.
 
 </details>
 
@@ -391,7 +392,7 @@ Mapping: `< 0.15 unlikely`, `< 0.4 possible`, `< 0.7 likely`, otherwise `very_li
 - **Altitudes:** every reference point stores `altM`, sampled from the Open-Meteo DEM by DataGen at build time. The position altitude is the request's `alt` if given. Otherwise it's one Open-Meteo elevation call, cached by coordinates rounded to 4 dp. If that call fails, `altM: null`, a flat-terrain estimate is used, and `meta.warnings` gets `rescue.altitude_unknown`.
 - `estMinutes` = Tobler time for the straight line (altitudes at both ends) × **1.4** tortuosity, rounded to 5.
 - `rescueEstimate.groundHours` (provisional, H5): `[1 + w, 2 + 1.5·w]`, where `w` = estMinutes to the nearest roadhead / 60, rounded to 0.5 h. `helicopter`: `"weather_dependent"` in daylight, `"unlikely_at_night"` after sunset (sunrise/sunset from the Open-Meteo daily data, otherwise `"weather_dependent"`).
-- Coordinate formats: decimal with 5 dp (`40.08391, 22.36270`); DMS rounded to the nearest second (`40°05′02″N 22°21′46″E`); **EGSA87 / EPSG:2100** via ProjNet using the official WKT with TOWGS84 `-199.87,74.79,246.62,0,0,0,0` (`X 384 870 · Y 4 437 520`, metres, grouped by spaces); UTM zone 34N or 35N by longitude. Golden tests: ≥ 5 points checked against values computed with PROJ and recorded in the test file.
+- Coordinate formats: decimal with 5 dp (`40.08391, 22.36270`); DMS rounded to the nearest second (`40°05′02″N 22°21′46″E`); **EGSA87 / EPSG:2100** via ProjNet using the official WKT with TOWGS84 `-199.87,74.79,246.62,0,0,0,0` (`X 360 258 · Y 4 438 068` for the decimal example above, verified with PROJ 9.3; metres, grouped by spaces); UTM zone 34N or 35N by longitude. Golden tests: ≥ 5 points checked against values computed with PROJ and recorded in the test file.
 - `coverage`: `{status:"unknown"}` in v1. `emergencyNumber`: `"112"`.
 
 ### 11.9 Briefing composition
