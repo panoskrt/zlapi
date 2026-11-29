@@ -13,6 +13,7 @@
     <None Include="..\..\..\data\grades.json" Link="TestData\data\grades.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Recorded upstream responses (T-007) and canonical contract examples. -->
     <None Include="..\wiremock\__files\*" Link="Recordings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\fixtures\gpx\olympus-prionia-mytikas.gpx" Link="Fixtures\olympus-prionia-mytikas.gpx" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\contracts\examples\*.json" Link="Examples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
