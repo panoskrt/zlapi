@@ -1,25 +1,26 @@
-# Environment and secrets
-.env*
-!.env.example
-
 # .NET
-**/bin/
-**/obj/
+bin/
+obj/
+TestResults/
+*.user
 .vs/
 
-# Node.js
-**/node_modules/
-**/dist/
-**/.vite/
-**/playwright-report/
-**/test-results/
-
-# Build-generated intermediate OpenAPI document (the canonical file is tracked)
-contracts/Zlapi.Bff.json
-
-# Generated map tiles (keep the directory placeholder)
+# Node / frontend
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
 frontend/public/tiles/*
 !frontend/public/tiles/.gitkeep
+!frontend/public/tiles/style.json
 
-# Local tooling
+# Env and secrets (D-06: secrets only via env vars / user-secrets)
+.env
+.env.*
+!.env.example
+
+# OS / editors
 .DS_Store
+.idea/
+*.swp

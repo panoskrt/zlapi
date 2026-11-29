@@ -58,7 +58,7 @@ For non-safety ambiguity, pick the simplest option that meets the spec, note it 
 | BFF endpoints | Integration test per endpoint: happy path, validation error (400), upstream timeout, upstream 5xx (→ degraded section or 503 ProblemDetails) |
 | Contract | Each `contracts/examples/*.json` deserializes into its DTO, and the stub/real endpoint returns a payload that matches its schema |
 | Frontend | Component tests for every screen (loading, success, error, stale states), i18n key completeness test |
-| E2E | One Playwright spec per slice (§12), MSW mode in CI, plus a nightly `e2e-real` against docker-compose + WireMock |
+| E2E | One Playwright spec per slice (milestones M1–M5 in §14), MSW mode in CI, plus a nightly `e2e-real` against docker-compose + WireMock |
 | Accessibility | axe: zero `serious`/`critical` violations on every route |
 
 ## 6. Commands (`Makefile`, the only interface agents should use)
@@ -99,6 +99,6 @@ For non-safety ambiguity, pick the simplest option that meets the spec, note it 
 
 **Backend:** `Microsoft.AspNetCore.OpenApi`, `Microsoft.Extensions.ApiDescription.Server`, `Scalar.AspNetCore` (Development only), `Microsoft.Extensions.Http.Resilience`, `Microsoft.Extensions.Caching.Hybrid`, `NetTopologySuite`, `NetTopologySuite.IO.GeoJSON4STJ`, `NetTopologySuite.IO.GPX`, `ProjNet`, `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http`, `OpenTelemetry.Exporter.OpenTelemetryProtocol`, `JsonSchema.Net` (tests + DataGen).
 **Backend tests:** `xunit.v3`, `Shouldly`, `Microsoft.AspNetCore.Mvc.Testing`, `WireMock.Net`, `Verify.XunitV3`, `coverlet.collector`.
-**Frontend:** `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `@tanstack/react-query-persist-client`, `@tanstack/query-async-storage-persister`, `zustand`, `maplibre-gl`, `pmtiles`, `uplot`, `@tmcw/togeojson`, `@mapbox/polyline`, `proj4`, `react-hook-form`, `zod`, `@hookform/resolvers`, `i18next`, `react-i18next`, `tailwindcss`, `@radix-ui/react-*`, `dexie`, `openapi-fetch`.
+**Frontend:** `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `@tanstack/react-query-persist-client`, `@tanstack/query-async-storage-persister`, `zustand`, `maplibre-gl`, `pmtiles`, `uplot`, `@tmcw/togeojson`, `@mapbox/polyline`, `proj4`, `react-hook-form`, `zod`, `@hookform/resolvers`, `i18next`, `react-i18next`, `tailwindcss`, `@radix-ui/react-*`, `dexie`, `openapi-fetch`, `@fontsource/inter`, `@fontsource/jetbrains-mono`.
 **Frontend dev:** `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`, `typescript`, `openapi-typescript`, `vitest`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jsdom`, `msw`, `@playwright/test`, `@axe-core/playwright`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, `prettier`.
 **Forbidden:** EF Core, Dapper, any DB driver (Npgsql, SqlClient, SQLite, MongoDB, LiteDB), StackExchange.Redis (v1), end-user auth libraries, analytics SDKs, axios, moment, lodash (use native).

@@ -1,12 +1,12 @@
-* text=auto
-*.cs text eol=lf
-*.csproj text eol=lf
-*.json text eol=lf
-*.md text eol=lf
-*.sh text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
+* text=auto eol=lf
+
 *.png binary
 *.jpg binary
-*.jpeg binary
+*.woff binary
+*.woff2 binary
 *.pmtiles binary
+
+# Generated files (never hand-edited, §5.1)
+contracts/openapi.json linguist-generated=true
+frontend/src/api/schema.d.ts linguist-generated=true
+frontend/pnpm-lock.yaml linguist-generated=true -diff

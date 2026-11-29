@@ -1,66 +1,37 @@
+# Canonical commands (PLAN.md §6). Agents use only these targets.
+# Targets not implemented yet print "TODO <task>" and exit 0.
+
+.DEFAULT_GOAL := help
+SHELL := /bin/bash
+
 .PHONY: help setup dev verify contract e2e e2e-real data tiles docker
 
-help:
-	@printf '%s\n' \
-		'Available targets:' \
-		'  help       List available targets' \
-		'  setup      Install frontend and backend dependencies' \
-		'  dev        Start the local development services' \
-		'  verify     Run formatting, builds, tests, and contract/data checks' \
-		'  contract   Generate the OpenAPI contract and frontend client' \
-		'  e2e        Run end-to-end tests with mocked upstreams' \
-		'  e2e-real   Run end-to-end tests against the BFF and WireMock' \
-		'  data       Regenerate reference data (requires network)' \
-		'  tiles      Download and prepare the basemap (requires network)' \
-		'  docker     Build the production Docker image'
+help: ## List all targets
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
-setup:
-	corepack enable
-	cd frontend && corepack pnpm install
-	dotnet restore backend/Zlapi.sln
-	dotnet tool restore
-	cd frontend && corepack pnpm exec playwright install
+setup: ## Install toolchains and dependencies (network)
+	@echo "TODO T-002/T-003: corepack enable, pnpm install, dotnet restore, dotnet tool restore, Playwright browsers"
 
-dev:
-	@set -e; \
-		ASPNETCORE_URLS=http://localhost:5080 dotnet watch --project backend/src/Zlapi.Bff/Zlapi.Bff.csproj run & backend_pid=$$!; \
-		trap 'kill $$backend_pid 2>/dev/null || true' EXIT INT TERM; \
-		cd frontend && corepack pnpm dev
+dev: ## Run the BFF (WireMock upstreams) and the Vite dev server
+	@echo "TODO T-002/T-003: dotnet watch + vite dev server"
 
-verify:
-	dotnet format backend/Zlapi.sln --verify-no-changes --no-restore
-	dotnet build backend/Zlapi.sln --no-restore
-	dotnet test backend/Zlapi.sln --no-build
-	cd frontend && corepack pnpm lint
-	cd frontend && corepack pnpm typecheck
-	cd frontend && corepack pnpm test
-	cd frontend && corepack pnpm format:check
-	cd frontend && corepack pnpm exec openapi-typescript ../contracts/openapi.json -o src/api/schema.d.ts
-	git diff --exit-code -- contracts/ frontend/src/api/
+verify: ## Definition-of-done gate (offline)
+	@echo "TODO T-002/T-003/T-004: format, build, test, lint, typecheck, contract drift, data schemas"
 
-contract:
-	dotnet build backend/src/Zlapi.Bff/Zlapi.Bff.csproj --no-restore
-	cd frontend && corepack pnpm exec openapi-typescript ../contracts/openapi.json -o src/api/schema.d.ts
+contract: ## Regenerate contracts/openapi.json and frontend/src/api/schema.d.ts
+	@echo "TODO T-002/C-101: build BFF, regenerate OpenAPI and the TS client"
 
-e2e:
-	cd frontend && corepack pnpm e2e
+e2e: ## Playwright against Vite + MSW
+	@echo "TODO T-003: Playwright (MSW mode)"
 
-e2e-real:
-	docker compose up --detach --build
-	@trap 'docker compose down --timeout 10' EXIT; \
-		ready=0; \
-		for attempt in $$(seq 1 60); do \
-			if curl --fail --silent http://127.0.0.1:8080/health/ready >/dev/null; then ready=1; break; fi; \
-			sleep 2; \
-		done; \
-		if [ "$$ready" -ne 1 ]; then docker compose logs bff; exit 1; fi; \
-		cd frontend && PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 corepack pnpm e2e
+e2e-real: ## Playwright against docker compose (bff + wiremock)
+	@echo "TODO T-004: docker compose up + Playwright"
 
-data:
-	@echo "TODO T-005"
+data: ## Rebuild /data with Zlapi.DataGen (network, never in CI)
+	@echo "TODO T-005: dotnet run --project backend/tools/Zlapi.DataGen"
 
-tiles:
-	@echo "TODO T-006"
+tiles: ## Download and extract the Greece basemap (network)
+	@./scripts/tiles.sh
 
-docker:
-	docker build --tag zlapi-web:local .
+docker: ## Build the production image
+	@echo "TODO T-004: docker build"
