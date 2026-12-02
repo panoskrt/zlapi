@@ -64,6 +64,32 @@ describe('/briefing', () => {
     expect(screen.getByRole('region', { name: 'Map of My trip' })).toBeInTheDocument();
   });
 
+  it('explains the score behind a weather-details toggle', async () => {
+    const { user } = renderRoute(`/briefing${hash}`);
+    await ready();
+    expect(screen.getByText('Points lost to: Precipitation −5')).toBeInTheDocument();
+
+    const toggle = screen.getByRole('button', { name: 'Show weather details' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('heading', { name: 'Why this score' })).not.toBeInTheDocument();
+
+    await user.click(toggle);
+    const hide = screen.getByRole('button', { name: 'Hide weather details' });
+    expect(hide).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('heading', { name: 'Why this score' })).toBeInTheDocument();
+    expect(screen.getByText('100 − 5 = 95')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Strongest gust at summit altitude\. Caution above 50 km\/h/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The day at a glance' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('table', { name: /Hourly forecast at summit altitude/ }),
+    ).toBeInTheDocument();
+
+    await user.click(hide);
+    expect(screen.queryByRole('heading', { name: 'Why this score' })).not.toBeInTheDocument();
+  });
+
   it('marks a degraded fire section', async () => {
     setScenario('fire_degraded');
     renderRoute(`/briefing${hash}`);

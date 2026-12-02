@@ -105,6 +105,13 @@ describe('/summits/:id', () => {
     expect(screen.getByRole('heading', { name: 'Why this score' })).toBeInTheDocument();
     expect(screen.getByText('Wind gusts')).toBeInTheDocument();
     expect(screen.getByText('Caution −5')).toBeInTheDocument();
+    expect(screen.getByText('100 − 5 = 95')).toBeInTheDocument();
+    expect(screen.getByText('Go from 70, Caution from 45, No-go below that.')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Coldest feels-like temperature .* Bad below -20 °C/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The day at a glance' })).toBeInTheDocument();
+    expect(screen.getByText('Strongest gust')).toBeInTheDocument();
 
     const table = screen.getByRole('table', { name: /Hourly forecast at summit altitude/ });
     expect(within(table).getAllByRole('row').length).toBeGreaterThan(5);
@@ -133,6 +140,7 @@ describe('/summits/:id', () => {
       await screen.findByText('Thunderstorms are likely — do not go above the tree line.'),
     ).toBeInTheDocument();
     expect(screen.getByText(/No window of two or more hours/)).toBeInTheDocument();
+    expect(screen.getByText(/A hard limit is crossed/)).toBeInTheDocument();
   });
 
   it('greys out a stale forecast and says why', async () => {

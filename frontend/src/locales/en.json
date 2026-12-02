@@ -639,5 +639,41 @@
   },
   "info": {
     "eyebrow": "About zlAPI"
+  },
+  "weather": {
+    "toggle": {
+      "show": "Show weather details",
+      "hide": "Hide weather details"
+    },
+    "summary": {
+      "none": "No factor cost any points.",
+      "some": "Points lost to: {{list}}"
+    },
+    "breakdown": {
+      "intro": "The score starts at 100. Each factor is judged on its worst hour in the window, and a factor at Caution or Bad takes points off.",
+      "total": "Score",
+      "math": "100 − {{deducted}} = {{score}}",
+      "scale": "Go from {{go}}, Caution from {{caution}}, No-go below that.",
+      "hardStop": "A hard limit is crossed, so the verdict is No-go whatever the score."
+    },
+    "rule": {
+      "freezing_level": "Lowest freezing level in the window. Caution when it is less than {{within}} m above the summit; Bad when it is below the summit (expect ice).",
+      "wind_chill": "Coldest feels-like temperature from air temperature and wind. Caution below {{caution}} °C; Bad below {{bad}} °C.",
+      "gusts": "Strongest gust at summit altitude. Caution above {{caution}} km/h; Bad above {{bad}} km/h; above {{stop}} km/h it is a hard stop.",
+      "storm": "Highest thunderstorm chance. Caution above {{caution}} %; Bad above {{bad}} %; above {{stop}} % it is a hard stop.",
+      "fire": "Fire danger for the area. High and Very high cost points; Extreme is a hard stop.",
+      "visibility": "Lowest visibility (cloud or fog). Caution below {{caution}} m; Bad below {{bad}} m.",
+      "precip": "Heaviest rain in one hour. Caution above {{caution}} mm/h; Bad above {{bad}} mm/h."
+    },
+    "glance": {
+      "title": "The day at a glance",
+      "temp": "Temperature",
+      "feels": "Coldest feels-like",
+      "wind": "Strongest wind",
+      "gust": "Strongest gust",
+      "precip": "Total rain",
+      "storm": "Highest storm risk",
+      "note": "At summit altitude, {{from}}–{{to}}."
+    }
   }
 }

@@ -41,7 +41,20 @@ import {
   inputClass,
 } from '../../ui/primitives';
 import { useSaveTrip } from '../saved/api';
+import { WeatherDetailsToggle } from '../summits/WeatherDetails';
 import { useBriefing, type Briefing } from './api';
+
+type T = ReturnType<typeof useTranslation>['t'];
+
+/** One line naming what cost points ("Wind gusts −15 · Thunderstorm risk −20"), or that nothing did. */
+function topFactors(w: NonNullable<Briefing['window']>, t: T): string {
+  const hits = w.factors.filter((f) => f.penalty > 0).sort((a, b) => b.penalty - a.penalty);
+  return hits.length === 0
+    ? t('weather.summary.none')
+    : t('weather.summary.some', {
+        list: hits.map((f) => `${t(`factor.${f.code}`)} −${f.penalty}`).join(' · '),
+      });
+}
 
 const SCHEDULE_ICON: Record<Schemas['ScheduleCode'], IconName> = {
   start: 'route',
@@ -160,8 +173,12 @@ function BriefingDocument({ b, name }: { b: Briefing; name: string }) {
             <VerdictBadge verdict={b.verdict} />
           </div>
           {headline ? <p className="mt-1 text-sm text-ink">{headline}</p> : null}
+          {b.window && b.window.kind !== 'climatology' ? (
+            <p className="mt-1 text-xs text-ink-2">{topFactors(b.window, t)}</p>
+          ) : null}
         </div>
       </section>
+      {b.window ? <WeatherDetailsToggle w={b.window} /> : null}
 
       <Disclaimer />
       <Warnings codes={b.meta.warnings} />
