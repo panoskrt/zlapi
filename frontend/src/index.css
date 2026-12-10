@@ -24,6 +24,26 @@
   @apply not-sr-only fixed left-2 top-2 z-50 rounded-button bg-accent px-4 py-2 text-white;
 }
 
+/* Indeterminate loading bar under the header (ui/LoadingBar). */
+@keyframes loading-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.loading-bar {
+  animation: loading-bar 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
 /* Print: the briefing fits one A4 page (T-503). */
 @page {
   size: A4;

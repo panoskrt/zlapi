@@ -6,7 +6,7 @@ import { errorCode } from '../api/errors';
 import { formatDateTime } from '../lib/format';
 import { useLanguage } from '../lib/i18n';
 import { Icon } from './Icon';
-import { Badge, Button, Notice, Skeleton, cx, type Tone } from './primitives';
+import { Badge, Button, Notice, Skeleton, Spinner, cx, type Tone } from './primitives';
 
 export type Verdict = Schemas['Verdict'];
 export type Band = Schemas['Band'];
@@ -290,10 +290,13 @@ export function LoadingBlock({ lines = 3, label }: { lines?: number; label?: str
   const { t } = useTranslation();
   return (
     <div role="status" aria-label={label ?? t('state.loading')} className="space-y-2.5">
+      <p className="flex items-center gap-2 text-sm text-muted">
+        <Spinner size={16} />
+        {label ?? t('state.loading')}
+      </p>
       {Array.from({ length: lines }, (_, i) => (
         <Skeleton key={i} className={cx('h-4', i === lines - 1 ? 'w-2/3' : 'w-full')} />
       ))}
-      <span className="sr-only">{label ?? t('state.loading')}</span>
     </div>
   );
 }

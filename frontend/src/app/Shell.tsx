@@ -6,6 +6,7 @@ import { useLanguage, type Language } from '../lib/i18n';
 import { useTrip } from '../state/trip';
 import { Backdrop } from '../ui/Backdrop';
 import { Icon, Logo, type IconName } from '../ui/Icon';
+import { LoadingBar } from '../ui/LoadingBar';
 import { Spinner, cx } from '../ui/primitives';
 
 interface NavItem {
@@ -193,6 +194,7 @@ export function Shell() {
         >
           <TripChip dark={dark} />
         </div>
+        <LoadingBar dark={dark} />
       </header>
 
       <main
