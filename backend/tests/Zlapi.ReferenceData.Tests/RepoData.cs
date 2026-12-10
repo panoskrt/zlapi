@@ -29,11 +29,6 @@ public static class RepoData
             yield return ($"{kind}.json", $"{kind}.schema.json");
         }
 
-        foreach (var f in Directory.EnumerateFiles(Path.Combine(DataDir, "climatology"), "*.json").Order(StringComparer.Ordinal))
-        {
-            yield return (Path.Combine("climatology", Path.GetFileName(f)), "climatology.schema.json");
-        }
-
         yield return (Path.Combine("..", "fixtures", "gpx", "expected.json"), "fixtures-expected.schema.json");
     }
 

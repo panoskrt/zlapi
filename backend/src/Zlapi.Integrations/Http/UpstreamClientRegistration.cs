@@ -7,12 +7,13 @@ namespace Zlapi.Integrations.Http;
 public static class UpstreamNames
 {
     public const string OpenMeteo = "OpenMeteo";
+    public const string OpenMeteoArchive = "OpenMeteoArchive";
     public const string OpenRouteService = "OpenRouteService";
     public const string Effis = "Effis";
     public const string Gbif = "Gbif";
     public const string MetNorway = "MetNorway";
 
-    public static IReadOnlyList<string> All { get; } = [OpenMeteo, OpenRouteService, Effis, Gbif, MetNorway];
+    public static IReadOnlyList<string> All { get; } = [OpenMeteo, OpenMeteoArchive, OpenRouteService, Effis, Gbif, MetNorway];
 }
 
 /// <summary>Settings for one upstream client, independent of the BFF's options classes.</summary>

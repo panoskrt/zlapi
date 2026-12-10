@@ -21,7 +21,6 @@ internal sealed class Http : IDisposable
     {
         ["overpass"] = TimeSpan.FromSeconds(5),
         ["elevation"] = TimeSpan.FromSeconds(10.5), // 100 coordinates count as 100 calls; free tier = 600/min
-        ["archive"] = TimeSpan.FromSeconds(65),
         ["gbif"] = TimeSpan.FromMilliseconds(500),
     };
 

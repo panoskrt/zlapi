@@ -27,6 +27,7 @@ public static class ConfigEndpoints
             Features = new ClientFeatures
             {
                 CalibratedTimeModel = features.Value.CalibratedTimeModel,
+                OfflineMapDownload = features.Value.OfflineMapDownload,
             },
             Client = new ClientSettings
             {

@@ -115,7 +115,34 @@ public sealed class SummitsEndpointTests : IDisposable
         w.Verdict.ShouldBe(Verdict.Unknown);
         w.Headline.ShouldBe("summit.seasonal_outlook");
         w.Climatology!.TempMaxC.Count.ShouldBe(3);
+        w.Climatology.TempMaxC[0].ShouldBeLessThanOrEqualTo(w.Climatology.TempMaxC[1]);
+        w.Climatology.TempMaxC[1].ShouldBeLessThanOrEqualTo(w.Climatology.TempMaxC[2]);
+        w.Meta.Warnings.ShouldBeEmpty();
         _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(0);
+
+        // Live: one archive request per year (2005–2024) at the summit's altitude, the date ±7 days.
+        var urls = _stubs.Urls(UpstreamStubs.ArchivePath);
+        urls.Count.ShouldBe(20);
+        urls.ShouldContain(u => u.Contains("start_date=2005-12-13&end_date=2005-12-27", StringComparison.Ordinal));
+        urls.ShouldAllBe(u => u.Contains("elevation=2918", StringComparison.Ordinal));
+
+        // Past years do not change: the outlook is kept in memory, not fetched again.
+        await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-12-20"), Ct);
+        _stubs.Urls(UpstreamStubs.ArchivePath).Count.ShouldBe(20);
+    }
+
+    [Fact]
+    public async Task Window_BeyondHorizon_ArchiveDown_DegradesTo200WithWarning()
+    {
+        _stubs.Fail(UpstreamStubs.ArchivePath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        var w = await (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-12-20"), Ct)).ReadStrict<SummitWindow>();
+
+        w.Kind.ShouldBe(WindowKind.Climatology);
+        w.Climatology.ShouldBeNull();
+        w.Meta.Warnings.ShouldContain("climatology.unavailable");
     }
 
     [Fact]

@@ -6,7 +6,7 @@ export type ClientConfig = Schemas['ClientConfig'];
 
 /** Used until /api/config answers (and if it never does, e.g. offline on first run). */
 export const DEFAULT_CONFIG: ClientConfig = {
-  features: { calibratedTimeModel: false },
+  features: { calibratedTimeModel: false, offlineMapDownload: false },
   client: {
     mapStyleUrl: '/tiles/style.json',
     supportedLanguages: ['el', 'en'],

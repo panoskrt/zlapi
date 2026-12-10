@@ -7,6 +7,7 @@ import {
   formatBytes,
   formatDay,
   formatDuration,
+  formatDateTime,
   formatNumber,
   formatTime,
   todayInAthens,
@@ -14,7 +15,8 @@ import {
 import { useLanguage, useLocalized } from '../../lib/i18n';
 import { decodeToLonLat } from '../../lib/geo/polyline';
 import { bounds, measureLine, segmentLines } from '../../lib/geo/route';
-import { estimateTileBytes, paddedBBox, saveTileArea } from '../../lib/offline/tiles';
+import type { TileArea } from '../../lib/offline/store';
+import { paddedBBox } from '../../lib/offline/tiles';
 import { MapCanvas } from '../../map/MapCanvas';
 import { hasBasemap } from '../../map/style';
 import { useTrip, useTripHashSync } from '../../state/trip';
@@ -41,9 +43,11 @@ import {
   cx,
   inputClass,
 } from '../../ui/primitives';
+import { useConfig } from '../config/api';
 import { useSaveTrip } from '../saved/api';
 import { WeatherDetailsToggle } from '../summits/WeatherDetails';
 import { useBriefing, type Briefing } from './api';
+import { SaveOfflinePanel } from './SaveOffline';
 
 type T = ReturnType<typeof useTranslation>['t'];
 
@@ -388,8 +392,10 @@ export function BriefingPage() {
     const b = bounds(decodeToLonLat(briefing.data.route.polyline));
     return b ? paddedBBox(b) : null;
   }, [briefing.data]);
-  const tiles = bbox ? estimateTileBytes(bbox) : { tiles: 0, bytes: 0 };
-  // Map tiles are saved only from the local basemap; the online OSM tiles may not be prefetched.
+  // Map tiles are saved only from our own basemap archive (OSM's tile servers forbid saving areas),
+  // and only where the deployment enables it (Features:OfflineMapDownload).
+  const mapDownload = useConfig().features.offlineMapDownload;
+  const [offering, setOffering] = useState(false);
   const [basemap, setBasemap] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -428,16 +434,10 @@ export function BriefingPage() {
     }
   };
 
-  const saveOffline = async () => {
+  const saveTrip = (tileArea: TileArea | null) => {
     const b = briefing.data;
+    setOffering(false);
     if (!b || !trip.polyline) return;
-    setSaveMsg(null);
-    try {
-      await navigator.storage.persist(); // throws where unsupported; caught below
-    } catch {
-      // best effort
-    }
-    const tileBytes = basemap && bbox ? await saveTileArea(bbox) : null;
     const now = new Date().toISOString();
     save.mutate(
       {
@@ -452,17 +452,25 @@ export function BriefingPage() {
         briefing: b,
         rescue: b.rescue,
         rescueSavedAt: b.rescue ? now : null,
-        tileArea: bbox && tileBytes !== null ? { bbox, bytes: tileBytes, savedAt: now } : null,
+        tileArea,
       },
       {
         onSuccess: () =>
           setSaveMsg(
-            tileBytes !== null
-              ? t('briefing.saved', { size: formatBytes(tileBytes, lang) })
-              : t('briefing.savedNoTiles'),
+            tileArea
+              ? t('briefing.saved', { size: formatBytes(tileArea.bytes, lang) })
+              : mapDownload && basemap
+                ? t('briefing.savedWithoutMap')
+                : t('briefing.savedNoTiles'),
           ),
       },
     );
+  };
+
+  const saveOffline = () => {
+    setSaveMsg(null);
+    if (mapDownload && basemap && bbox) setOffering(true);
+    else saveTrip(null);
   };
 
   return (
@@ -496,13 +504,11 @@ export function BriefingPage() {
           <Button
             variant="primary"
             icon="download"
-            onClick={() => void saveOffline()}
+            onClick={saveOffline}
             busy={save.isPending}
-            disabled={!briefing.data}
+            disabled={!briefing.data || offering}
           >
-            {basemap
-              ? t('briefing.saveOffline', { size: formatBytes(tiles.bytes, lang) })
-              : t('briefing.saveOfflineNoTiles')}
+            {t('briefing.saveOffline')}
           </Button>
         </div>
       </div>
@@ -534,20 +540,37 @@ export function BriefingPage() {
         </div>
       </Card>
 
+      {offering && bbox ? (
+        <SaveOfflinePanel bbox={bbox} onSave={saveTrip} onCancel={() => setOffering(false)} />
+      ) : null}
+
       {saveMsg ? (
         <Notice live tone="go" icon="check">
           {saveMsg}
         </Notice>
       ) : null}
 
-      {briefing.isPending ? (
+      {briefing.data ? (
+        <>
+          {briefing.isPaused || briefing.isError ? (
+            <Notice live tone="caution" icon="info">
+              {t('briefing.offlineCopy', {
+                time: formatDateTime(new Date(briefing.dataUpdatedAt).toISOString(), lang),
+              })}
+            </Notice>
+          ) : null}
+          <BriefingDocument b={briefing.data} name={name} />
+        </>
+      ) : briefing.isPending && briefing.isPaused ? (
+        <Notice live tone="caution" icon="info">
+          {t('briefing.offlineNone')}
+        </Notice>
+      ) : briefing.isPending ? (
         <Card>
           <LoadingBlock lines={6} label={t('briefing.loading')} />
         </Card>
-      ) : briefing.isError ? (
-        <ErrorState error={briefing.error} onRetry={() => void briefing.refetch()} />
       ) : (
-        <BriefingDocument b={briefing.data} name={name} />
+        <ErrorState error={briefing.error} onRetry={() => void briefing.refetch()} />
       )}
     </div>
   );

@@ -12,11 +12,6 @@
       "licence": "CC-BY-4.0"
     },
     {
-      "name": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "licence": "CC-BY-4.0"
-    },
-    {
       "name": "GBIF Backbone Taxonomy",
       "url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
       "licence": "CC-BY-4.0"
@@ -31,7 +26,6 @@
     "herdZones": 9,
     "featuredSummits": 51,
     "species": 13,
-    "climatology": 51,
     "fixtureRoutes": 10
   }
 }

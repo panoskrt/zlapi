@@ -40,10 +40,9 @@ public static class ReferenceDataLoader
         var (zones, defaultGuidance) = LoadHerdZones(P("herd-zones.geojson"));
         var scoring = LoadScoring(P("scoring.json"));
         var grades = LoadGrades(P("grades.json"));
-        var climatology = LoadClimatology(Path.Combine(dataPath, "climatology"));
         var manifest = LoadManifest(P("manifest.json"));
 
-        return new ReferenceDataStore(summits, points, species, speciesProvisional, zones, defaultGuidance, scoring, grades, climatology, manifest);
+        return new ReferenceDataStore(summits, points, species, speciesProvisional, zones, defaultGuidance, scoring, grades, manifest);
     }
 
     internal static ScoringRules LoadScoring(string path)
@@ -153,33 +152,6 @@ public static class ReferenceDataLoader
         }).ToList();
         var defaults = root.TryGetProperty("defaultGuidance", out var dg) ? dg.EnumerateArray().Select(TextOf).ToList() : [];
         return (zones, defaults);
-    }
-
-    private static Dictionary<string, Climatology> LoadClimatology(string dir)
-    {
-        var result = new Dictionary<string, Climatology>(StringComparer.Ordinal);
-        if (!Directory.Exists(dir))
-        {
-            return result;
-        }
-
-        foreach (var file in Directory.EnumerateFiles(dir, "*.json"))
-        {
-            using var doc = Parse(file);
-            var r = doc.RootElement;
-            var days = new Dictionary<int, (double[], double[])>();
-            foreach (var d in r.GetProperty("days").EnumerateArray())
-            {
-                days[d.GetProperty("doy").GetInt32()] = (
-                    d.GetProperty("tempMaxC").EnumerateArray().Select(e => e.GetDouble()).ToArray(),
-                    d.GetProperty("windMaxKmh").EnumerateArray().Select(e => e.GetDouble()).ToArray());
-            }
-
-            var id = Str(r, "summitId");
-            result[id] = new Climatology(id, days);
-        }
-
-        return result;
     }
 
     private static Manifest LoadManifest(string path)

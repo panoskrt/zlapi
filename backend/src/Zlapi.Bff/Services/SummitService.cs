@@ -15,6 +15,7 @@ internal sealed record WindowOutcome(SummitWindow Dto, SummitEvaluation? Evaluat
 public sealed class SummitService(
     ReferenceDataStore data,
     ForecastProvider forecasts,
+    ClimatologyProvider climatology,
     FireService fire,
     AthensClock clock,
     TimeProvider time,
@@ -80,7 +81,7 @@ public sealed class SummitService(
         var summitRef = asRef ?? Mapping.ToRef(summit!);
         if (ForecastRules.BeyondHorizon(clock.Today, date, domain.Value.ForecastHorizonDays))
         {
-            return (Climatology(summit, summitRef, date), null);
+            return (await ClimatologyAsync(summitRef, point, altM, date, ct).ConfigureAwait(false), null);
         }
 
         ForecastEntry entry;
@@ -97,7 +98,7 @@ public sealed class SummitService(
         var hours = entry.Hours.Where(h => h.Time >= from && h.Time <= to).OrderBy(h => h.Time).ToList();
         if (hours.Count == 0)
         {
-            return (Climatology(summit, summitRef, date), null);
+            return (await ClimatologyAsync(summitRef, point, altM, date, ct).ConfigureAwait(false), null);
         }
 
         var (level, fireWarnings) = await fire.GetLevelAsync(point.Lat, point.Lon, date, ct).ConfigureAwait(false);
@@ -152,9 +153,19 @@ public sealed class SummitService(
         return (new WindowOutcome(dto, eval, level, entry), null);
     }
 
-    private WindowOutcome Climatology(Summit? summit, SummitRef summitRef, DateOnly date)
+    /// <summary>Beyond the forecast: the seasonal outlook from live archive data, or an empty outlook when it fails.</summary>
+    private async Task<WindowOutcome> ClimatologyAsync(SummitRef summitRef, GeoPoint point, int altM, DateOnly date, CancellationToken ct)
     {
-        var clim = summit is null ? null : data.FindClimatology(summit.Id)?.For(date);
+        ClimatologyEntry? clim = null;
+        try
+        {
+            clim = await climatology.GetAsync(point.Lat, point.Lon, altM, date, ct).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (Upstream.IsFailure(ex, ct))
+        {
+            // Degrade: the window still answers, with no outlook and a warning (§7.2).
+        }
+
         var dto = new SummitWindow
         {
             Summit = summitRef,
@@ -169,7 +180,7 @@ public sealed class SummitService(
             Climatology = clim is { } c ? new ClimatologySummary { TempMaxC = c.TempMaxC, WindMaxKmh = c.WindMaxKmh } : null,
             ForecastIssuedAt = null,
             Stale = false,
-            Meta = Sources.Meta(data.Manifest.DataUpdatedAt, [Sources.OpenMeteo, Sources.ReferenceData], clim is null ? ["climatology.unavailable"] : [], provisional: true),
+            Meta = Sources.Meta(clim?.FetchedAt ?? time.GetUtcNow(), [Sources.OpenMeteo], clim is null ? ["climatology.unavailable"] : [], provisional: true),
         };
         return new WindowOutcome(dto, null, FireDangerLevel.Unavailable, null);
     }

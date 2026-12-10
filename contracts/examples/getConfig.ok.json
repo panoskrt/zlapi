@@ -1,6 +1,7 @@
 {
   "features": {
-    "calibratedTimeModel": false
+    "calibratedTimeModel": false,
+    "offlineMapDownload": false
   },
   "client": {
     "mapStyleUrl": "/tiles/style.json",

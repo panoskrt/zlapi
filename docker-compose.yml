@@ -14,6 +14,9 @@ services:
     image: zlapi:local
     ports:
       - "${ZLAPI_PORT:-8080}:8080"
+    environment:
+      # Compose serves the basemap from frontend/public/tiles (after `make tiles`), so map downloads work.
+      Features__OfflineMapDownload: "true"
     env_file:
       - path: .env
         required: false

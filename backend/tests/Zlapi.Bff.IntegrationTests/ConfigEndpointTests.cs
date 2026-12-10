@@ -21,8 +21,9 @@ public sealed class ConfigEndpointTests
         PropertyNames(root).ShouldBe(["client", "features"], ignoreOrder: true);
 
         var features = root.GetProperty("features");
-        PropertyNames(features).ShouldBe(["calibratedTimeModel"]);
+        PropertyNames(features).ShouldBe(["calibratedTimeModel", "offlineMapDownload"]);
         features.GetProperty("calibratedTimeModel").GetBoolean().ShouldBeFalse();
+        features.GetProperty("offlineMapDownload").GetBoolean().ShouldBeFalse();
 
         var c = root.GetProperty("client");
         PropertyNames(c).ShouldBe(["forecastHorizonDays", "mapStyleUrl", "staleAfterHours", "supportedLanguages"], ignoreOrder: true);
@@ -55,6 +56,7 @@ public sealed class ConfigEndpointTests
         await using var factory = new BffFactory(new Dictionary<string, string?>
         {
             ["Features:CalibratedTimeModel"] = "true",
+            ["Features:OfflineMapDownload"] = "true",
             ["Domain:ForecastHorizonDays"] = "10",
         });
         using var client = factory.CreateClient();
@@ -62,6 +64,7 @@ public sealed class ConfigEndpointTests
         using var doc = JsonDocument.Parse(await client.GetStringAsync(new Uri("/api/config", UriKind.Relative), TestContext.Current.CancellationToken));
 
         doc.RootElement.GetProperty("features").GetProperty("calibratedTimeModel").GetBoolean().ShouldBeTrue();
+        doc.RootElement.GetProperty("features").GetProperty("offlineMapDownload").GetBoolean().ShouldBeTrue();
         doc.RootElement.GetProperty("client").GetProperty("forecastHorizonDays").GetInt32().ShouldBe(10);
     }
 

@@ -7,8 +7,7 @@ namespace Zlapi.ReferenceData.Tests;
 /// <summary>§5.4: every /data file validates against its schema; ids are unique; coordinates are inside Greece.</summary>
 public sealed class DataFileTests
 {
-    // One instance per schema: JsonSchema.Net registers each $id globally and refuses to load the same one twice,
-    // which several files sharing a schema (data/climatology/*.json) would otherwise trigger.
+    // One instance per schema: JsonSchema.Net registers each $id globally and refuses to load the same one twice.
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, JsonSchema> Schemas = new(StringComparer.Ordinal);
 
     public static TheoryData<string, string> Files
@@ -92,29 +91,6 @@ public sealed class DataFileTests
         store.Scoring.GoThreshold.ShouldBe(70);
         store.Grades.ShouldNotBeEmpty();
         store.DefaultHerdGuidance.Count.ShouldBe(3);
-    }
-
-    [Fact]
-    public void ClimatologyFiles_AreCompleteAndBelongToFeaturedSummits()
-    {
-        var featured = RepoData.Store.Summits.Where(s => s.Featured).Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-        foreach (var file in Directory.EnumerateFiles(Path.Combine(RepoData.DataDir, "climatology"), "*.json"))
-        {
-            var id = Path.GetFileNameWithoutExtension(file);
-            featured.ShouldContain(id, $"climatology/{id}.json is not a featured summit");
-            RepoData.Store.FindClimatology(id)!.Days.Count.ShouldBe(366);
-        }
-    }
-
-    /// <summary>T-202: one climatology file per featured summit. Built from the Open-Meteo archive (quota-bound).</summary>
-    [Fact]
-    public void EveryFeaturedSummit_HasClimatology()
-    {
-        var missing = RepoData.Store.Summits.Where(s => s.Featured && RepoData.Store.FindClimatology(s.Id) is null).Select(s => s.Id).ToList();
-        if (missing.Count > 0)
-        {
-            Assert.Skip($"{missing.Count} climatology files pending the Open-Meteo archive quota (resume: dotnet run --project backend/tools/Zlapi.DataGen -- all).");
-        }
     }
 
     [Theory]

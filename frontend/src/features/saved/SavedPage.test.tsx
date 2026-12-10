@@ -1,5 +1,9 @@
+import briefingOk from '@contracts/examples/createBriefing.ok.json';
 import { screen, waitFor, within } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
+import type { Briefing } from '../briefing/api';
+import { server } from '../../mocks/node';
 import {
   exportTrips,
   listSummits,
@@ -61,6 +65,22 @@ describe('/saved', () => {
       startTime: '06:30',
       summitId: 'olympus-mytikas',
     });
+  });
+
+  it('opens the saved briefing when the server cannot be reached', async () => {
+    server.use(http.post('*/api/briefings', () => HttpResponse.error()));
+    await putTrip({ ...trip, briefing: briefingOk as Briefing });
+    const { user } = renderRoute('/saved');
+    const card = el(
+      (await screen.findByRole('heading', { name: 'Mytikas day' })).closest('article'),
+    );
+    await user.click(within(card).getByRole('button', { name: 'Open' }));
+    expect(
+      await screen.findByText(
+        /^Offline or the server cannot be reached: showing the briefing saved on/,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(4);
   });
 
   it('deletes a trip after confirmation', async () => {

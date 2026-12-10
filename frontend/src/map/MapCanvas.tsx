@@ -14,7 +14,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 import { useLanguage } from '../lib/i18n';
 import type { LonLat } from '../lib/geo/polyline';
-import { basemapArchive } from '../lib/offline/tiles';
+import { basemapArchive, loadGlyphs } from '../lib/offline/tiles';
 import { hasWebGL } from './webgl';
 import { BAND_LINE_COLOR, type Band } from '../ui/domain';
 import { Icon } from '../ui/Icon';
@@ -75,6 +75,10 @@ function ensureProtocol(): void {
   const protocol = new Protocol();
   protocol.add(basemapArchive()); // shares ranges saved for offline trips (Cache Storage)
   addProtocol('pmtiles', protocol.tile);
+  // Label glyphs: network online, the copy saved with an offline area otherwise.
+  addProtocol('zlapi-glyphs', async (params, abort) => ({
+    data: await loadGlyphs(params.url, abort.signal),
+  }));
   protocolReady = true;
 }
 

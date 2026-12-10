@@ -1,13 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { deleteTripAndMap, saveTripAndMap } from '../../lib/offline/tripMaps';
 import {
   deleteSummit,
-  deleteTrip,
   importTrips,
   latestRescue,
   listSummits,
   listTrips,
   putSummit,
-  putTrip,
   type SavedSummit,
   type SavedTrip,
 } from '../../lib/offline/store';
@@ -46,7 +45,7 @@ function useInvalidateLocal() {
 export function useSaveTrip() {
   const invalidate = useInvalidateLocal();
   return useMutation({
-    mutationFn: (trip: SavedTrip) => putTrip(trip),
+    mutationFn: (trip: SavedTrip) => saveTripAndMap(trip),
     onSuccess: invalidate,
     networkMode: 'always',
   });
@@ -55,7 +54,7 @@ export function useSaveTrip() {
 export function useDeleteTrip() {
   const invalidate = useInvalidateLocal();
   return useMutation({
-    mutationFn: (id: string) => deleteTrip(id),
+    mutationFn: (id: string) => deleteTripAndMap(id),
     onSuccess: invalidate,
     networkMode: 'always',
   });

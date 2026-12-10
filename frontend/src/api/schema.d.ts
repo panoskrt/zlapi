@@ -228,6 +228,7 @@ export interface components {
         };
         ClientFeatures: {
             calibratedTimeModel: boolean;
+            offlineMapDownload: boolean;
         };
         ClientSettings: {
             mapStyleUrl: string;

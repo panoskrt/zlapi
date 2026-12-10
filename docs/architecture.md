@@ -79,7 +79,7 @@ flowchart LR
         DG["Zlapi.DataGen"]
         TS["scripts/tiles.sh"]
     end
-    DG -- "Overpass, Open-Meteo,<br/>Open-Meteo archive, GBIF" --> DataFiles[("/data/*.json(geo)")]
+    DG -- "Overpass, Open-Meteo elevation,<br/>GBIF" --> DataFiles[("/data/*.json(geo)")]
     TS -- "Protomaps build,<br/>basemaps-assets fonts" --> Tiles
     DataFiles -. "copied into image" .-> RD
 ```
@@ -209,7 +209,7 @@ sequenceDiagram
 
 ### 3.2 Summit window — `GET /api/summits/{id}/window`
 
-1. Look up the summit in memory. If the date is beyond `ForecastHorizonDays`, return **climatology** (p10/p50/p90 from `/data/climatology`) with no score.
+1. Look up the summit in memory. If the date is beyond `ForecastHorizonDays`, return **climatology** with no score: p10/p50/p90 of the daily maximum temperature and wind over the same date ±7 days in 2005–2024, computed from the Open-Meteo archive read live at the summit's elevation (§5.2). Nothing is precomputed or stored; the result is cached in memory for `Cache:ClimatologyDays` (30). If the archive fails, the window still answers with `climatology: null` and the `climatology.unavailable` warning.
 2. Get the 16-day forecast at the **summit's own elevation**:
    - Open-Meteo downscales statistically, so no extra lapse-rate correction is applied.
    - The forecast is cached per coordinates and elevation.
@@ -306,7 +306,7 @@ Rate limits are a fixed window per client IP: **analyze** and **briefing** 10/mi
 | `fire.unavailable` | No fire-danger value (EFFIS failed or has no data) |
 | `gbif.unavailable` | GBIF counts failed; presence uses reference data only |
 | `factor.unknown.<factor>` | A scoring factor had no data and was not scored |
-| `climatology.unavailable` | Beyond the horizon and no climatology file for the summit |
+| `climatology.unavailable` | Beyond the horizon and the Open-Meteo archive could not be read |
 | `rescue.altitude_unknown` | Position altitude unknown; times assume flat terrain |
 | `rescue.no_roadhead` | No road access point found for the ground estimate |
 | `briefing.turnaround_before_summit` | The safe turnaround is before reaching the high point |
@@ -322,7 +322,7 @@ Rate limits are a fixed window per client IP: **analyze** and **briefing** 10/mi
 | --- | --- | --- | --- | --- |
 | **Open-Meteo Forecast API** | Hourly summit forecast + daily sunrise/sunset | BFF (runtime) | none | CC BY 4.0, non-commercial free tier |
 | **Open-Meteo Elevation API** | DEM altitude for route samples and positions | BFF (runtime), DataGen | none | CC BY 4.0 |
-| **Open-Meteo Historical (archive) API** | 20-year daily statistics → climatology | DataGen only | none | CC BY 4.0 |
+| **Open-Meteo Historical Weather (archive) API** | Daily past values (ERA5) for the seasonal outlook beyond the forecast | BFF (runtime) | none | CC BY 4.0 |
 | **MET Norway Locationforecast 2.0** | Reduced-detail summit forecast when Open-Meteo fails | BFF (runtime, fallback only) | none (identifying User-Agent required) | CC BY 4.0 / NLOD |
 | **openrouteservice** (HeiGIT) | Foot-hiking route between two points | BFF (runtime) | API key (`Authorization` header) | CC BY 4.0; routing data © OSM |
 | **EFFIS / Copernicus EMS** (WMS) | Fire danger class / FWI | BFF (runtime) | none | CC BY 4.0 |
@@ -336,18 +336,18 @@ At runtime the browser contacts **none** of these. The map tiles and glyphs are 
 
 ### 5.2 Open-Meteo
 
-| | Forecast | Elevation | Archive (DataGen) |
+| | Forecast | Elevation | Archive (seasonal outlook) |
 | --- | --- | --- | --- |
-| Base URL (config) | `Upstreams:OpenMeteo:BaseUrl` = `https://api.open-meteo.com/v1/` | same | `https://archive-api.open-meteo.com/v1/archive` |
-| Call | `GET forecast?latitude&longitude&elevation=<summit altM>&hourly=…&daily=sunrise,sunset&timezone=Europe/Athens&forecast_days=16` | `GET elevation?latitude=a,b,…&longitude=a,b,…` (≤ 100 points) | `GET …?latitude&longitude&elevation&start_date=2005-01-01&end_date=2024-12-31&daily=temperature_2m_max,wind_speed_10m_max&timezone=Europe/Athens` |
+| Base URL (config) | `Upstreams:OpenMeteo:BaseUrl` = `https://api.open-meteo.com/v1/` | same | `Upstreams:OpenMeteoArchive:BaseUrl` = `https://archive-api.open-meteo.com/v1/` |
+| Call | `GET forecast?latitude&longitude&elevation=<summit altM>&hourly=…&daily=sunrise,sunset&timezone=Europe/Athens&forecast_days=16` | `GET elevation?latitude=a,b,…&longitude=a,b,…` (≤ 100 points) | `GET archive?latitude&longitude&elevation=<summit altM>&start_date&end_date&daily=temperature_2m_max,wind_speed_10m_max&timezone=Europe/Athens`, one per year 2005–2024 covering the date ±7 days (20 requests, 4 at a time) |
 | Hourly variables | `temperature_2m, wind_speed_10m, wind_gusts_10m, precipitation, precipitation_probability, weather_code, cape, freezing_level_height, visibility, wind_speed_700hPa, wind_speed_750hPa, geopotential_height_700hPa, geopotential_height_750hPa` | — | — |
-| Client | `OpenMeteoClient.GetForecastAsync` | `OpenMeteoClient.GetElevationsAsync` | DataGen `ClimatologyCommand` |
-| Cache | 60 min per `lat:lon:alt`; last good copy kept 24 h in memory | 24 h per `routeKey`; positions per 4-dp coordinate | on disk (DataGen `.cache/`) |
-| Timeout | 8 s per attempt | 8 s | DataGen settings |
-| Daily budget | 8,000 calls (`DailyBudget`) | shared with forecast | n/a |
-| On failure | Summit window: a last-good copy younger than `StaleAfterHours` (6 h); else the MET Norway fallback (§5.2.1); else an older last-good copy (marked `stale`); else 503. Briefing → window `unavailable` only when all of these fail | Route analysis → 503 (whole request); rescue → `altM: null` + warning | DataGen stops with `INCOMPLETE`, exit 3, resumable |
+| Client | `OpenMeteoClient.GetForecastAsync` | `OpenMeteoClient.GetElevationsAsync` | `OpenMeteoArchiveClient` via `ClimatologyProvider`; percentiles in `Zlapi.Domain` `ClimatologyRules` |
+| Cache | 60 min per `lat:lon:alt`; last good copy kept 24 h in memory | 24 h per `routeKey`; positions per 4-dp coordinate | in memory, `Cache:ClimatologyDays` (30) per `lat:lon:alt:MM-dd` (past years do not change) |
+| Timeout | 8 s per attempt | 8 s | 10 s per attempt |
+| Daily budget | 8,000 calls (`DailyBudget`) | shared with forecast | 2,000 requests (100 outlooks) |
+| On failure | Summit window: a last-good copy younger than `StaleAfterHours` (6 h); else the MET Norway fallback (§5.2.1); else an older last-good copy (marked `stale`); else 503. Briefing → window `unavailable` only when all of these fail | Route analysis → 503 (whole request); rescue → `altM: null` + warning | Window still 200: `climatology: null` + `climatology.unavailable`; any failed year fails the outlook (a partial sample would skew the percentiles) |
 
-Free-tier limits are 600/min, 5,000/h, 10,000/day and 300,000/month, non-commercial ([terms](https://open-meteo.com/en/terms), checked 2026-11-29; see [docs/spikes/quotas.md](spikes/quotas.md)). Open-Meteo counts each coordinate in an elevation request as one call. It weights archive requests by the length of the date range (a 20-year request is roughly 520 calls).
+Free-tier limits are 600/min, 5,000/h, 10,000/day and 300,000/month, non-commercial ([terms](https://open-meteo.com/en/terms), checked 2026-11-29; see [docs/spikes/quotas.md](spikes/quotas.md)). Open-Meteo counts each coordinate in an elevation request as one call. It weights archive requests by the length of the date range, so the outlook uses 20 short requests (about 1.1 calls each, roughly 21 per outlook) instead of one 20-year request (about 520 calls).
 
 #### 5.2.1 MET Norway fallback
 
@@ -486,17 +486,17 @@ flowchart LR
     OME["Open-Meteo elevation"] --> OSM
     OSM --> P["summits · refuges · springs<br/>helipads · roadheads · manifest"]
     GB["GBIF species/match"] --> GT["gbif-taxa"] --> SP["species.json<br/>(taxon keys)"]
-    OMA["Open-Meteo archive"] --> CL["climatology"] --> CF["climatology/&lt;summit&gt;.json"]
     OV --> FX["fixtures"] --> GPX["fixtures/gpx/*.gpx<br/>+ expected.json"]
     OME --> FX
-    P & SP & CF & GPX --> V["validate<br/>(JSON Schema 2020-12, ids, bbox,<br/>acceptance counts, cell rule)"]
+    P & SP & GPX --> V["validate<br/>(JSON Schema 2020-12, ids, bbox,<br/>acceptance counts, cell rule)"]
 ```
 
-- **Commands:** `dotnet run --project backend/tools/Zlapi.DataGen -- <osm|gbif-taxa|climatology|fixtures|validate|all>`, or `make data`. Flags:
+- **Commands:** `dotnet run --project backend/tools/Zlapi.DataGen -- <osm|gbif-taxa|fixtures|validate|all>`, or `make data`. Flags:
   - `--offline-meteo`: build from the cache only;
   - `--plan`: show uncached DEM lookups;
   - `--refresh`: ignore the cache;
-  - `--strict`: validation also fails on items pending the DEM or archive.
+  - `--strict`: validation also fails on items pending the DEM.
+- **No weather or climate data:** DataGen builds only places, species and fixtures. Forecasts and the seasonal outlook always come live from Open-Meteo (or MET Norway) at request time.
 - **Determinism:** output is sorted by id, coordinates have 6 decimals, and formatting is stable. Two consecutive runs produce identical files.
 - **Caching:** every network response is cached under `backend/tools/Zlapi.DataGen/.cache/` (gitignored), so runs are resumable.
 - **Hand-authored content:** `species.json` and `herd-zones.geojson` are hand-authored and provisional (human gate H4). `scoring.json` and `grades.json` hold the provisional thresholds (gate H2).
@@ -617,7 +617,7 @@ The basemap is mounted at run time, never bundled: a Vite plugin also strips it 
 | Layer | Scope | Count |
 | --- | --- | --- |
 | Domain | Golden values for every formula; EGSA87/UTM against PROJ 9.3; solar times against astral; the D-10 property test | 193 |
-| Reference data | Schemas, ids, bbox, volumes, herd-zone cell rule; STRtree vs brute force (19,851 points); p95 latency | 52 (11 skipped: 10 await H3 reference times, 1 awaits climatology) |
+| Reference data | Schemas, ids, bbox, volumes, herd-zone cell rule; STRtree vs brute force (19,851 points); p95 latency | 52 (10 skipped: they await H3 reference times) |
 | BFF integration | Every endpoint: happy path, 400, upstream timeout, upstream 5xx; budgets, rate limits, headers, metrics, coordinate-free logs, range requests, OpenAPI examples, route snapshot | 113 |
 | Frontend unit | Every screen: loading, success, error, stale, climatology; trip hash sync; i18n completeness | 117 |
 | End-to-end | Playwright per slice at 390 px and 1280 px, axe with zero serious/critical issues on every route, offline Help, A4 print | 129 (+1 desktop-only) |
@@ -632,7 +632,7 @@ Upstreams are never called from tests: the BFF tests use in-process WireMock and
   - DEM altitudes for 2,974 springs and all 19,851 road access points;
   - fixture ascent values.
 
-  Meanwhile, unknown altitudes count as flat terrain in walking-time estimates. Trimming the provisional road-access definition (H5) would cut most of the backlog. All 51 climatology files are present.
+  Meanwhile, unknown altitudes count as flat terrain in walking-time estimates. Trimming the provisional road-access definition (H5) would cut most of the backlog.
 - **Elevation has no fallback.** Route analysis (and therefore briefings) still needs the Open-Meteo Elevation API; while it is unavailable, `/plan` returns 503.
 - **Fire danger:** EFFIS publishes no point values, so fire is always `unavailable` until a supported source is approved ([spike](spikes/effis.md)).
 - **openrouteservice:** needs an API key; the recorded response used offline is synthetic.

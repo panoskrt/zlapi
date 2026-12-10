@@ -2,9 +2,30 @@
 
 ## 2026-12-10
 
+### Added
+
+- _Save offline_ can download the map of the trip's area to the device, behind the new `Features:OfflineMapDownload` setting (default `false`; on in `appsettings.Development.json` and in `docker-compose.yml`). It needs the app to serve the local basemap (`/tiles/greece.pmtiles`); map areas are never downloaded from `tile.openstreetmap.org`, whose tile policy forbids it. Before downloading, the app works out the exact size from the basemap's index (about 2 MB for Olympus, 8 MB for North Pindos) and shows it with the free space, then asks: _Download map and save_, _Save without the map_ or _Cancel_. The download shows progress and can be cancelled; a cancelled or failed download leaves nothing behind.
+- Saved maps are used whenever the network is unavailable: the map and its labels are read from the device.
+- Removing a trip from _Saved_ also removes its map from the device. Map parts shared with another saved trip are kept until no trip needs them.
+
+### Changed
+
+- The seasonal outlook shown for dates beyond the 14-day forecast now comes live from the Open-Meteo Historical Weather API (ERA5) instead of 51 precomputed files. For each request the BFF reads the same date ±7 days in every year from 2005 to 2024 at the summit's altitude (20 small requests, about 21 of Open-Meteo's weighted calls) and computes p10/p50/p90 of the daily maximum temperature and wind. Results are kept in memory for `Cache:ClimatologyDays` (30 days) because past years do not change; nothing is written to disk. New settings: `Upstreams:OpenMeteoArchive` (base URL, 10 s timeout, 2,000 requests a day) and `Cache:ClimatologyDays`.
+- The outlook now also works for any summit and for a briefing's high point, not only for the 51 featured summits that had a file.
+- When the archive cannot be reached, the summit window still answers with the `climatology.unavailable` warning, and the page says the outlook could not be loaded right now.
+
+### Removed
+
+- `data/climatology/` (51 files), its JSON Schema, and the DataGen `climatology` command. DataGen no longer stores any weather or climate data; the Open-Meteo Historical Weather API was dropped from `data/manifest.json` sources.
+
+### Fixed
+
+- _Open_ on a saved trip now shows the saved briefing when the device is offline or the server cannot be reached, with a note saying when it was saved. Before, the briefing page tried to load it again and showed an error.
+- Importing trips no longer brings in the exporting device's map details; a trip keeps the map already saved on this device, if any.
+
 ### Changed
 
 - The map now shows OpenStreetMap tiles, loaded by your browser from `tile.openstreetmap.org`, whenever the local basemap is not installed. This is the case on the hosted app, where the map used to be a blank background with a "Basemap not installed (make tiles)" notice. Nothing is downloaded at build time. If `make tiles` has written `greece.pmtiles` and the app serves it, the app keeps using that local vector basemap.
-- With the OpenStreetMap map, *Save offline* saves the briefing, rescue details and route without map tiles. The button no longer shows a map size, and the confirmation says the online map cannot be stored for offline use (the OpenStreetMap tile policy does not allow downloading tiles in bulk).
+- With the OpenStreetMap map, _Save offline_ saves the briefing, rescue details and route without map tiles. The button no longer shows a map size, and the confirmation says the online map cannot be stored for offline use (the OpenStreetMap tile policy does not allow downloading tiles in bulk).
 - The map credits read "© OpenStreetMap contributors" with the OpenStreetMap map and add "· Protomaps" only with the local basemap.
 - The Content Security Policy allows images and requests from `https://tile.openstreetmap.org`. The `Referrer-Policy` is now `strict-origin-when-cross-origin` instead of `no-referrer`, because the OpenStreetMap tile servers refuse browser requests without a Referer. Other sites receive only the app's origin, never the page path or the route in the address.

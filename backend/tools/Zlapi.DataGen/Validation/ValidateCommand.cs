@@ -11,14 +11,14 @@ namespace Zlapi.DataGen.Validation;
 
 /// <summary>
 /// <c>validate</c>: every data file against its JSON Schema (draft 2020-12), unique ids, Greece bbox, non-null altM,
-/// geometry validity, the ≥5×5 km herd-zone rule, climatology coverage, fixtures, and the T-005/T-202 acceptance counts.
+/// geometry validity, the ≥5×5 km herd-zone rule, fixtures, and the T-005/T-202 acceptance counts.
 /// </summary>
 internal static class ValidateCommand
 {
     private const double CellM = 5000;
     private static readonly GeometryFactory Factory = new();
 
-    /// <param name="strict">Also fail on gaps that only the DEM / archive (Open-Meteo) can fill.</param>
+    /// <param name="strict">Also fail on gaps that only the Open-Meteo DEM can fill.</param>
     public static bool Run(bool strict = false)
     {
         var errors = new List<string>();
@@ -67,10 +67,6 @@ internal static class ValidateCommand
         Check("data/scoring.json", "scoring");
         Check("data/grades.json", "grades");
         Check("fixtures/gpx/expected.json", "fixtures-expected");
-        foreach (var file in Directory.GetFiles(Repo.Climatology, "*.json").Order(StringComparer.Ordinal))
-        {
-            Check(Path.GetRelativePath(Repo.Root, file), "climatology");
-        }
 
         try
         {
@@ -93,7 +89,7 @@ internal static class ValidateCommand
 
         if (pending.Count > 0)
         {
-            Console.WriteLine($"  {pending.Count} item(s) wait for Open-Meteo (DEM / archive); resume with `dotnet run --project backend/tools/Zlapi.DataGen -- all`.");
+            Console.WriteLine($"  {pending.Count} item(s) wait for the Open-Meteo DEM; resume with `dotnet run --project backend/tools/Zlapi.DataGen -- all`.");
         }
 
         var ok = errors.Count == 0 && (!strict || pending.Count == 0);
@@ -134,34 +130,6 @@ internal static class ValidateCommand
         if (mytikas is null || mytikas["altM"]!.GetValue<int>() is < 2900 or > 2920)
         {
             errors.Add("summits: olympus-mytikas missing or altM outside 2900–2920");
-        }
-
-        // Climatology: exactly one complete file per featured summit.
-        var climaFiles = Directory.GetFiles(Repo.Climatology, "*.json").Select(p => Path.GetFileNameWithoutExtension(p)!).ToHashSet(StringComparer.Ordinal);
-        var missingClimatology = featured.Where(id => !climaFiles.Contains(id)).Order(StringComparer.Ordinal).ToList();
-        if (missingClimatology.Count > 0)
-        {
-            pending.Add($"climatology: {missingClimatology.Count} of {featured.Count} featured summits have no file yet");
-        }
-
-        foreach (var id in climaFiles)
-        {
-            var c = JsonOut.ReadFile(Path.Combine(Repo.Climatology, id + ".json"));
-            if (!featured.Contains(id) || c["summitId"]!.GetValue<string>() != id)
-            {
-                errors.Add($"climatology/{id}.json: not a featured summit or summitId mismatch");
-            }
-
-            var days = c["days"]!.AsArray();
-            for (var i = 0; i < days.Count; i++)
-            {
-                var d = days[i]!;
-                if (d["doy"]!.GetValue<int>() != i + 1 || !Ordered(d["tempMaxC"]!) || !Ordered(d["windMaxKmh"]!))
-                {
-                    errors.Add($"climatology/{id}.json: day {i + 1} out of order or p10>p50>p90 violated");
-                    break;
-                }
-            }
         }
 
         // Species: unique ids, bbox, valid regions, sane bands.
@@ -243,12 +211,6 @@ internal static class ValidateCommand
                 errors.Add($"fixtures: {file} has points outside the Greece bbox");
             }
         }
-    }
-
-    private static bool Ordered(JsonNode triple)
-    {
-        var a = triple.AsArray().Select(v => v!.GetValue<double>()).ToArray();
-        return a[0] <= a[1] && a[1] <= a[2];
     }
 
     private static void MinCount(string what, int actual, int min, List<string> errors)

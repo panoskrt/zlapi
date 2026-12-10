@@ -11,7 +11,6 @@ internal static class Repo
 
     public static string Schemas => Path.Combine(Data, "schemas");
 
-    public static string Climatology => Path.Combine(Data, "climatology");
 
     public static string FixturesGpx => Path.Combine(Root, "fixtures", "gpx");
 

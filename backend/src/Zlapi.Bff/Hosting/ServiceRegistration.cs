@@ -19,6 +19,7 @@ public static class ServiceRegistration
     public static IServiceCollection AddZlapiServices(this IServiceCollection services)
     {
         services.AddHttpClient<OpenMeteoClient>(UpstreamNames.OpenMeteo);
+        services.AddHttpClient<OpenMeteoArchiveClient>(UpstreamNames.OpenMeteoArchive);
         services.AddHttpClient<OpenRouteServiceClient>(UpstreamNames.OpenRouteService);
         services.AddHttpClient<EffisClient>(UpstreamNames.Effis);
         services.AddHttpClient<GbifClient>(UpstreamNames.Gbif);
@@ -39,6 +40,7 @@ public static class ServiceRegistration
         services.AddSingleton<AthensClock>();
         services.AddSingleton<LastGoodForecasts>();
         services.AddTransient<ForecastProvider>();
+        services.AddTransient<ClimatologyProvider>();
         services.AddTransient<FireService>();
         services.AddTransient<SummitService>();
         services.AddTransient<WildlifeService>();

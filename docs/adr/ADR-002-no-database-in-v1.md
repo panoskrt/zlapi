@@ -6,7 +6,7 @@
 
 ## Context
 
-v1 has no user accounts and no user-generated content: sightings are deferred to v2. The server-side data is reference data that changes rarely: summits, refuges, springs, helipads, roadheads, species, herd zones, climatology and scoring tables. Operating a database would add cost, backups and an attack surface without any v1 feature needing it.
+v1 has no user accounts and no user-generated content: sightings are deferred to v2. The server-side data is reference data that changes rarely: summits, refuges, springs, helipads, roadheads, species, herd zones and scoring tables. Weather and climate data are never stored: forecasts and the seasonal outlook are read live from Open-Meteo (or MET Norway) and only kept in memory for a while. Operating a database would add cost, backups and an attack surface without any v1 feature needing it.
 
 ## Decision
 

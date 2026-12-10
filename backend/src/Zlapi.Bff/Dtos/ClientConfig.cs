@@ -11,6 +11,9 @@ public sealed record ClientConfig
 public sealed record ClientFeatures
 {
     public required bool CalibratedTimeModel { get; init; }
+
+    /// <summary>Offer to download the trip area's map when saving a trip offline.</summary>
+    public required bool OfflineMapDownload { get; init; }
 }
 
 public sealed record ClientSettings

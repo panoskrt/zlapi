@@ -16,6 +16,6 @@ describe('buildStyle', () => {
       type: 'vector',
       url: 'pmtiles:///tiles/greece.pmtiles',
     });
-    expect(style.glyphs).toBe('/tiles/fonts/{fontstack}/{range}.pbf');
+    expect(style.glyphs).toBe('zlapi-glyphs://tiles/fonts/{fontstack}/{range}.pbf');
   });
 });

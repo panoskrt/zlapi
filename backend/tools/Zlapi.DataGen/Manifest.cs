@@ -29,7 +29,6 @@ internal static class Manifest
             : 0;
         var speciesPath = Path.Combine(Repo.Data, "species.json");
         counts["species"] = File.Exists(speciesPath) ? JsonOut.ReadFile(speciesPath)["species"]!.AsArray().Count : 0;
-        counts["climatology"] = Directory.Exists(Repo.Climatology) ? Directory.GetFiles(Repo.Climatology, "*.json").Length : 0;
         var expected = Path.Combine(Repo.FixturesGpx, "expected.json");
         counts["fixtureRoutes"] = File.Exists(expected) ? JsonOut.ReadFile(expected)["routes"]!.AsArray().Count : 0;
 
@@ -39,7 +38,6 @@ internal static class Manifest
             ["sources"] = new JsonArray(
                 Source("OpenStreetMap contributors (via Overpass API)", "https://www.openstreetmap.org/copyright", "ODbL-1.0"),
                 Source("Open-Meteo Elevation API (Copernicus DEM GLO-90)", "https://open-meteo.com/en/docs/elevation-api", "CC-BY-4.0"),
-                Source("Open-Meteo Historical Weather API (ERA5 reanalysis)", "https://open-meteo.com/en/docs/historical-weather-api", "CC-BY-4.0"),
                 Source("GBIF Backbone Taxonomy", "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c", "CC-BY-4.0")),
             ["counts"] = counts,
         };

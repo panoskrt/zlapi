@@ -16,7 +16,6 @@ public sealed class ReferenceDataStore
     private readonly List<(Summit Summit, IReadOnlyList<string> Keys)> _summitKeys;
     private readonly Dictionary<PointKind, STRtree<RefPoint>> _trees = [];
     private readonly Dictionary<PointKind, List<RefPoint>> _byKind;
-    private readonly Dictionary<string, Climatology> _climatology;
 
     public ReferenceDataStore(
         IReadOnlyList<Summit> summits,
@@ -27,7 +26,6 @@ public sealed class ReferenceDataStore
         IReadOnlyList<Text> defaultHerdGuidance,
         ScoringRules scoring,
         IReadOnlyList<GradeRule> grades,
-        Dictionary<string, Climatology> climatology,
         Manifest manifest)
     {
         ArgumentNullException.ThrowIfNull(summits);
@@ -41,7 +39,6 @@ public sealed class ReferenceDataStore
         Scoring = scoring;
         Grades = grades;
         Manifest = manifest;
-        _climatology = climatology;
         _summitsById = summits.ToDictionary(s => s.Id, StringComparer.Ordinal);
         _summitKeys = summits.Select(s => (s, TextSearch.Keys(s.Names.El, s.Names.En, s.Id.Replace('-', ' ')))).ToList();
         _byKind = points.GroupBy(p => p.Kind).ToDictionary(g => g.Key, g => g.ToList());
@@ -77,8 +74,6 @@ public sealed class ReferenceDataStore
     public Manifest Manifest { get; }
 
     public Summit? FindSummit(string id) => _summitsById.GetValueOrDefault(id);
-
-    public Climatology? FindClimatology(string summitId) => _climatology.GetValueOrDefault(summitId);
 
     /// <summary>Accent-insensitive search on Greek/Latin names, optional bbox and featured filters.</summary>
     public IReadOnlyList<Summit> SearchSummits(string? query, (double MinLon, double MinLat, double MaxLon, double MaxLat)? bbox, bool? featured, int limit = 100)

@@ -14,6 +14,7 @@ services:
       - wiremock
     environment:
       Upstreams__OpenMeteo__BaseUrl: http://wiremock/openmeteo/
+      Upstreams__OpenMeteoArchive__BaseUrl: http://wiremock/openmeteo/
       Upstreams__OpenRouteService__BaseUrl: http://wiremock/ors/
       Upstreams__OpenRouteService__ApiKey: offline-placeholder
       Upstreams__Effis__BaseUrl: http://wiremock/

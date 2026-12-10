@@ -15,7 +15,16 @@ export interface SavedTrip {
   /** Last rescue context for this trip (offline /help). */
   rescue: Schemas['RescueContext'] | null;
   rescueSavedAt: string | null;
-  tileArea: { bbox: [number, number, number, number]; bytes: number; savedAt: string } | null;
+  tileArea: TileArea | null;
+}
+
+/** Map of the trip area saved on this device (lib/offline/tiles). */
+export interface TileArea {
+  bbox: [number, number, number, number];
+  bytes: number;
+  savedAt: string;
+  /** Cache Storage keys holding this area; absent on areas saved before keys were tracked. */
+  keys?: string[];
 }
 
 export interface SavedSummit {
@@ -187,14 +196,16 @@ export async function importTrips(json: string): Promise<number> {
   }
   const trips = ((parsed as Record<string, unknown>).trips as unknown[]).filter(isTrip);
   for (const t of trips) {
+    // Map tiles never travel in an export file: keep this device's map of the same trip, if any.
+    const local = await getTrip(t.id);
     await putTrip({
       summitId: null,
       distanceKm: null,
       briefing: null,
       rescue: null,
       rescueSavedAt: null,
-      tileArea: null,
       ...t,
+      tileArea: local?.tileArea ?? null,
     });
   }
   return trips.length;

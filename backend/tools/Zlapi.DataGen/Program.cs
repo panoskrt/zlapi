@@ -6,15 +6,14 @@ using Zlapi.DataGen.Gbif;
 using Zlapi.DataGen.Infra;
 using Zlapi.DataGen.Osm;
 using Zlapi.DataGen.Validation;
-using Zlapi.DataGen.Weather;
 
-string[] order = ["osm", "gbif-taxa", "climatology", "fixtures", "validate"];
+string[] order = ["osm", "gbif-taxa", "fixtures", "validate"];
 var command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal));
 Http.Refresh = args.Contains("--refresh");
 
 if (command is null || (command != "all" && !order.Contains(command)))
 {
-    Console.Error.WriteLine("usage: Zlapi.DataGen <osm|climatology|gbif-taxa|fixtures|validate|all> [--refresh] [--offline-meteo] [--om-budget=N] [--plan] [--strict]");
+    Console.Error.WriteLine("usage: Zlapi.DataGen <osm|gbif-taxa|fixtures|validate|all> [--refresh] [--offline-meteo] [--om-budget=N] [--plan] [--strict]");
     return 2;
 }
 
@@ -56,9 +55,6 @@ try
                 break;
             case "gbif-taxa":
                 await new GbifTaxaCommand(http).RunAsync(cts.Token);
-                break;
-            case "climatology":
-                await new ClimatologyCommand(http).RunAsync(cts.Token);
                 break;
             case "fixtures":
                 await new FixturesCommand(http).RunAsync(cts.Token);

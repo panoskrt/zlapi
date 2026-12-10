@@ -1,8 +1,10 @@
 import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl';
 import type { Language } from '../lib/i18n';
+import { hasSavedHeader } from '../lib/offline/tiles';
 
 export const BASEMAP_PATH = '/tiles/greece.pmtiles';
-const GLYPHS = '/tiles/fonts/{fontstack}/{range}.pbf';
+/** Served from /tiles/fonts; the protocol falls back to glyphs saved with an offline area (lib/offline/tiles). */
+export const GLYPHS = 'zlapi-glyphs://tiles/fonts/{fontstack}/{range}.pbf';
 const ATTRIBUTION = '© OpenStreetMap contributors · Protomaps';
 /** Online fallback when the local archive is not served: the OpenStreetMap standard raster tiles. */
 export const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -355,7 +357,10 @@ export function buildStyle(lang: Language, hasBasemap: boolean): StyleSpecificat
 
 let basemapCheck: Promise<boolean> | null = null;
 
-/** Is the local basemap installed (`make tiles`)? Checked once per page load with a 2-byte range read. */
+/**
+ * Is the local basemap available? Served (`make tiles` / a deploy that ships it), checked once per page
+ * load with a 2-byte range read; or, when the network is unreachable, an area saved for offline use.
+ */
 export function hasBasemap(): Promise<boolean> {
   // A static file, not an API call, so the generated client does not apply.
   // eslint-disable-next-line no-restricted-globals
@@ -365,6 +370,6 @@ export function hasBasemap(): Promise<boolean> {
       (r) =>
         (r.ok || r.status === 206) && !(r.headers.get('content-type') ?? '').includes('text/html'),
     )
-    .catch(() => false);
+    .catch(() => hasSavedHeader());
   return basemapCheck;
 }

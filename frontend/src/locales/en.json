@@ -277,10 +277,11 @@
     "copyLink": "Copy link",
     "copied": "Link copied",
     "print": "Print A4",
-    "saveOffline": "Save offline ({{size}})",
-    "saveOfflineNoTiles": "Save offline",
+    "saveOffline": "Save offline",
     "saved": "Saved on this device with {{size}} of map tiles. It will open offline from Saved and Help.",
     "savedNoTiles": "Saved on this device without map tiles: the online OpenStreetMap map cannot be stored for offline use.",
+    "offlineCopy": "Offline or the server cannot be reached: showing the briefing saved on {{time}}.",
+    "offlineNone": "You are offline and this trip has no saved briefing. Save trips with “Save offline” while you have a connection.",
     "controlsNote": "Changing the date or start time updates the forecast window, the schedule and the link.",
     "loading": "Building your briefing…",
     "details": "Details",
@@ -333,6 +334,20 @@
       "sunset": "Sunset",
       "turnaroundNote": "Earlier of: bad weather arriving, or the time you need to be down before dark.",
       "turnaroundBeforeStart": "This is before your start time — conditions are already bad."
+    },
+    "savedWithoutMap": "Saved on this device without the map. It will open offline from Saved and Help.",
+    "offlineMap": {
+      "title": "Map for offline use",
+      "planning": "Working out the map size for this trip…",
+      "ask": "Download the map of this trip’s area to this device? It needs {{size}} of storage.",
+      "free": "Free space available to this app: {{free}}.",
+      "note": "The map is stored only in this browser and is removed when you remove the trip from Saved.",
+      "noSpace": "There is not enough free space on this device for the map.",
+      "download": "Download map ({{size}}) and save",
+      "withoutMap": "Save without the map",
+      "cancel": "Cancel",
+      "downloading": "Downloading the map… {{percent}} % of {{size}}",
+      "failed": "The map could not be downloaded. You can still save the trip without it."
     }
   },
   "safety": {
@@ -628,7 +643,7 @@
       "p50": "Typical",
       "p90": "Warm / windy (90%)",
       "climatologyNote": "Percentiles over the day of year ± 7 days, 2005–2024 (Open-Meteo archive).",
-      "noClimatology": "No seasonal data is available for this summit yet.",
+      "noClimatology": "The seasonal outlook could not be loaded from Open-Meteo right now. Try again later.",
       "issued": "Forecast fetched {{time}}",
       "mapLabel": "Summit location",
       "nextTitle": "Next step",

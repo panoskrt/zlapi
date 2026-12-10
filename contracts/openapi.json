@@ -798,11 +798,15 @@
       },
       "ClientFeatures": {
         "required": [
-          "calibratedTimeModel"
+          "calibratedTimeModel",
+          "offlineMapDownload"
         ],
         "type": "object",
         "properties": {
           "calibratedTimeModel": {
+            "type": "boolean"
+          },
+          "offlineMapDownload": {
             "type": "boolean"
           }
         }

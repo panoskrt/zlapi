@@ -9,13 +9,14 @@ using WireMock.Util;
 namespace Zlapi.Bff.IntegrationTests.Infrastructure;
 
 /// <summary>
-/// In-process WireMock for all four upstreams, serving the recorded responses (T-007).
+/// In-process WireMock for every upstream, serving the recorded responses (T-007).
 /// Elevation is synthetic and deterministic so any batch size works. Tests can make an upstream fail or stall.
 /// </summary>
 public sealed class UpstreamStubs : IDisposable
 {
     public const string ForecastPath = "/openmeteo/forecast";
     public const string ElevationPath = "/openmeteo/elevation";
+    public const string ArchivePath = "/openmeteo/archive";
     public const string OrsPath = "/ors/v2/directions/foot-hiking/geojson";
     public const string EffisPath = "/effis";
     public const string GbifCountPath = "/gbif/occurrence/search";
@@ -27,6 +28,9 @@ public sealed class UpstreamStubs : IDisposable
         Server.Given(Request.Create().WithPath(ForecastPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("openmeteo-forecast.json"))));
+        Server.Given(Request.Create().WithPath(ArchivePath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("openmeteo-archive.json"))));
         Server.Given(Request.Create().WithPath(ElevationPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithCallback(req => new WireMock.ResponseMessage
@@ -57,12 +61,14 @@ public sealed class UpstreamStubs : IDisposable
     public Dictionary<string, string?> Config() => new(StringComparer.Ordinal)
     {
         ["Upstreams:OpenMeteo:BaseUrl"] = $"{BaseUrl}/openmeteo/",
+        ["Upstreams:OpenMeteoArchive:BaseUrl"] = $"{BaseUrl}/openmeteo/",
         ["Upstreams:OpenRouteService:BaseUrl"] = $"{BaseUrl}/ors/",
         ["Upstreams:OpenRouteService:ApiKey"] = "test-key",
         ["Upstreams:Effis:BaseUrl"] = $"{BaseUrl}/",
         ["Upstreams:Gbif:BaseUrl"] = $"{BaseUrl}/gbif/",
         ["Upstreams:MetNorway:BaseUrl"] = $"{BaseUrl}/metno/",
         ["Upstreams:OpenMeteo:TimeoutSeconds"] = "1",
+        ["Upstreams:OpenMeteoArchive:TimeoutSeconds"] = "1",
         ["Upstreams:OpenRouteService:TimeoutSeconds"] = "1",
         ["Upstreams:Effis:TimeoutSeconds"] = "1",
         ["Upstreams:Gbif:TimeoutSeconds"] = "1",

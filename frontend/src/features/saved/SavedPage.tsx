@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
@@ -5,6 +6,7 @@ import { formatBytes, formatDateTime, formatDay, formatNumber } from '../../lib/
 import { useLanguage, useLocalized } from '../../lib/i18n';
 import { exportTrips, type SavedTrip } from '../../lib/offline/store';
 import { useTrip } from '../../state/trip';
+import { briefingKey } from '../briefing/api';
 import { Icon } from '../../ui/Icon';
 import { LoadingBlock } from '../../ui/domain';
 import {
@@ -47,8 +49,22 @@ function TripCard({ trip }: { trip: SavedTrip }) {
   const setStart = useTrip((s) => s.setStartTime);
   const setSummit = useTrip((s) => s.setSummit);
   const [confirming, setConfirming] = useState(false);
+  const client = useQueryClient();
 
   const open = () => {
+    // The briefing saved with the trip answers at once and offline; online it is refreshed in the background.
+    if (trip.briefing) {
+      client.setQueryData(
+        briefingKey({
+          polyline: trip.polyline,
+          date: trip.date,
+          startTime: trip.startTime,
+          summitId: trip.summitId,
+        }),
+        trip.briefing,
+        { updatedAt: Date.parse(trip.savedAt) },
+      );
+    }
     setRoute(trip.polyline, trip.name);
     setDate(trip.date);
     setStart(trip.startTime);

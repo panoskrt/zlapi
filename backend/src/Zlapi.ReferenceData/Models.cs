@@ -59,13 +59,3 @@ public sealed record HerdZoneData(
     int ToMonth,
     string Confidence,
     IReadOnlyList<Text> Guidance);
-
-/// <summary>p10/p50/p90 per day of year for one summit.</summary>
-public sealed record Climatology(string SummitId, IReadOnlyDictionary<int, (double[] TempMaxC, double[] WindMaxKmh)> Days)
-{
-    public (double[] TempMaxC, double[] WindMaxKmh)? For(DateOnly date)
-    {
-        var doy = date.DayOfYear;
-        return Days.TryGetValue(doy, out var v) ? v : Days.TryGetValue(Math.Min(doy, 365), out var w) ? w : null;
-    }
-}

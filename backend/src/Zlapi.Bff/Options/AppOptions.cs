@@ -10,6 +10,10 @@ public sealed class CacheOptions
     [Range(1, 1440)]
     public int ForecastMinutes { get; init; } = 60;
 
+    /// <summary>Seasonal outlook (past years' values do not change, so this can be long).</summary>
+    [Range(1, 90)]
+    public int ClimatologyDays { get; init; } = 30;
+
     [Range(1, 720)]
     public int ElevationHours { get; init; } = 24;
 
@@ -73,6 +77,12 @@ public sealed class FeaturesOptions
     public const string Section = "Features";
 
     public bool CalibratedTimeModel { get; init; }
+
+    /// <summary>
+    /// Lets users download the map of a trip area for offline use. Needs the basemap archive
+    /// (<c>/tiles/greece.pmtiles</c>) to be served; off by default.
+    /// </summary>
+    public bool OfflineMapDownload { get; init; }
 }
 
 /// <summary><c>Client</c> section (PLAN.md §12.1).</summary>

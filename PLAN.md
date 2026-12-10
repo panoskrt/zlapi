@@ -89,7 +89,7 @@ Agents must not change these. To challenge one, write an ADR proposal in `docs/a
 | D-01 | Frontend: **React 19 + TypeScript (strict) + Vite**, pure SPA, package manager **pnpm** |
 | D-02 | Backend: **ASP.NET Core on .NET 10 (LTS)**, Minimal APIs, acting as a **BFF** for this UI |
 | D-03 | **No database of any kind in v1** (no SQL, NoSQL, Redis, SQLite, LiteDB, or files written at runtime) |
-| D-04 | Persistent server data = **versioned reference files** in `/data`, read-only at runtime, loaded into memory at startup |
+| D-04 | Persistent server data = **versioned reference files** in `/data`, read-only at runtime, loaded into memory at startup. **Weather and climate data are never reference files:** forecasts and the seasonal outlook always come live from Open-Meteo (or MET Norway) and are only cached in memory *(amended 2026-12-10)* |
 | D-05 | Per-user data lives **only on the device** (IndexedDB/localStorage) or **in the URL**. No accounts, no sessions, no cookies besides strictly necessary ones |
 | D-06 | Configuration = **`appsettings*.json` + environment variables** only. Secrets only via env vars (`dotnet user-secrets` in development) |
 | D-07 | **Same origin**: the BFF serves the React build, map tiles and `/api/*`. No CORS in production |
@@ -144,8 +144,7 @@ zlapi/
 ├─ data/
 │  ├─ schemas/*.schema.json       JSON Schemas for every data file
 │  ├─ summits.geojson  refuges.geojson  springs.geojson  helipads.geojson  roadheads.geojson   (all points carry altM)
-│  ├─ species.json  herd-zones.geojson  scoring.json  grades.json
-│  └─ climatology/<summitId>.json
+│  └─ species.json  herd-zones.geojson  scoring.json  grades.json
 ├─ fixtures/gpx/*.gpx             reference routes + expected.json (tolerances)
 ├─ docs/
 │  ├─ adr/ADR-00N-*.md
@@ -158,7 +157,7 @@ zlapi/
 │  ├─ src/Zlapi.Domain/           Routes/, Weather/, Wildlife/, Rescue/, Geo/  (NO HttpClient, NO IO)
 │  ├─ src/Zlapi.Integrations/     OpenMeteo/, OpenRouteService/, Effis/, Gbif/
 │  ├─ src/Zlapi.ReferenceData/    loaders, models, spatial indexes
-│  ├─ tools/Zlapi.DataGen/        console app: builds /data files from OSM/Overpass, GBIF, Open-Meteo archive
+│  ├─ tools/Zlapi.DataGen/        console app: builds /data files from OSM/Overpass, GBIF, Open-Meteo elevation (no weather data)
 │  ├─ tests/Zlapi.Domain.Tests/
 │  ├─ tests/Zlapi.ReferenceData.Tests/   validates every /data file against data/schemas
 │  ├─ tests/Zlapi.Bff.IntegrationTests/  WebApplicationFactory + WireMock.Net
@@ -226,7 +225,7 @@ zlapi/
 | `make contract` | Build BFF → regenerate `contracts/openapi.json` → regenerate `frontend/src/api/schema.d.ts` | no |
 | `make e2e` | Playwright against Vite + MSW | no |
 | `make e2e-real` | `docker compose up` (bff + wiremock) → Playwright against the real BFF | no |
-| `make data` | Run `Zlapi.DataGen` to rebuild `/data` (Overpass, GBIF, Open-Meteo archive) | **yes**, never in CI |
+| `make data` | Run `Zlapi.DataGen` to rebuild `/data` (Overpass, GBIF, Open-Meteo elevation) | **yes**, never in CI |
 | `make tiles` | Download a pinned Protomaps build, extract the Greece bbox to `frontend/public/tiles/greece.pmtiles` with a pinned `pmtiles` CLI (checksum verified) | **yes** |
 | `make docker` | Build the production image | yes |
 
@@ -353,7 +352,7 @@ Agents stop at these and ask with `HUMAN-GATE: H<n>`. They may finish everything
 - **Storm probability** per hour: `max(precipitation_probability if weather_code ∈ {95,96,99} else 0, cape ≥ 1000 ? 40 : cape ≥ 500 ? 20 : 0)`.
 - **Lapse-rate function** (only for altitudes other than the summit, e.g. the refuge in a briefing): `T(z2) = T(z1) − 6.5 · (z2 − z1)/1000`.
 - **Evaluation window:** 08:00–16:00 local on the summit page. In a briefing, from the estimated arrival at the highest point −2 h to +2 h.
-- **Beyond the forecast horizon** (`Domain:ForecastHorizonDays`): `kind:"climatology"`, `score:null`, `verdict:"unknown"`, plus p10/p50/p90 from `data/climatology/<id>.json`.
+- **Beyond the forecast horizon** (`Domain:ForecastHorizonDays`): `kind:"climatology"`, `score:null`, `verdict:"unknown"`, plus p10/p50/p90 of daily max temperature and max wind for the date ±7 days over 2005–2024, computed per request from the Open-Meteo archive read live at the summit's elevation (20 one-year requests, cached in memory for `Cache:ClimatologyDays`). Archive failure → `climatology:null` + warning `climatology.unavailable`, still 200.
 - **Stale** if `now − forecastIssuedAt > Domain:StaleAfterHours` (default 6). The UI then greys out the score.
 
 ### 11.5 Go / no-go score (provisional weights in `data/scoring.json`, H2)
@@ -439,7 +438,7 @@ type Meta = { dataUpdatedAt: string; sources: { name: string; url: string; licen
 type LatLon = { lat: number; lon: number };
 
 // GET /api/config
-type ClientConfig = { features: { calibratedTimeModel: boolean };
+type ClientConfig = { features: { calibratedTimeModel: boolean; offlineMapDownload: boolean };
   client: { mapStyleUrl: string; supportedLanguages: ("el"|"en")[]; forecastHorizonDays: number; staleAfterHours: number } };
 
 // GET /api/summits?q=&bbox=minLon,minLat,maxLon,maxLat&featured=   ·   GET /api/summits/{id}
@@ -507,15 +506,16 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
   "Upstreams": {
     "UserAgent": "zlapi-bff/0.1 (+https://example.invalid/zlapi)",
     "OpenMeteo":        { "BaseUrl": "https://api.open-meteo.com/v1/", "TimeoutSeconds": 8, "DailyBudget": 8000 },
+    "OpenMeteoArchive": { "BaseUrl": "https://archive-api.open-meteo.com/v1/", "TimeoutSeconds": 10, "DailyBudget": 2000 },
     "OpenRouteService": { "BaseUrl": "https://api.openrouteservice.org/", "Profile": "foot-hiking", "ApiKey": "", "TimeoutSeconds": 10, "DailyBudget": 1500 },
     "Effis":            { "BaseUrl": "", "TimeoutSeconds": 10, "DailyBudget": 0 },          // filled by T-007 spike; 0 = unlimited
     "Gbif":             { "BaseUrl": "https://api.gbif.org/v1/", "TimeoutSeconds": 8, "DailyBudget": 0 }
   },
-  "Cache":      { "ForecastMinutes": 60, "ElevationHours": 24, "RoutingHours": 24, "FireMinutes": 180, "WildlifeDays": 7 },
+  "Cache":      { "ForecastMinutes": 60, "ClimatologyDays": 30, "ElevationHours": 24, "RoutingHours": 24, "FireMinutes": 180, "WildlifeDays": 7 },
   "RateLimits": { "AnalyzePerMinute": 10, "BriefingPerMinute": 10, "DefaultPerMinute": 120 },
   "Domain":     { "SensitiveCellKm": 5, "ForecastHorizonDays": 14, "StaleAfterHours": 6, "MaxUploadBytes": 2097152 },
   "ReferenceData": { "Path": "data" },
-  "Features":   { "CalibratedTimeModel": false },
+  "Features":   { "CalibratedTimeModel": false, "OfflineMapDownload": false },
   "Client":     { "MapStyleUrl": "/tiles/style.json", "SupportedLanguages": ["el", "en"] },
   "Telemetry":  { "OtlpEndpoint": "" }
 }
@@ -528,7 +528,7 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
 | --- | --- |
 | Open-Meteo forecast | `GET {OpenMeteo}/forecast?latitude&longitude&elevation&hourly=…&daily=sunrise,sunset&timezone=Europe/Athens&forecast_days=16` |
 | Open-Meteo elevation | `GET {OpenMeteo}/elevation?latitude=a,b,…&longitude=a,b,…` (≤ 100 coordinates per call) |
-| Open-Meteo archive (DataGen only) | `GET https://archive-api.open-meteo.com/v1/archive?latitude&longitude&elevation&start_date&end_date&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,precipitation_sum&timezone=Europe/Athens` |
+| Open-Meteo archive (BFF, seasonal outlook) | `GET {OpenMeteoArchive}/archive?latitude&longitude&elevation&start_date&end_date&daily=temperature_2m_max,wind_speed_10m_max&timezone=Europe/Athens`, one request per year 2005–2024 covering the date ±7 days *(live since 2026-12-10; was DataGen)* |
 | OpenRouteService | `POST {ORS}/v2/directions/foot-hiking/geojson`, header `Authorization: <ApiKey>`, body `{"coordinates":[[lon,lat],[lon,lat]]}` |
 | GBIF | `GET {Gbif}/occurrence/search?taxonKey=<k>&geometry=<WKT polygon>&year=2000,*&limit=0` → `count`. Taxon keys are resolved by DataGen through `GET {Gbif}/species/match?name=<scientific name>` and stored in `species.json` (never hard-coded from memory) |
 | EFFIS | Fire danger for a point and date. **Interface found by spike T-007** and documented in `docs/spikes/effis.md` |
@@ -635,18 +635,18 @@ Legend: `[ ]` todo · `[x]` done. **Dep** = tasks that must be `[x]` first. **AC
 - [ ] **C-201 · CONTRACT · Summits, window, fire** — Dep: C-101
   Owns: DTOs + stubs + examples for `GET /api/summits`, `/api/summits/{id}`, `/api/summits/{id}/window` (go, caution, no_go, climatology, stale), `/api/fire/danger`. AC: as C-101.
 
-- [ ] **T-202 · DATA · Featured summits + climatology** — Dep: T-005
-  Owns: `data/summits.geojson` (featured flags), `data/climatology/`, DataGen command `climatology`.
-  Do: mark ~50 well-known summits `featured=true` (Olympus, Smolikas, Gramos, Tymfi/Gamila, Astraka, Parnassos, Giona, Vardousia, Taygetus, Psiloritis, Lefka Ori/Pachnes, Dirfi, Kaimaktsalan, Falakro, Athos, etc.); for each, fetch the archive for 2005–2024 with `elevation=altM` and compute p10/p50/p90 for day-of-year ±7 days.
-  AC: ☐ ≥ 40 featured ☐ one climatology file per featured summit, schema-valid ☐ deterministic output.
+- [ ] **T-202 · DATA · Featured summits** — Dep: T-005
+  Owns: `data/summits.geojson` (featured flags). *(2026-12-10: the precomputed `data/climatology/` and DataGen `climatology` command were removed; the seasonal outlook is computed live by the BFF from the Open-Meteo archive, see §11.)*
+  Do: mark ~50 well-known summits `featured=true` (Olympus, Smolikas, Gramos, Tymfi/Gamila, Astraka, Parnassos, Giona, Vardousia, Taygetus, Psiloritis, Lefka Ori/Pachnes, Dirfi, Kaimaktsalan, Falakro, Athos, etc.).
+  AC: ☐ ≥ 40 featured ☐ deterministic output.
 
 - [ ] **T-203 · DOMAIN · Weather + scoring** — Dep: T-102
   Context: §11.4, §11.5. Owns: `Zlapi.Domain/Weather/`, `data/scoring.json` (provisional, `"provisional": true`), tests.
   AC: ☐ wind-chill golden values (T=−5, V=30 → −13.0 ±0.1; T=12 → 12) ☐ pressure-level interpolation test ☐ every penalty row and hard stop tested ☐ verdict thresholds read from `scoring.json` → `verdict`, with boundary tests at 70/69 and 45/44 ☐ bestWindow tests ☐ stale logic with a fake `TimeProvider` ☐ `scoring.json` → `headlines` lists every headline code the rules can produce (test).
 
 - [ ] **T-204 · BE · Summits, window, fire endpoints** — Dep: C-201, T-203, T-202, T-007
-  Owns: `Zlapi.Integrations/OpenMeteo` (forecast), `Zlapi.Integrations/Effis`, `Zlapi.ReferenceData` (summits, climatology), endpoints, tests.
-  AC: ☐ summits search by Greek and Latin names (accent-insensitive: "Μύτικας", "mytikas") ☐ window uses `elevation` = summit altitude (WireMock request matcher) ☐ beyond the horizon → climatology ☐ EFFIS failure → factor `unknown` + warning, still 200 ☐ cache hit on the second call (test via a counter on the WireMock mapping).
+  Owns: `Zlapi.Integrations/OpenMeteo` (forecast, archive), `Zlapi.Integrations/Effis`, `Zlapi.ReferenceData` (summits), endpoints, tests.
+  AC: ☐ summits search by Greek and Latin names (accent-insensitive: "Μύτικας", "mytikas") ☐ window uses `elevation` = summit altitude (WireMock request matcher) ☐ beyond the horizon → climatology from live archive requests (archive failure → `climatology.unavailable`, still 200) ☐ EFFIS failure → factor `unknown` + warning, still 200 ☐ cache hit on the second call (test via a counter on the WireMock mapping).
 
 - [ ] **T-205 · FE · Summits screens** — Dep: C-201
   Owns: `frontend/src/features/summits/`. AC: ☐ all §9 elements ☐ stale state greys out the score and shows a "forecast is old" message ☐ climatology state shows "seasonal outlook" and no score ☐ verdict always has text, not only colour ☐ date strip limited to `forecastHorizonDays` (+ climatology beyond) ☐ i18n test: every headline and factor code in `data/scoring.json` has `el` and `en` keys.

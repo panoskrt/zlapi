@@ -14,6 +14,9 @@ public sealed class UpstreamsOptions : IValidatableObject
 
     public required UpstreamOptions OpenMeteo { get; init; }
 
+    /// <summary>Open-Meteo Historical Weather API: daily past values for the seasonal outlook beyond the forecast horizon.</summary>
+    public required UpstreamOptions OpenMeteoArchive { get; init; }
+
     public required OpenRouteServiceOptions OpenRouteService { get; init; }
 
     public required UpstreamOptions Effis { get; init; }
@@ -29,6 +32,7 @@ public sealed class UpstreamsOptions : IValidatableObject
         UpstreamOptions upstream = name switch
         {
             UpstreamNames.OpenMeteo => OpenMeteo,
+            UpstreamNames.OpenMeteoArchive => OpenMeteoArchive,
             UpstreamNames.OpenRouteService => OpenRouteService,
             UpstreamNames.Effis => Effis,
             UpstreamNames.Gbif => Gbif,
@@ -43,7 +47,7 @@ public sealed class UpstreamsOptions : IValidatableObject
         // DataAnnotations does not recurse into nested objects, so validate each upstream explicitly.
         foreach (var (name, upstream) in new (string, UpstreamOptions?)[]
                  {
-                     (nameof(OpenMeteo), OpenMeteo), (nameof(OpenRouteService), OpenRouteService),
+                     (nameof(OpenMeteo), OpenMeteo), (nameof(OpenMeteoArchive), OpenMeteoArchive), (nameof(OpenRouteService), OpenRouteService),
                      (nameof(Effis), Effis), (nameof(Gbif), Gbif), (nameof(MetNorway), MetNorway),
                  })
         {
