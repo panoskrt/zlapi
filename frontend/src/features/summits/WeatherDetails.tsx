@@ -132,7 +132,15 @@ export function ScoreBreakdown({ w }: { w: SummitWindow }) {
                 </span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                {t(`weather.rule.${f.code}`, ruleValues(f.code))}
+                {t(
+                  `weather.rule.${f.code}`,
+                  Object.fromEntries(
+                    Object.entries(ruleValues(f.code)).map(([k, v]) => [
+                      k,
+                      formatNumber(v, lang, Number.isInteger(v) ? 0 : 1),
+                    ]),
+                  ),
+                )}
               </p>
             </div>
           </li>

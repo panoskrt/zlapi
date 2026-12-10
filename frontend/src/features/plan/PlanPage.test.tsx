@@ -71,7 +71,7 @@ describe('/plan', () => {
       'href',
       '/briefing',
     );
-    expect(screen.getByRole('link', { name: 'Check summit window' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Check summit weather' })).toHaveAttribute(
       'href',
       `/summits/olympus-mytikas?date=${todayInAthens()}`,
     );

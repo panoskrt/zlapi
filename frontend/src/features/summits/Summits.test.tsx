@@ -108,13 +108,16 @@ describe('/summits/:id', () => {
     expect(screen.getByText('100 − 5 = 95')).toBeInTheDocument();
     expect(screen.getByText('Go from 70, Caution from 45, No-go below that.')).toBeInTheDocument();
     expect(
-      screen.getByText(/Coldest feels-like temperature .* Bad below -20 °C/),
+      screen.getByText(/Coldest feels-like temperature .* Poor below -20 °C/),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Caution below 1,000 m; Poor below 200 m\./)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'The day at a glance' })).toBeInTheDocument();
     expect(screen.getByText('Strongest gust')).toBeInTheDocument();
 
     const table = screen.getByRole('table', { name: /Hourly forecast at summit altitude/ });
     expect(within(table).getAllByRole('row').length).toBeGreaterThan(5);
+    for (const name of ['Temp °C', 'Feels like °C', 'Gusts km/h', 'Rain mm', 'Thunder %'])
+      expect(within(table).getByRole('columnheader', { name })).toBeInTheDocument();
     expect(within(table).getAllByText('(best window)').length).toBeGreaterThan(0);
 
     expect(screen.getByText('Advisory only.')).toBeInTheDocument();
@@ -139,7 +142,7 @@ describe('/summits/:id', () => {
     expect(
       await screen.findByText('Thunderstorms are likely — do not go above the tree line.'),
     ).toBeInTheDocument();
-    expect(screen.getByText(/No window of two or more hours/)).toBeInTheDocument();
+    expect(screen.getByText(/No stretch of two or more hours/)).toBeInTheDocument();
     expect(screen.getByText(/A hard limit is crossed/)).toBeInTheDocument();
   });
 
