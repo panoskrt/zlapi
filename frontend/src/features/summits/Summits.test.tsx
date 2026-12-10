@@ -97,6 +97,12 @@ describe('/summits/:id', () => {
     // Default mock cycle: today go, +1 caution, +2 no-go. Verdicts are words, not colours alone.
     await waitFor(() => expect(days[1]).toHaveTextContent('Caution'));
     expect(days[2]).toHaveTextContent('No-go');
+    // Each day shows its summit weather, announced as a sentence (go example: 9.5…14.2 °C, gusts 38, 0.3 mm).
+    await waitFor(() =>
+      expect(days[0]).toHaveTextContent(
+        'Temperature 10 to 14 °C, gusts up to 38 km/h, precipitation 0.3 mm.',
+      ),
+    );
 
     expect(await screen.findByText('Good conditions expected.')).toBeInTheDocument();
     expect(screen.getByText('95')).toBeInTheDocument();

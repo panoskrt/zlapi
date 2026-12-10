@@ -599,6 +599,8 @@
       "dates": "Choose a date",
       "today": "Today",
       "seasonal": "Seasonal",
+      "dayWeather": "Temperature {{min}} to {{max}} °C, gusts up to {{gust}} km/h, precipitation {{precip}} mm.",
+      "dayClimate": "Typical for the season: high around {{temp}} °C, wind around {{wind}} km/h.",
       "forDate": "Conditions for {{date}}",
       "windowHours": "08:00–16:00 at summit altitude",
       "seasonalOutlook": "Seasonal outlook",

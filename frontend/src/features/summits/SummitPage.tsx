@@ -27,6 +27,7 @@ import {
   Warnings,
 } from '../../ui/domain';
 import { Badge, Button, Card, CardTitle, LinkButton, cx } from '../../ui/primitives';
+import { DayWeather } from './DayWeather';
 import { WeatherDetailsBody } from './WeatherDetails';
 import { useSummit, useSummitWindow, useSummitWindows, type SummitWindow } from './api';
 
@@ -49,7 +50,8 @@ function DateStrip({
     <div
       role="radiogroup"
       aria-label={t('decide.summit.dates')}
-      className="grid grid-cols-5 gap-1.5 sm:gap-2"
+      // Phones: a sideways-scrolling row, so the verdict and weather lines are never squeezed.
+      className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0"
     >
       {dates.map((d, i) => {
         const w = windows[i]?.data;
@@ -63,7 +65,7 @@ function DateStrip({
             aria-checked={active}
             onClick={() => onSelect(d)}
             className={cx(
-              'flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-card border px-1 py-2 text-center transition-colors',
+              'flex min-h-[112px] w-24 shrink-0 flex-col items-center justify-start gap-1.5 rounded-card border px-1 py-2 text-center transition-colors sm:w-auto',
               active
                 ? 'border-accent bg-accent-soft'
                 : 'border-line bg-surface hover:border-accent',
@@ -73,7 +75,10 @@ function DateStrip({
               {i === 0 ? t('decide.summit.today') : formatDay(d, lang)}
             </span>
             {w ? (
-              <VerdictBadge verdict={w.verdict} size="sm" />
+              <>
+                <VerdictBadge verdict={w.verdict} size="sm" />
+                <DayWeather w={w} />
+              </>
             ) : beyond ? (
               <Badge size="sm" icon={false}>
                 {t('decide.summit.seasonal')}
