@@ -15,6 +15,7 @@ public static class ProblemCodes
     public const string RateLimited = "rate_limited";
     public const string UpstreamUnavailable = "upstream.unavailable";
     public const string UpstreamQuotaExhausted = "upstream.quota_exhausted";
+    public const string UpstreamNotConfigured = "upstream.not_configured";
     public const string Internal = "internal.error";
 
     /// <summary>Default code for a status when the producer did not set one.</summary>

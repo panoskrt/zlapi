@@ -76,6 +76,17 @@ export class Map {
     return this.zoom;
   }
 
+  /** A view of ±1° around the centre, enough for tests that read the visible area. */
+  getBounds() {
+    const { lng, lat } = this.center;
+    return {
+      getWest: () => lng - 1,
+      getSouth: () => lat - 1,
+      getEast: () => lng + 1,
+      getNorth: () => lat + 1,
+    };
+  }
+
   getCenter(): { lng: number; lat: number } {
     return this.center;
   }

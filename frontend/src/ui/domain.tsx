@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Schemas } from '../api/client';
-import { errorCode } from '../api/errors';
+import { ApiError, errorCode } from '../api/errors';
 import { formatDateTime } from '../lib/format';
 import { useLanguage } from '../lib/i18n';
 import { Icon } from './Icon';
@@ -257,6 +257,30 @@ export function useErrorMessage(): (error: unknown) => string {
   };
 }
 
+/** Exactly what failed: the server's reason, the error code and the HTTP status. */
+export function ErrorDetails({ error }: { error: unknown }) {
+  const { t } = useTranslation();
+  if (!(error instanceof ApiError)) {
+    return error instanceof Error && error.message ? (
+      <span className="mt-1.5 block font-mono text-xs opacity-80">{error.message}</span>
+    ) : null;
+  }
+  const status = error.status > 0 ? ` · HTTP ${String(error.status)}` : '';
+  return (
+    <span className="mt-1.5 block text-xs opacity-80">
+      {error.detail ? (
+        <span className="block">
+          {t('state.errorDetail')}: {error.detail}
+        </span>
+      ) : null}
+      <span className="block font-mono">
+        {error.code}
+        {status}
+      </span>
+    </span>
+  );
+}
+
 export function ErrorState({
   error,
   onRetry,
@@ -282,6 +306,7 @@ export function ErrorState({
       }
     >
       {message(error)}
+      <ErrorDetails error={error} />
     </Notice>
   );
 }

@@ -155,11 +155,8 @@ describe('/plan', () => {
     await waitFor(() => expect(lastMap()?.handlers.get('click')?.length).toBeGreaterThan(0));
     lastMap()?.click(22.42, 40.08);
     expect(await screen.findByText('Now tap the finish')).toBeInTheDocument();
+    // The second tap finds the route straight away.
     lastMap()?.click(22.3586, 40.0857);
-    expect(await screen.findByText('Ready — or tap again to restart')).toBeInTheDocument();
-    expect(screen.getByText('40.0857, 22.3586')).toBeInTheDocument();
-
-    await user.click(find);
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Route between two points' }),
     ).toBeInTheDocument();
@@ -167,6 +164,38 @@ describe('/plan', () => {
       from: { lat: 40.08, lon: 22.42 },
       to: { lat: 40.0857, lon: 22.3586 },
     });
+  });
+
+  it('says exactly why no route was found between two points, and retries', async () => {
+    server.use(
+      http.post('*/api/routes/analyze', () =>
+        HttpResponse.json(
+          {
+            title: 'No route found',
+            status: 422,
+            code: 'route.no_route',
+            detail: 'The end point is more than 1,000 m from any path openrouteservice knows.',
+          },
+          { status: 422, headers: { 'Content-Type': 'application/problem+json' } },
+        ),
+      ),
+    );
+    const { user } = await start();
+    await user.click(screen.getByRole('button', { name: /Draw it on the map/ }));
+    await waitFor(() => expect(lastMap()?.handlers.get('click')?.length).toBeGreaterThan(0));
+    lastMap()?.click(22.42, 40.08);
+    await screen.findByText('Now tap the finish');
+    lastMap()?.click(22.3586, 40.0857);
+    expect(
+      await screen.findByText('No hiking route was found between these points.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Details: The end point is more than 1,000 m from any path openrouteservice knows.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('route.no_route · HTTP 422')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 
   it('cancels drawing', async () => {

@@ -9,11 +9,15 @@ public sealed record ApiProblem(int Status, string Code, string Title, string? D
 
     public static ApiProblem NotFound(string what) => new(StatusCodes.Status404NotFound, ProblemCodes.NotFound, "Not found", what);
 
-    public static ApiProblem Unavailable(string upstream) =>
-        new(StatusCodes.Status503ServiceUnavailable, ProblemCodes.UpstreamUnavailable, "Upstream unavailable", upstream);
+    public static ApiProblem Unavailable(string upstream, string? detail = null) =>
+        new(StatusCodes.Status503ServiceUnavailable, ProblemCodes.UpstreamUnavailable, "Upstream unavailable", detail ?? upstream);
 
-    public static ApiProblem QuotaExhausted(string upstream) =>
-        new(StatusCodes.Status503ServiceUnavailable, ProblemCodes.UpstreamQuotaExhausted, "Upstream daily budget exhausted", upstream);
+    public static ApiProblem QuotaExhausted(string upstream, string? detail = null) =>
+        new(StatusCodes.Status503ServiceUnavailable, ProblemCodes.UpstreamQuotaExhausted, "Upstream daily budget exhausted", detail ?? upstream);
+
+    /// <summary>The server lacks configuration for the upstream (e.g. no ORS API key): retrying will not help.</summary>
+    public static ApiProblem NotConfigured(string upstream, string? detail = null) =>
+        new(StatusCodes.Status503ServiceUnavailable, ProblemCodes.UpstreamNotConfigured, "Upstream not configured", detail ?? upstream);
 
     public ProblemHttpResult ToResult() => TypedResults.Problem(
         statusCode: Status,

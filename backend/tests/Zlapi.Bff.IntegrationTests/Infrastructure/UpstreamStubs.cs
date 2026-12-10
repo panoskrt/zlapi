@@ -78,6 +78,9 @@ public sealed class UpstreamStubs : IDisposable
     public void Fail(string path, int status = 503) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status));
 
+    public void Respond(string path, int status, string json) =>
+        Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status).WithHeader("Content-Type", "application/json").WithBody(json));
+
     public void Stall(string path, TimeSpan delay) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(200).WithBody("{}").WithDelay(delay));
 

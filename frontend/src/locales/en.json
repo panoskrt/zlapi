@@ -5,7 +5,8 @@
   },
   "state": {
     "loading": "Loading…",
-    "errorTitle": "Something went wrong"
+    "errorTitle": "Something went wrong",
+    "errorDetail": "Details"
   },
   "errors": {
     "unknown": "The request could not be completed. Please try again.",
@@ -15,7 +16,8 @@
     "upstream": {
       "unavailable": "A data service is temporarily unavailable. Please try again shortly.",
       "quota_exhausted": "The daily data quota has been reached. Please try again later.",
-      "timeout": "A data service took too long to answer."
+      "timeout": "A data service took too long to answer.",
+      "not_configured": "This feature is not set up on the server yet."
     },
     "route": {
       "too_large": "The route has too many points (limit 50,000). Split it into stages.",
@@ -214,7 +216,7 @@
       "tapMap": "Tap the map…",
       "from": "Start",
       "to": "Finish",
-      "orsNote": "The route between the points comes from openrouteservice (foot-hiking). It needs an API key on the server.",
+      "orsNote": "The route follows paths from openrouteservice (foot-hiking). A point up to 1 km from a path snaps to it, so you can tap a summit.",
       "analyse": "Find route",
       "reset": "Start over",
       "name": "Route between two points",

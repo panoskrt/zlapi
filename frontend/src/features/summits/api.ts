@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
 import { api, type Schemas } from '../../api/client';
 import { unwrap } from '../../api/errors';
 
@@ -22,6 +22,37 @@ export function useSummits(params: { q?: string; featured?: boolean }) {
           signal,
         }),
       ),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+/** Below this zoom the map shows only the featured summits; from here on, the peaks in view. */
+export const PEAKS_IN_VIEW_MIN_ZOOM = 7;
+
+/**
+ * Peaks inside the visible map area: the API returns the 100 highest there, so zooming in reveals
+ * smaller peaks. The area is rounded outward to 0.05° so small pans reuse the same answer.
+ */
+export function usePeaksInView(
+  view: { bbox: [number, number, number, number]; zoom: number } | null,
+) {
+  const step = 0.05;
+  const bbox = view
+    ? [
+        Math.floor(view.bbox[0] / step) * step,
+        Math.floor(view.bbox[1] / step) * step,
+        Math.ceil(view.bbox[2] / step) * step,
+        Math.ceil(view.bbox[3] / step) * step,
+      ]
+        .map((v) => v.toFixed(2))
+        .join(',')
+    : '';
+  return useQuery({
+    queryKey: ['summits', 'bbox', bbox],
+    queryFn: ({ signal }) =>
+      unwrap(api.GET('/api/summits', { params: { query: { bbox } }, signal })),
+    enabled: view !== null && view.zoom >= PEAKS_IN_VIEW_MIN_ZOOM,
+    placeholderData: keepPreviousData,
     staleTime: 60 * 60 * 1000,
   });
 }

@@ -25,7 +25,23 @@ export const GREECE_CENTER: LonLat = [22.9, 38.9];
 export const GREECE_ZOOM = 5.6;
 
 export type PointKind =
-  'start' | 'end' | 'summit' | 'refuge' | 'water' | 'helipad' | 'roadhead' | 'position' | 'pick';
+  | 'start'
+  | 'end'
+  | 'summit'
+  /** A smaller peak, shown as the map zooms in. */
+  | 'peak'
+  | 'refuge'
+  | 'water'
+  | 'helipad'
+  | 'roadhead'
+  | 'position'
+  | 'pick';
+
+/** Visible area `[west, south, east, north]` and zoom, reported after every move. */
+export interface MapView {
+  bbox: [number, number, number, number];
+  zoom: number;
+}
 
 export interface MapPoint {
   id: string;
@@ -63,6 +79,8 @@ export interface MapCanvasProps {
   minZoom?: number;
   onMapClick?: (pos: LonLat) => void;
   onPointClick?: (point: MapPoint) => void;
+  /** Called once the map has loaded and after every pan or zoom. */
+  onViewChange?: (view: MapView) => void;
   className?: string;
   label: string;
   children?: ReactNode;
@@ -86,6 +104,7 @@ const POINT_COLOR: Record<PointKind, string> = {
   start: '#155E4B',
   end: '#16201A',
   summit: '#16201A',
+  peak: '#55605A',
   refuge: '#155E4B',
   water: '#2E7EA0',
   helipad: '#9A5B00',
@@ -228,6 +247,8 @@ function addOverlays(map: MapLibreMap, withLabels: boolean): void {
         7,
         'summit',
         6,
+        'peak',
+        4,
         5,
       ],
       'circle-color': ['get', 'color'],
@@ -303,10 +324,19 @@ export function MapCanvas(props: MapCanvasProps) {
     });
     mapRef.current = map;
     if (import.meta.env.DEV) Object.assign(globalThis, { __zlapiMap: map }); // debugging aid in dev only
+    const reportView = () => {
+      const b = map.getBounds();
+      propsRef.current.onViewChange?.({
+        bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
+        zoom: map.getZoom(),
+      });
+    };
     map.on('load', () => {
       addOverlays(map, basemap);
       setReady(true);
+      reportView();
     });
+    map.on('moveend', reportView);
     // Keep the canvas in step with layout changes (panels opening, header strips appearing).
     const observer =
       typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => map.resize()) : null;

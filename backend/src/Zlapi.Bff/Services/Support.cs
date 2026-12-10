@@ -50,8 +50,29 @@ public static class Upstream
         _ => false,
     };
 
-    public static ApiProblem ToProblem(Exception ex, string upstream) =>
-        ex is UpstreamBudgetExceededException ? ApiProblem.QuotaExhausted(upstream) : ApiProblem.Unavailable(upstream);
+    public static ApiProblem ToProblem(Exception ex, string upstream) => ex switch
+    {
+        UpstreamBudgetExceededException => ApiProblem.QuotaExhausted(upstream, Describe(ex, upstream)),
+        UpstreamNotConfiguredException => ApiProblem.NotConfigured(upstream, Describe(ex, upstream)),
+        _ => ApiProblem.Unavailable(upstream, Describe(ex, upstream)),
+    };
+
+    /// <summary>What exactly failed, for the ProblemDetails <c>detail</c> shown to the user. Never includes coordinates.</summary>
+    public static string Describe(Exception ex, string upstream) => ex switch
+    {
+        UpstreamNotConfiguredException when upstream == "OpenRouteService" =>
+            "OpenRouteService: no API key is configured on the server (setting Upstreams__OpenRouteService__ApiKey). Routing between two points needs a free key from openrouteservice.org.",
+        UpstreamNotConfiguredException => $"{upstream}: the server is missing the configuration for this service.",
+        UpstreamBudgetExceededException => $"{upstream}: this server's daily request budget for the service is used up, or the service asked it to slow down (HTTP 429).",
+        TimeoutRejectedException => $"{upstream}: no answer within the time limit.",
+        BrokenCircuitException => $"{upstream}: failed several times in a row; the server pauses calls for a short while.",
+        HttpRequestException { StatusCode: { } s } h when h.Message.Contains("HTTP", StringComparison.Ordinal) => h.Message,
+        HttpRequestException { StatusCode: { } s } => string.Create(CultureInfo.InvariantCulture, $"{upstream}: answered HTTP {(int)s} {s}."),
+        HttpRequestException h => $"{upstream}: {h.Message}",
+        System.Text.Json.JsonException => $"{upstream}: returned an answer the server could not read.",
+        OperationCanceledException => $"{upstream}: no answer within the time limit.",
+        _ => $"{upstream}: {ex.GetType().Name}.",
+    };
 }
 
 public static class Mapping

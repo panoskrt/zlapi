@@ -66,10 +66,22 @@ export function PlanPage() {
       .catch((e: unknown) => setParseError(e));
   };
   const onSample = (s: SampleRoute) => run({ polyline: s.polyline }, loc(s.name), s.summitId);
+  const routeBetween = (a: LonLat, b: LonLat) =>
+    run({ from: { lat: a[1], lon: a[0] }, to: { lat: b[1], lon: b[0] } }, t('plan.draw.name'));
   const onAnalysePicks = () => {
     const [a, b] = picks;
-    if (a && b)
-      run({ from: { lat: a[1], lon: a[0] }, to: { lat: b[1], lon: b[0] } }, t('plan.draw.name'));
+    if (a && b) routeBetween(a, b);
+  };
+  // Tapping the finish finds the route at once; a third tap starts over from a new start.
+  const onPick = (pos: LonLat) => {
+    analyze.reset();
+    const [a] = picks;
+    if (picks.length === 1 && a) {
+      setPicks([a, pos]);
+      routeBetween(a, pos);
+    } else {
+      setPicks([pos]);
+    }
   };
 
   const busy = analyze.isPending;
@@ -95,7 +107,13 @@ export function PlanPage() {
           <div className="mb-4">
             <ErrorState
               error={error}
-              onRetry={hasRoute ? () => void analysis.refetch() : undefined}
+              onRetry={
+                drawing && picks.length === 2
+                  ? onAnalysePicks
+                  : hasRoute
+                    ? () => void analysis.refetch()
+                    : undefined
+              }
             />
           </div>
         ) : null}
@@ -133,7 +151,10 @@ export function PlanPage() {
               setPicks([]);
             }}
             onAnalysePicks={onAnalysePicks}
-            onResetPicks={() => setPicks([])}
+            onResetPicks={() => {
+              analyze.reset();
+              setPicks([]);
+            }}
           />
         )}
       </aside>
@@ -151,9 +172,7 @@ export function PlanPage() {
           marker={markerAt(view, hoverKm)}
           fit={view?.bounds ?? null}
           fitKey={analysis.data?.routeKey}
-          onMapClick={
-            drawing ? (pos) => setPicks((p) => (p.length >= 2 ? [pos] : [...p, pos])) : undefined
-          }
+          onMapClick={drawing && !busy ? onPick : undefined}
         >
           {drawing ? (
             <p className="absolute left-3 top-3 z-10 rounded-pill bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow">

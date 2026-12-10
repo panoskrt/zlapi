@@ -87,10 +87,16 @@ export const handlers = [
     const url = new URL(request.url);
     const q = fold(url.searchParams.get('q') ?? '');
     const featured = url.searchParams.get('featured');
+    const [w = -180, south = -90, e = 180, n = 90] =
+      url.searchParams.get('bbox')?.split(',').map(Number) ?? [];
     const items = summits.filter(
       (s) =>
         (!q || fold(`${s.names.el} ${s.names.en} ${s.id}`).includes(q)) &&
-        (featured !== 'true' || s.featured),
+        (featured !== 'true' || s.featured) &&
+        s.lon >= w &&
+        s.lat >= south &&
+        s.lon <= e &&
+        s.lat <= n,
     );
     return HttpResponse.json({ ...summitsOk, items });
   }),

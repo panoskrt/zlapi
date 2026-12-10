@@ -62,8 +62,43 @@ public sealed class RoutesEndpointTests : IDisposable
         var r = await res.ReadStrict<RouteAnalysis>();
         r.Meta.Sources.Select(s => s.Name).ShouldContain("openrouteservice");
         _stubs.Count(UpstreamStubs.OrsPath).ShouldBe(1);
-        _stubs.Server.LogEntries.Single(e => e.RequestMessage?.Path == UpstreamStubs.OrsPath)
-            .RequestMessage!.Headers!["Authorization"].ShouldContain("test-key");
+        var ors = _stubs.Server.LogEntries.Single(e => e.RequestMessage?.Path == UpstreamStubs.OrsPath).RequestMessage!;
+        ors.Headers!["Authorization"].ShouldContain("test-key");
+        ors.Body!.ShouldContain("\"radiuses\":[1000,1000]"); // points off a path (a summit) still snap to one
+    }
+
+    [Theory]
+    [InlineData(2010, "Could not find routable point within a radius of 1000.0 meters of specified coordinate 1: 22.41330 40.08550.", "The end point is more than 1,000 m from any path")]
+    [InlineData(2009, "Route could not be found - Unable to find a route between points 1 (22.4 40.1) and 2 (22.4 40.0).", "found no path connecting the two points")]
+    public async Task Waypoints_OrsFindsNoRoute_Returns422NoRoute_WithReason(int orsCode, string orsMessage, string expected)
+    {
+        _stubs.Respond(UpstreamStubs.OrsPath, 404, $$$"""{"error":{"code":{{{orsCode}}},"message":"{{{orsMessage}}}"}}""");
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { from = new { lat = 40.0919, lon = 22.4369 }, to = new { lat = 40.0855, lon = 22.4133 } }, Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+        var problem = await res.Json();
+        problem.GetProperty("code").GetString().ShouldBe("route.no_route");
+        var detail = problem.GetProperty("detail").GetString()!;
+        detail.ShouldContain(expected);
+        detail.ShouldNotContain("22.4"); // coordinates are not echoed
+    }
+
+    [Fact]
+    public async Task Waypoints_OrsRejectsKey_Returns503_WithStatusAndMessage()
+    {
+        _stubs.Respond(UpstreamStubs.OrsPath, 403, """{"error":"Access to this API has been disallowed"}""");
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { from = new { lat = 40.0919, lon = 22.4369 }, to = new { lat = 40.0855, lon = 22.4133 } }, Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        var problem = await res.Json();
+        problem.GetProperty("code").GetString().ShouldBe("upstream.unavailable");
+        problem.GetProperty("detail").GetString().ShouldBe("openrouteservice answered HTTP 403 Forbidden: Access to this API has been disallowed");
     }
 
     [Theory]
@@ -142,6 +177,9 @@ public sealed class RoutesEndpointTests : IDisposable
         using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { from = new { lat = 40.0919, lon = 22.4369 }, to = new { lat = 40.0855, lon = 22.4133 } }, Ct);
 
         res.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        var problem = await res.Json();
+        problem.GetProperty("code").GetString().ShouldBe("upstream.not_configured");
+        problem.GetProperty("detail").GetString()!.ShouldContain("no API key is configured");
         _stubs.Count(UpstreamStubs.OrsPath).ShouldBe(0);
     }
 

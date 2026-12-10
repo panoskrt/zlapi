@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { formatNumber } from '../../lib/format';
 import { useLanguage, useLocalized } from '../../lib/i18n';
-import { MapCanvas, boundsOf, type MapPoint } from '../../map/MapCanvas';
+import { MapCanvas, boundsOf, type MapPoint, type MapView } from '../../map/MapCanvas';
 import { useTrip } from '../../state/trip';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, LoadingBlock, Sources } from '../../ui/domain';
 import { Eyebrow, inputClass } from '../../ui/primitives';
-import { useSummits, type SummitRef } from './api';
+import { PEAKS_IN_VIEW_MIN_ZOOM, usePeaksInView, useSummits, type SummitRef } from './api';
 
 function SummitRow({ s, highlight }: { s: SummitRef; highlight?: boolean }) {
   const loc = useLocalized();
@@ -50,17 +50,25 @@ export function SummitsPage() {
   const featured = useSummits({ featured: true });
   const search = useSummits({ q: query });
   const list = query ? search : featured;
+  const [view, setView] = useState<MapView | null>(null);
+  const inView = usePeaksInView(query ? null : view);
+  const showInView = !query && view !== null && view.zoom >= PEAKS_IN_VIEW_MIN_ZOOM;
 
-  const points: MapPoint[] = useMemo(
-    () =>
-      (list.data?.items ?? []).map((s) => ({
-        id: s.id,
-        kind: 'summit' as const,
-        position: [s.lon, s.lat] as [number, number],
-        label: loc(s.names),
-      })),
-    [list.data, loc],
-  );
+  const points: MapPoint[] = useMemo(() => {
+    const main = list.data?.items ?? [];
+    const ids = new Set(main.map((s) => s.id));
+    // Featured summits (or search results) first; zoomed in, the other peaks in view as smaller dots.
+    const extra = showInView ? (inView.data?.items ?? []).filter((s) => !ids.has(s.id)) : [];
+    return [
+      ...main.map((s) => ({ s, kind: 'summit' as const })),
+      ...extra.map((s) => ({ s, kind: 'peak' as const })),
+    ].map(({ s, kind }) => ({
+      id: s.id,
+      kind,
+      position: [s.lon, s.lat] as [number, number],
+      label: loc(s.names),
+    }));
+  }, [list.data, inView.data, showInView, loc]);
   const bounds = useMemo(
     () => (query ? boundsOf(points.map((p) => p.position)) : null),
     [points, query],
@@ -138,6 +146,7 @@ export function SummitsPage() {
           fit={bounds}
           fitKey={query}
           onPointClick={(p) => void navigate(`/summits/${p.id}`)}
+          onViewChange={setView}
         />
       </section>
     </div>

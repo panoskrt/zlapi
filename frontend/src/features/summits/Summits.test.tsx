@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import routeOk from '@contracts/examples/analyzeRoute.ok.json';
+import summitsOk from '@contracts/examples/listSummits.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
 import { addDays, todayInAthens } from '../../lib/format';
@@ -65,6 +66,43 @@ describe('/summits', () => {
     map.renderedFeatures = [{ properties: { id: 'smolikas' } }];
     map.click(20.9, 40.1);
     await waitFor(() => expect(router.state.location.pathname).toBe('/summits/smolikas'));
+  });
+
+  it('shows more peaks as the map zooms in', async () => {
+    const minor = {
+      ...summitsOk.items[0],
+      id: 'olympus-skolio',
+      names: { el: 'Σκολιό', en: 'Skolio' },
+      altM: 2911,
+      featured: false,
+      lon: 22.355,
+      lat: 40.081,
+    };
+    server.use(
+      http.get('*/api/summits', ({ request }) => {
+        const url = new URL(request.url);
+        if (!url.searchParams.has('bbox')) return undefined; // the default handler answers
+        return HttpResponse.json({ ...summitsOk, items: [summitsOk.items[0], minor] });
+      }),
+    );
+    renderRoute('/summits');
+    await screen.findByRole('link', { name: /Mytikas/ });
+    const map = FakeMap.instances.at(-1);
+    if (!map) throw new Error('map');
+    const features = () =>
+      (map.getSource('points')?.data as { features: { properties: Record<string, unknown> }[] })
+        .features;
+    await waitFor(() => expect(features()).toHaveLength(3));
+
+    // Zoomed out over Greece: featured summits only, no request for the visible area.
+    expect(features().some((f) => f.properties.kind === 'peak')).toBe(false);
+
+    map.zoom = 11;
+    map.center = { lng: 22.36, lat: 40.08 };
+    map.emit('moveend', {});
+    await waitFor(() => expect(features()).toHaveLength(4));
+    const peak = features().find((f) => f.properties.id === 'olympus-skolio');
+    expect(peak?.properties.kind).toBe('peak');
   });
 
   it('shows a loading state', async () => {

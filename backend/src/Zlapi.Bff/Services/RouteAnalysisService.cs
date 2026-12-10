@@ -19,6 +19,7 @@ public static class RouteProblemCodes
     public const string TooShort = "route.too_short";
     public const string OutOfArea = "route.out_of_area";
     public const string TooLong = "route.too_long";
+    public const string NoRoute = "route.no_route";
 }
 
 /// <summary>Route analysis (§11.1–§11.3): validate → prepare → DEM elevations (cached by routeKey) → metrics.</summary>
@@ -67,6 +68,10 @@ public sealed class RouteAnalysisService(
                     async token => (await ors.RouteAsync(from, to, token).ConfigureAwait(false)).ToList(),
                     new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.RoutingHours) },
                     cancellationToken: ct).ConfigureAwait(false);
+            }
+            catch (RouteNotFoundException ex)
+            {
+                return (null, new ApiProblem(StatusCodes.Status422UnprocessableEntity, RouteProblemCodes.NoRoute, "No route found", ex.Message), true);
             }
             catch (Exception ex) when (Upstream.IsFailure(ex, ct))
             {

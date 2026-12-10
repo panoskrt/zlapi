@@ -81,10 +81,9 @@ test('two points picked on the map', async ({ page }) => {
   if (!box) throw new Error('map has no box');
   await page.mouse.click(box.x + box.width * 0.4, box.y + box.height * 0.5);
   await expect(page.getByText('Now tap the finish')).toBeVisible();
-  await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.45);
-  await expect(page.getByText('Ready — or tap again to restart')).toBeVisible();
+  // The finish tap finds the route straight away.
   const request = page.waitForRequest((r) => r.url().endsWith('/api/routes/analyze'));
-  await page.getByRole('button', { name: 'Find route' }).click();
+  await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.45);
   const body = (await request).postDataJSON() as { from: unknown; to: unknown };
   expect(body.from).toEqual({ lat: expect.any(Number), lon: expect.any(Number) });
   expect(body.to).toEqual({ lat: expect.any(Number), lon: expect.any(Number) });
