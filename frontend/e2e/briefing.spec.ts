@@ -34,7 +34,7 @@ test('briefing from a shareable URL shows every section', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Print A4' })).toBeEnabled();
-  await expect(page.getByRole('button', { name: /Save offline \(/ })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Save offline/ })).toBeEnabled();
   await expect(page.getByRole('article')).toHaveCount(4);
   await expect(page.getByText('Turn back by')).toBeVisible();
   await expect(page.getByText('Advisory only.').first()).toBeVisible();
@@ -66,7 +66,7 @@ test('save offline lists the trip under Saved', async ({ page }) => {
   test.skip(isRealBackend(), 'needs an analysable example polyline');
   await page.goto(`/briefing#${tripHash()}`);
   await expect(page.getByText('Looks good')).toBeVisible();
-  await page.getByRole('button', { name: /Save offline \(/ }).click();
+  await page.getByRole('button', { name: /^Save offline/ }).click();
   await expect(page.getByText(/^Saved on this device/)).toBeVisible({ timeout: 30_000 });
   await page.goto('/saved');
   await expect(page.getByRole('heading', { name: 'My trip' })).toBeVisible();

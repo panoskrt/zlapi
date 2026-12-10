@@ -42,7 +42,7 @@ describe('/briefing', () => {
     expect(screen.getByText('Good conditions expected.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Print A4' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: /^Save offline \(/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /^Save offline/ })).toBeEnabled();
 
     const stages = screen.getAllByRole('article');
     expect(stages).toHaveLength(4);
@@ -102,7 +102,7 @@ describe('/briefing', () => {
   it('saves the briefing and rescue context on the device', async () => {
     const { user } = renderRoute(`/briefing${hash}`);
     await ready();
-    await user.click(screen.getByRole('button', { name: /^Save offline \(/ }));
+    await user.click(screen.getByRole('button', { name: /^Save offline/ }));
     expect(await screen.findByText(/^Saved on this device/)).toBeInTheDocument();
     const trips = await listTrips();
     expect(trips).toHaveLength(1);

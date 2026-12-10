@@ -21,10 +21,13 @@ public static class ZlapiMetrics
 
 public static class SecurityHeaders
 {
-    /// <summary>Same-origin CSP for the SPA (D-07); MapLibre needs blob: workers and inline styles.</summary>
+    /// <summary>OpenStreetMap raster tiles, the basemap when no local archive is served (the browser fetches them).</summary>
+    public const string OsmTileOrigin = "https://tile.openstreetmap.org";
+
+    /// <summary>Same-origin CSP for the SPA (D-07) plus the OSM tile server; MapLibre needs blob: workers and inline styles.</summary>
     public const string ContentSecurityPolicy =
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
-        "font-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; " +
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: " + OsmTileOrigin + "; " +
+        "font-src 'self'; connect-src 'self' " + OsmTileOrigin + "; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; " +
         "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
     /// <summary>CSP, HSTS (outside Development), nosniff and Referrer-Policy on every response.</summary>
@@ -35,7 +38,9 @@ public static class SecurityHeaders
             {
                 var h = ctx.Response.Headers;
                 h.XContentTypeOptions = "nosniff";
-                h["Referrer-Policy"] = "no-referrer";
+                // The OSM tile servers refuse browser requests without a Referer; cross-origin requests carry
+                // only the origin (never the path or the #fragment that holds the route).
+                h["Referrer-Policy"] = "strict-origin-when-cross-origin";
                 h["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()";
                 var devTools = env.IsDevelopment() && (ctx.Request.Path.StartsWithSegments("/scalar") || ctx.Request.Path.StartsWithSegments("/openapi"));
                 if (!devTools)

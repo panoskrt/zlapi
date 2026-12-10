@@ -29,7 +29,7 @@ Then open http://localhost:8080.
   - the openrouteservice key, which only the two-waypoint mode on `/plan` needs;
   - an OpenTelemetry endpoint.
 - **Health:** `GET /health/ready` reports readiness once the reference data has loaded. The container health check uses it.
-- **Basemap:** map tiles are not part of the image (size budget, human gate H6). Compose mounts `frontend/public/tiles`, so the map appears once `make tiles` has written `greece.pmtiles`. Until then the map shows its fallback, and everything else works.
+- **Basemap:** the map shows OpenStreetMap tiles loaded by the browser from `tile.openstreetmap.org` (online only; nothing is downloaded at build time). If `make tiles` has written `frontend/public/tiles/greece.pmtiles` and it is served (Compose mounts that folder), the app uses that local vector basemap instead, and offline trips also save its map tiles.
 
 ## Requirements
 

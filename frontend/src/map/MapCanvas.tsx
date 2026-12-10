@@ -430,11 +430,6 @@ export function MapCanvas(props: MapCanvasProps) {
     >
       {/* MapLibre forces position:relative on its container, so size it explicitly. */}
       <div ref={container} className="h-full w-full" role="region" aria-label={props.label} />
-      {basemap === false ? (
-        <p className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-pill bg-surface/90 px-3 py-1 text-[11px] font-medium text-muted shadow-sm">
-          {t('map.noBasemap')}
-        </p>
-      ) : null}
       {props.children}
       <div className="absolute right-2 top-2 z-10 flex flex-col overflow-hidden rounded-button border border-line bg-surface/95 shadow-sm">
         <MapButton icon="plus" label={t('map.zoomIn')} onClick={() => mapRef.current?.zoomIn()} />
@@ -454,8 +449,8 @@ export function MapCanvas(props: MapCanvasProps) {
           className="underline-offset-2 hover:underline"
         >
           © OpenStreetMap contributors
-        </a>{' '}
-        · Protomaps
+        </a>
+        {basemap ? ' · Protomaps' : null}
       </p>
     </div>
   );

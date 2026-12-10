@@ -4,6 +4,9 @@ import type { Language } from '../lib/i18n';
 export const BASEMAP_PATH = '/tiles/greece.pmtiles';
 const GLYPHS = '/tiles/fonts/{fontstack}/{range}.pbf';
 const ATTRIBUTION = '© OpenStreetMap contributors · Protomaps';
+/** Online fallback when the local archive is not served: the OpenStreetMap standard raster tiles. */
+export const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const OSM_ATTRIBUTION = '© OpenStreetMap contributors';
 
 /** Light topographic palette derived from PLAN §8 (limestone, deep green, steepness ochres). */
 const C = {
@@ -39,13 +42,28 @@ function name(lang: Language): ExpressionSpecification {
   ];
 }
 
-/** Basemap available: Protomaps vector tiles + local glyphs. Otherwise a plain, fully interactive canvas. */
+/**
+ * Local basemap served (`make tiles`): Protomaps vector tiles + local glyphs, saved with offline trips.
+ * Otherwise: OpenStreetMap raster tiles straight from tile.openstreetmap.org (online only; the OSM tile
+ * usage policy forbids bulk prefetching, so offline trips are saved without map tiles).
+ */
 export function buildStyle(lang: Language, hasBasemap: boolean): StyleSpecification {
   if (!hasBasemap) {
     return {
       version: 8,
-      sources: {},
-      layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#E7EBE3' } }],
+      sources: {
+        osm: {
+          type: 'raster',
+          tiles: [OSM_TILES],
+          tileSize: 256,
+          maxzoom: 19,
+          attribution: OSM_ATTRIBUTION,
+        },
+      },
+      layers: [
+        { id: 'background', type: 'background', paint: { 'background-color': '#E7EBE3' } },
+        { id: 'osm', type: 'raster', source: 'osm' },
+      ],
     };
   }
   const src = 'protomaps';

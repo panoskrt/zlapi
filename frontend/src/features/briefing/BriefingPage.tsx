@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Schemas } from '../../api/client';
@@ -16,6 +16,7 @@ import { decodeToLonLat } from '../../lib/geo/polyline';
 import { bounds, measureLine, segmentLines } from '../../lib/geo/route';
 import { estimateTileBytes, paddedBBox, saveTileArea } from '../../lib/offline/tiles';
 import { MapCanvas } from '../../map/MapCanvas';
+import { hasBasemap } from '../../map/style';
 import { useTrip, useTripHashSync } from '../../state/trip';
 import { Icon, type IconName } from '../../ui/Icon';
 import {
@@ -388,6 +389,15 @@ export function BriefingPage() {
     return b ? paddedBBox(b) : null;
   }, [briefing.data]);
   const tiles = bbox ? estimateTileBytes(bbox) : { tiles: 0, bytes: 0 };
+  // Map tiles are saved only from the local basemap; the online OSM tiles may not be prefetched.
+  const [basemap, setBasemap] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void hasBasemap().then((ok) => alive && setBasemap(ok));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   if (!trip.polyline) {
     return (
@@ -427,7 +437,7 @@ export function BriefingPage() {
     } catch {
       // best effort
     }
-    const tileBytes = bbox ? await saveTileArea(bbox) : null;
+    const tileBytes = basemap && bbox ? await saveTileArea(bbox) : null;
     const now = new Date().toISOString();
     save.mutate(
       {
@@ -490,7 +500,9 @@ export function BriefingPage() {
             busy={save.isPending}
             disabled={!briefing.data}
           >
-            {t('briefing.saveOffline', { size: formatBytes(tiles.bytes, lang) })}
+            {basemap
+              ? t('briefing.saveOffline', { size: formatBytes(tiles.bytes, lang) })
+              : t('briefing.saveOfflineNoTiles')}
           </Button>
         </div>
       </div>

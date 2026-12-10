@@ -175,8 +175,7 @@
     "zoomOut": "Zoom out",
     "locate": "Show my location",
     "toggle3d": "Tilt the map",
-    "noWebGL": "The map needs WebGL, which is not available in this browser. All route information is still shown in the panels.",
-    "noBasemap": "Basemap not installed (make tiles) — overlays still work"
+    "noWebGL": "The map needs WebGL, which is not available in this browser. All route information is still shown in the panels."
   },
   "steepness": {
     "band": {
@@ -279,8 +278,9 @@
     "copied": "Link copied",
     "print": "Print A4",
     "saveOffline": "Save offline ({{size}})",
+    "saveOfflineNoTiles": "Save offline",
     "saved": "Saved on this device with {{size}} of map tiles. It will open offline from Saved and Help.",
-    "savedNoTiles": "Saved on this device (without map tiles: the basemap is not installed).",
+    "savedNoTiles": "Saved on this device without map tiles: the online OpenStreetMap map cannot be stored for offline use.",
     "controlsNote": "Changing the date or start time updates the forecast window, the schedule and the link.",
     "loading": "Building your briefing…",
     "details": "Details",

@@ -28,9 +28,11 @@ public sealed partial class HardeningTests : IDisposable
         using var res = await c.GetAsync(U(path), Ct);
 
         res.Headers.GetValues("X-Content-Type-Options").Single().ShouldBe("nosniff");
-        res.Headers.GetValues("Referrer-Policy").Single().ShouldBe("no-referrer");
+        res.Headers.GetValues("Referrer-Policy").Single().ShouldBe("strict-origin-when-cross-origin");
         res.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("default-src 'self'");
         res.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("frame-ancestors 'none'");
+        res.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("img-src 'self' data: blob: https://tile.openstreetmap.org;");
+        res.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("connect-src 'self' https://tile.openstreetmap.org;");
         res.Headers.GetValues("Strict-Transport-Security").Single().ShouldStartWith("max-age=");
     }
 
