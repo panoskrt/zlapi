@@ -206,8 +206,8 @@ public sealed class SummitsEndpointTests : IDisposable
     [Fact]
     public async Task Window_ForecastTimeout_Returns503()
     {
-        _stubs.Stall(UpstreamStubs.ForecastPath, TimeSpan.FromSeconds(5));
-        _stubs.Stall(UpstreamStubs.MetNorwayPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.ForecastPath, UpstreamStubs.LongerThanAnyTimeout);
+        _stubs.Stall(UpstreamStubs.MetNorwayPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

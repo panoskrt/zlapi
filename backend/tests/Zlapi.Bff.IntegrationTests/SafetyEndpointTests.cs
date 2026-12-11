@@ -53,7 +53,7 @@ public sealed class FireEndpointTests : IDisposable
     [Fact]
     public async Task UpstreamTimeout_DegradesTo200Unavailable()
     {
-        _stubs.Stall(UpstreamStubs.EffisPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.EffisPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -170,7 +170,7 @@ public sealed class WildlifeEndpointTests : IDisposable
     [Fact]
     public async Task GbifTimeout_NoSpecies_Still200()
     {
-        _stubs.Stall(UpstreamStubs.GbifCountPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.GbifCountPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -289,7 +289,7 @@ public sealed class RescueEndpointTests : IDisposable
     [Fact]
     public async Task ElevationTimeout_AltNull_Still200()
     {
-        _stubs.Stall(UpstreamStubs.ElevationPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

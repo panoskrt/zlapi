@@ -73,12 +73,12 @@ public sealed class UpstreamStubs : IDisposable
         ["Upstreams:Effis:BaseUrl"] = $"{BaseUrl}/",
         ["Upstreams:Gbif:BaseUrl"] = $"{BaseUrl}/gbif/",
         ["Upstreams:MetNorway:BaseUrl"] = $"{BaseUrl}/metno/",
-        ["Upstreams:OpenMeteo:TimeoutSeconds"] = "1",
-        ["Upstreams:OpenMeteoArchive:TimeoutSeconds"] = "1",
-        ["Upstreams:OpenRouteService:TimeoutSeconds"] = "1",
-        ["Upstreams:Effis:TimeoutSeconds"] = "1",
-        ["Upstreams:Gbif:TimeoutSeconds"] = "1",
-        ["Upstreams:MetNorway:TimeoutSeconds"] = "1",
+        ["Upstreams:OpenMeteo:TimeoutSeconds"] = TestTimeout,
+        ["Upstreams:OpenMeteoArchive:TimeoutSeconds"] = TestTimeout,
+        ["Upstreams:OpenRouteService:TimeoutSeconds"] = TestTimeout,
+        ["Upstreams:Effis:TimeoutSeconds"] = TestTimeout,
+        ["Upstreams:Gbif:TimeoutSeconds"] = TestTimeout,
+        ["Upstreams:MetNorway:TimeoutSeconds"] = TestTimeout,
     };
 
     public void Fail(string path, int status = 503) =>
@@ -86,6 +86,17 @@ public sealed class UpstreamStubs : IDisposable
 
     public void Respond(string path, int status, string json) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status).WithHeader("Content-Type", "application/json").WithBody(json));
+
+    /// <summary>
+    /// Per-attempt upstream timeout in tests. Generous so a slow CI runner never times out a stub that answers at once
+    /// (each request may take up to 3 attempts, i.e. 9 s, before it gives up).
+    /// </summary>
+    public const int TestTimeoutSeconds = 3;
+
+    private const string TestTimeout = "3"; // = TestTimeoutSeconds, as configuration text
+
+    /// <summary>A stall longer than any request can wait (3 attempts × <see cref="TestTimeoutSeconds"/>).</summary>
+    public static readonly TimeSpan LongerThanAnyTimeout = TimeSpan.FromSeconds(15);
 
     public void Stall(string path, TimeSpan delay) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(200).WithBody("{}").WithDelay(delay));

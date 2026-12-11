@@ -132,7 +132,7 @@ public sealed class BriefingEndpointTests : IDisposable
     [Fact]
     public async Task RouteTimeout_FailsWholeRequest()
     {
-        _stubs.Stall(UpstreamStubs.ElevationPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

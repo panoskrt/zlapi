@@ -158,7 +158,7 @@ public sealed class RoutesEndpointTests : IDisposable
     [Fact]
     public async Task ElevationUpstreamTimeout_Returns503()
     {
-        _stubs.Stall(UpstreamStubs.ElevationPath, TimeSpan.FromSeconds(5));
+        _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
