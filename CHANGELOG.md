@@ -14,6 +14,10 @@
 - The hand-drawn ranges, altitude bands, active months and base likelihoods from `data/species.json` and its schema. The file now only names the species and holds their risk, advice, protection and GBIF key.
 - The separate kri-kri entry: GBIF has no key of its own for it, so it is listed with the wild goat as «Αίγαγρος (κρι-κρι)» (key 4262706). 12 species remain.
 
+### Fixed
+
+- Random CI failures in the backend integration tests: on slow runners, stand-in services that answer at once sometimes exceeded the 1 s test timeout (elevation, EFFIS), so unrelated tests failed. Tests now allow 3 s per attempt, and the timeout tests stall for 15 s, longer than any request can wait, so they still check the timeout handling. The integration tests take about 85 s locally instead of about 35 s.
+
 ## 2026-12-10
 
 ### Added
