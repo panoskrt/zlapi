@@ -240,7 +240,7 @@ sequenceDiagram
     and
         B->>F: fire danger at the high point
     and
-        B->>W: rank cells every 1 km (no GBIF), then full presence for the worst 3
+        B->>W: GBIF presence for cells every 1 km (one cached request each), keep the worst 3
     and
         B->>X: rescue context at the high point (in-process)
     end
@@ -304,7 +304,7 @@ Rate limits are a fixed window per client IP: **analyze** and **briefing** 10/mi
 | --- | --- |
 | `forecast.stale` | The forecast is older than `StaleAfterHours`; the score is shown greyed out |
 | `fire.unavailable` | No fire-danger value (EFFIS failed or has no data) |
-| `gbif.unavailable` | GBIF counts failed; presence uses reference data only |
+| `gbif.unavailable` | GBIF counts failed; no species are listed because presence comes only from GBIF |
 | `factor.unknown.<factor>` | A scoring factor had no data and was not scored |
 | `climatology.unavailable` | Beyond the horizon and the Open-Meteo archive could not be read |
 | `rescue.altitude_unknown` | Position altitude unknown; times assume flat terrain |
@@ -326,7 +326,7 @@ Rate limits are a fixed window per client IP: **analyze** and **briefing** 10/mi
 | **MET Norway Locationforecast 2.0** | Reduced-detail summit forecast when Open-Meteo fails | BFF (runtime, fallback only) | none (identifying User-Agent required) | CC BY 4.0 / NLOD |
 | **openrouteservice** (HeiGIT) | Foot-hiking route between two points | BFF (runtime) | API key (`Authorization` header) | CC BY 4.0; routing data © OSM |
 | **EFFIS / Copernicus EMS** (WMS) | Fire danger class / FWI | BFF (runtime) | none | CC BY 4.0 |
-| **GBIF** | Species name → taxon key; occurrence counts per cell | DataGen (taxon keys), BFF (counts) | none | CC BY 4.0 (per dataset) |
+| **GBIF** | Species name → taxon key; live occurrence counts around each cell, which decide presence | DataGen (taxon keys), BFF (counts) | none | CC BY 4.0 (per dataset) |
 | **OpenStreetMap via Overpass API** | Summits, refuges, springs, helipads, road access, regions, hiking relations | DataGen only | none | ODbL 1.0 |
 | **Protomaps daily build** | Vector basemap extracted for Greece | `scripts/tiles.sh` only | none | ODbL (OSM data) |
 | **protomaps/basemaps-assets** | Noto Sans glyph ranges (Latin, Greek, Cyrillic) | `scripts/tiles.sh` only | none | SIL OFL 1.1 |
@@ -393,10 +393,11 @@ Free-tier limits are 600/min, 5,000/h, 10,000/day and 300,000/month, non-commerc
 
 ### 5.5 GBIF
 
-- **Runtime call:** `GET {Upstreams:Gbif:BaseUrl}occurrence/search?taxonKey=<k>&geometry=<WKT polygon of the 5 km cell>&year=2000,*&limit=0`, reading `count`.
-- **When it's called:** only for species whose presence score is above zero in that cell. Calls run in parallel per cell.
-- **Cache and limits:** 7 days per `cell:size:taxon`. 8 s timeout. No budget.
-- **Taxon keys:** DataGen resolves them with `GET https://api.gbif.org/v1/species/match?name=<scientific name>` and stores them in `data/species.json`; they are never typed from memory. Kri-kri resolves to the wild-goat key (a GBIF synonym).
+- **Runtime call:** `GET {Upstreams:Gbif:BaseUrl}occurrence/search?taxonKey=<k1>&taxonKey=<k2>…&geometry=<WKT polygon of the cell and its 8 neighbours>&year=2000,*&limit=0&facet=taxonKey&facetLimit=1000`. The `TAXON_KEY` facet gives the record count for each listed taxon (a species key also counts its subspecies).
+- **What it decides:** whether a species is listed at all and how likely it is (PLAN §11.7). `species.json` only supplies names, risk and advice; there are no stored ranges, altitude bands or seasons.
+- **When it's called:** once per cell for `/api/wildlife/species`, and once per sampled cell of a briefing route.
+- **Cache and limits:** 7 days per `gbif:area:cell:size`. 8 s timeout. No budget.
+- **Taxon keys:** DataGen resolves them with `GET https://api.gbif.org/v1/species/match?name=<scientific name>` and stores them in `data/species.json`; they are never typed from memory. Kri-kri has no key of its own in the GBIF backbone, so it is listed together with the wild goat as one species (`Capra hircus aegagrus`, key 4262706). Each species needs a unique key (checked by `make data-validate` and the data tests).
 - **Privacy:** the query geometry is always the generalised cell, never the user's point (D-10).
 
 ### 5.6 OpenStreetMap (Overpass)
@@ -448,7 +449,7 @@ Every upstream `HttpClient` gets the same handler chain, outermost first:
 | Open-Meteo forecast | — | fresh last-good copy, else MET Norway (`forecast.reduced_detail`), else stale copy, else 503 | — | — | — | window `unavailable`, verdict `unknown` unless fire is extreme |
 | openrouteservice | 503 (two-point mode only) | — | — | — | — | — (briefing takes a polyline) |
 | EFFIS | — | factor `unknown` + warning | 200 `unavailable` | — | — | fire `degraded` |
-| GBIF | — | — | — | counts `null` + warning | — | wildlife `degraded` |
+| GBIF | — | — | — | no species + warning | — | wildlife `degraded` |
 | Budget exhausted | 503 `quota_exhausted` | as above | as above | as above | as above | as above |
 
 Unhandled upstream exceptions that escape a service (`HttpRequestException`, Polly timeouts) are mapped centrally to 503 ProblemDetails by `UpstreamExceptionHandler`.
@@ -465,7 +466,7 @@ Unhandled upstream exceptions that escape a service (`HttpRequestException`, Pol
 | Forecast | BFF HybridCache | `fc:{lat4}:{lon4}:{alt}` | `Cache:ForecastMinutes` (60 min) |
 | Last good forecast | BFF memory (`LastGoodForecasts`) | same key | 24 h, used only when the upstream fails |
 | Fire danger | BFF HybridCache | `fire:{lat2}:{lon2}:{date}` | `Cache:FireMinutes` (180 min) |
-| GBIF counts | BFF HybridCache | `gbif:{cell}:{size}:{taxon}` | `Cache:WildlifeDays` (7 days) |
+| GBIF counts | BFF HybridCache | `gbif:area:{cell}:{size}` (all taxa) | `Cache:WildlifeDays` (7 days) |
 | API responses | Browser, TanStack Query, persisted to IndexedDB | query key | in memory 1 day; persisted 1 day (`buster: v2`); per query: route 24 h, summits 1 h, window 15 min, wildlife 1 h, rescue 10 min, briefing 15 min |
 | Current trip | Browser localStorage + URL fragment | `zlapi.trip` | until changed; past dates roll forward to today |
 | Saved trips | Browser IndexedDB (Dexie) | trip id | until deleted; export/import as JSON |
@@ -516,7 +517,7 @@ flowchart LR
 | `springs.geojson` | 5,274 |
 | `helipads.geojson` | 386 |
 | `roadheads.geojson` | 19,851 |
-| `species.json` | 13 species |
+| `species.json` | 12 species (names, risk, advice, GBIF key; no ranges) |
 | `herd-zones.geojson` | 9 zones (each ≥ one 5 × 5 km cell) |
 | `fixtures/gpx` | 10 reference routes |
 
@@ -553,7 +554,7 @@ Configuration comes **only** from `appsettings*.json` and environment variables 
 - **No accounts and no personal data.** No cookies beyond what's strictly necessary, and no analytics. The upstream `User-Agent` identifies the app, not the user.
 - **Protected species (D-10):**
   - Wildlife and herd responses are keyed by ≥ 5 km EPSG:2100 grid cells, and the input point is never echoed.
-  - GBIF is queried with the cell polygon.
+  - GBIF is queried with the 3 × 3-cell polygon around the cell, never the point.
   - The UI enforces a zoom floor so a cell is never drawn smaller than about 40 px.
   - Tests cover this: a 10,000-point property test in the domain, and an endpoint test that checks the response doesn't contain the input coordinates.
 - **Logging.** Request URLs carry coordinates, so framework request logs and HttpClient logs are kept below Information level. A log-sink test asserts that no Greek coordinate with more than two decimals is ever logged.

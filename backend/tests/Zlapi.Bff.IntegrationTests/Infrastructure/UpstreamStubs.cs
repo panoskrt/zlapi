@@ -50,8 +50,14 @@ public sealed class UpstreamStubs : IDisposable
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("metno-locationforecast.json"))));
         Server.Given(Request.Create().WithPath(GbifCountPath).UsingGet())
             .AtPriority(10)
-            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody("""{"offset":0,"limit":0,"endOfRecords":true,"count":9,"results":[],"facets":[]}"""));
+            .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(GbifFacets));
     }
+
+    /// <summary>GBIF answer for the test species: bear 9 records, chamois 20, viper none. Ancestors (1 = Animalia) are ignored.</summary>
+    public const string GbifFacets = """
+        {"offset":0,"limit":0,"endOfRecords":true,"count":29,"results":[],
+         "facets":[{"field":"TAXON_KEY","counts":[{"name":"1","count":29},{"name":"2441118","count":20},{"name":"2433433","count":9}]}]}
+        """;
 
     public WireMockServer Server { get; }
 

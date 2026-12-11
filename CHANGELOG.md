@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11
+
+### Changed
+
+- Wildlife presence now comes live from GBIF. For each 5 km cell, one GBIF request counts the records since 2000 of every listed species in the cell and its 8 neighbours (about 15 × 15 km). No records means the species is not listed; otherwise likelihood is `min(1, 0.15 + 0.25 · log10(records))`. Month and altitude no longer change presence. Each species card shows "N GBIF records within about 7 km since 2000".
+- If GBIF is unavailable, no species are listed and the page says presence is unknown (`gbif.unavailable`), instead of falling back to stored estimates.
+- Briefings rank every sampled route cell by live GBIF presence (one cached request per cell) instead of the stored model.
+- API: `SpeciesPresence.gbifRecordsInCell` (nullable) is replaced by `gbifRecordsNearby` (integer).
+
+### Removed
+
+- The hand-drawn ranges, altitude bands, active months and base likelihoods from `data/species.json` and its schema. The file now only names the species and holds their risk, advice, protection and GBIF key.
+- The separate kri-kri entry: GBIF has no key of its own for it, so it is listed with the wild goat as «Αίγαγρος (κρι-κρι)» (key 4262706). 12 species remain.
+
 ## 2026-12-10
 
 ### Added

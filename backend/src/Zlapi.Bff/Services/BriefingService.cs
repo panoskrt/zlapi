@@ -196,11 +196,11 @@ public sealed class BriefingService(
             }
         }
 
-        // Rank without GBIF (no upstream calls), then fetch full results only for the worst three.
+        // Presence is live GBIF data (one cached request per cell); rank every sampled cell and keep the worst three.
+        var perCell = await Task.WhenAll(cells.Select(c => wildlife.SpeciesForCellAsync(c.Cell, ct))).ConfigureAwait(false);
         var candidates = new List<CellCandidate>();
-        foreach (var (cell, order, alt) in cells)
+        foreach (var ((cell, order, _), quick) in cells.Zip(perCell))
         {
-            var quick = await wildlife.SpeciesForCellAsync(cell, (int)Math.Round(alt), month, withGbif: false, ct).ConfigureAwait(false);
             var herd = data.HerdZoneAt(cell.Center);
             candidates.Add(new CellCandidate(
                 cell.Id,
@@ -211,7 +211,7 @@ public sealed class BriefingService(
         }
 
         var worst = BriefingRules.WorstCells(candidates).Select(c => cells.Single(x => x.Cell.Id == c.CellId)).ToList();
-        var species = await Task.WhenAll(worst.Select(w => wildlife.SpeciesForCellAsync(w.Cell, (int)Math.Round(w.Alt), month, withGbif: true, ct))).ConfigureAwait(false);
+        var species = worst.Select(w => perCell[cells.FindIndex(c => c.Cell.Id == w.Cell.Id)]).ToArray();
         var herds = worst.Select(w => wildlife.HerdForCell(w.Cell, month)).ToList();
         return new WildlifeSection(species, herds);
     }

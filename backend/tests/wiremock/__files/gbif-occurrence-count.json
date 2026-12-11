@@ -1,1 +1,90 @@
-{"offset":0,"limit":0,"endOfRecords":true,"count":0,"results":[],"facets":[]}
+{
+  "offset": 0,
+  "limit": 0,
+  "endOfRecords": false,
+  "count": 121,
+  "results": [],
+  "facets": [
+    {
+      "field": "TAXON_KEY",
+      "counts": [
+        {
+          "name": "1",
+          "count": 121
+        },
+        {
+          "name": "44",
+          "count": 121
+        },
+        {
+          "name": "359",
+          "count": 69
+        },
+        {
+          "name": "5220169",
+          "count": 65
+        },
+        {
+          "name": "5220170",
+          "count": 65
+        },
+        {
+          "name": "5706429",
+          "count": 65
+        },
+        {
+          "name": "731",
+          "count": 65
+        },
+        {
+          "name": "9614",
+          "count": 65
+        },
+        {
+          "name": "212",
+          "count": 52
+        },
+        {
+          "name": "2877",
+          "count": 52
+        },
+        {
+          "name": "7191147",
+          "count": 52
+        },
+        {
+          "name": "2480382",
+          "count": 49
+        },
+        {
+          "name": "2480389",
+          "count": 49
+        },
+        {
+          "name": "5219234",
+          "count": 4
+        },
+        {
+          "name": "5219243",
+          "count": 4
+        },
+        {
+          "name": "732",
+          "count": 4
+        },
+        {
+          "name": "9701",
+          "count": 4
+        },
+        {
+          "name": "2480498",
+          "count": 3
+        },
+        {
+          "name": "2480506",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

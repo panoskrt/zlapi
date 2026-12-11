@@ -7,35 +7,24 @@ namespace Zlapi.Domain.Tests;
 
 public sealed class WildlifePresenceTests
 {
-    private static readonly SpeciesModel Bear = new("ursus-arctos", 600, 2200, new HashSet<int> { 4, 5, 6, 7, 8, 9, 10 }, 0.5, "high_if_close");
-
-    [Fact]
-    public void Score_InsideEverything_IsBase() => WildlifePresence.Score(Bear, true, 1500, 6, null).ShouldBe(0.5);
-
-    [Fact]
-    public void Score_OutsideRegion_IsZero_EvenWithGbifRecords() => WildlifePresence.Score(Bear, false, 1500, 6, 50).ShouldBe(0);
-
-    [Fact]
-    public void Score_OffSeason_IsTimes0_3() => WildlifePresence.Score(Bear, true, 1500, 1, null).ShouldBe(0.15);
+    [Theory]
+    [InlineData(0, 0.0)]
+    [InlineData(-3, 0.0)]
+    [InlineData(1, 0.15)]
+    [InlineData(9, 0.389)] // 0.15 + 0.25·log10(9)
+    [InlineData(10, 0.4)]
+    [InlineData(100, 0.65)]
+    [InlineData(200, 0.725)]
+    [InlineData(1_000_000, 1.0)]
+    public void Score_ComesOnlyFromGbifRecordsNearby(int records, double expected) => WildlifePresence.Score(records).ShouldBe(expected, 1e-9);
 
     [Theory]
-    [InlineData(1500, 1.0)]
-    [InlineData(2200, 1.0)]
-    [InlineData(2350, 0.5)]
-    [InlineData(2500, 0.0)]
-    [InlineData(450, 0.5)]
-    [InlineData(200, 0.0)]
-    public void AltitudeDecay_LinearWithin300M(double alt, double expected) => WildlifePresence.AltFactor(Bear, alt).ShouldBe(expected, 1e-9);
-
-    [Fact]
-    public void AltitudeUnknown_IsNeutral() => WildlifePresence.AltFactor(Bear, null).ShouldBe(1);
-
-    [Fact]
-    public void GbifBoost_AddsTenthOfLog10_CappedAt1()
-    {
-        WildlifePresence.Score(Bear, true, 1500, 6, 9).ShouldBe(0.6, 1e-9);
-        WildlifePresence.Score(Bear with { BaseLikelihood = 0.95 }, true, 1500, 6, 999).ShouldBe(1);
-    }
+    [InlineData(0, PresenceClass.Unlikely)]
+    [InlineData(1, PresenceClass.Possible)]
+    [InlineData(9, PresenceClass.Possible)]
+    [InlineData(10, PresenceClass.Likely)]
+    [InlineData(158, PresenceClass.VeryLikely)]
+    public void Records_MapToClasses(int records, PresenceClass expected) => WildlifePresence.Classify(WildlifePresence.Score(records)).ShouldBe(expected);
 
     [Theory]
     [InlineData(0.149, PresenceClass.Unlikely)]

@@ -38,6 +38,23 @@ public static class SensitiveGrid
         return new GridCell($"E{cellX}N{cellY}", sizeKm, cellX, cellY, ring);
     }
 
+    /// <summary>The cell and its eight neighbours as one closed WGS84 ring (3 × 3 cells), for area queries.</summary>
+    public static IReadOnlyList<GeoPoint> Neighbourhood(GridCell cell)
+    {
+        ArgumentNullException.ThrowIfNull(cell);
+        var size = cell.SizeKm * 1000.0;
+        GridPoint[] corners =
+        [
+            new((cell.CellX - 1) * size, (cell.CellY - 1) * size),
+            new((cell.CellX + 2) * size, (cell.CellY - 1) * size),
+            new((cell.CellX + 2) * size, (cell.CellY + 2) * size),
+            new((cell.CellX - 1) * size, (cell.CellY + 2) * size),
+        ];
+        var ring = corners.Select(Projections.ToGeo).Select(Round).ToList();
+        ring.Add(ring[0]);
+        return ring;
+    }
+
     /// <summary>Parses a cell id like <c>E76N887</c>.</summary>
     public static bool TryParseId(string id, int sizeKm, out GridCell? cell)
     {

@@ -478,7 +478,7 @@ export interface components {
             guidance: components["schemas"]["LocalizedText"][];
             protection: string[];
             /** Format: int32 */
-            gbifRecordsInCell: null | number;
+            gbifRecordsNearby: number;
         };
         /** @enum {unknown} */
         SpeciesRisk: "low" | "moderate" | "high" | "high_if_close" | "rockfall";

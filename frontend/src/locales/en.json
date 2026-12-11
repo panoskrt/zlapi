@@ -124,7 +124,7 @@
       "unavailable": "Fire danger data is currently unavailable."
     },
     "gbif": {
-      "unavailable": "Wildlife occurrence records (GBIF) are currently unavailable; presence uses reference data only."
+      "unavailable": "Wildlife records (GBIF) are currently unavailable, so no species can be listed. Try again later."
     },
     "rescue": {
       "altitude_unknown": "Your altitude is unknown; times assume flat terrain."
@@ -384,9 +384,10 @@
     "species": {
       "title": "Wildlife you may meet",
       "presence": "Presence",
-      "records_one": "{{n}} record in this cell since 2000 (GBIF)",
-      "records_other": "{{n}} records in this cell since 2000 (GBIF)",
-      "none": "No species of note are expected here this month."
+      "records_one": "{{n}} GBIF record within about 7 km since 2000",
+      "records_other": "{{n}} GBIF records within about 7 km since 2000",
+      "none": "GBIF has no records of the listed species within about 7 km since 2000.",
+      "unavailable": "Wildlife records could not be loaded from GBIF, so presence is unknown. Stay alert as usual."
     },
     "generalization": "Protected-species information is shown for {{km}} km grid cells, never exact locations, so it cannot be used to find animals.",
     "mapRegion": "Map of the generalized cell",
@@ -517,7 +518,7 @@
     },
     "wildlife": {
       "title": "Wildlife and herds",
-      "body": "Presence combines coarse ranges, altitude bands, season and GBIF record counts. Locations are only ever shown as 5 km cells."
+      "body": "Which animals are listed, and how likely you are to meet them, comes live from GBIF: records since 2000 within about 7 km. Risk and advice are our own. Locations are only ever shown as 5 km cells."
     },
     "rescue": {
       "title": "Rescue context",

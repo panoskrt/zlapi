@@ -90,14 +90,12 @@ function SpeciesCard({ s }: { s: Schemas['SpeciesPresence'] }) {
             {p}
           </span>
         ))}
-        {s.gbifRecordsInCell !== null ? (
-          <span className="ml-auto text-[11px] text-muted">
-            {t('safety.species.records', {
-              count: s.gbifRecordsInCell,
-              n: formatNumber(s.gbifRecordsInCell, lang),
-            })}
-          </span>
-        ) : null}
+        <span className="ml-auto text-[11px] text-muted">
+          {t('safety.species.records', {
+            count: s.gbifRecordsNearby,
+            n: formatNumber(s.gbifRecordsNearby, lang),
+          })}
+        </span>
       </div>
     </Card>
   );
@@ -300,7 +298,9 @@ export function SafetyPage() {
                 <ErrorState error={wildlife.error} onRetry={() => void wildlife.refetch()} />
               ) : wildlife.data.species.length === 0 ? (
                 <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-muted">
-                  {t('safety.species.none')}
+                  {wildlife.data.meta.warnings.includes('gbif.unavailable')
+                    ? t('safety.species.unavailable')
+                    : t('safety.species.none')}
                 </p>
               ) : (
                 wildlife.data.species.map((s) => <SpeciesCard key={s.id} s={s} />)

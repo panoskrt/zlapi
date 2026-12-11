@@ -113,22 +113,15 @@ public static class ReferenceDataLoader
         using var doc = Parse(path);
         var root = doc.RootElement;
         var list = root.GetProperty("species").EnumerateArray().Select(s =>
-        {
-            var band = s.GetProperty("altBandM").EnumerateArray().Select(e => e.GetInt32()).ToArray();
-            return new Species(
+            new Species(
                 Str(s, "id"),
                 Str(s, "scientificName"),
                 TextOf(s.GetProperty("names")),
-                s.TryGetProperty("gbifTaxonKey", out var k) && k.ValueKind == JsonValueKind.Number ? k.GetInt64() : null,
-                GeometryOf(s.GetProperty("regions")),
-                band[0],
-                band[1],
-                s.GetProperty("months").EnumerateArray().Select(e => e.GetInt32()).ToHashSet(),
-                s.GetProperty("baseLikelihood").GetDouble(),
+                s.GetProperty("gbifTaxonKey").GetInt64(),
                 Str(s, "risk"),
                 s.GetProperty("guidance").EnumerateArray().Select(TextOf).ToList(),
-                s.GetProperty("protection").EnumerateArray().Select(e => e.GetString() ?? "").ToList());
-        }).ToList();
+                s.GetProperty("protection").EnumerateArray().Select(e => e.GetString() ?? "").ToList()))
+            .ToList();
         return (list, root.TryGetProperty("provisional", out var p) && p.ValueKind == JsonValueKind.True);
     }
 

@@ -75,7 +75,11 @@ public sealed class DataFileTests
             }
         }
 
-        ids.Count.ShouldBeGreaterThanOrEqualTo(13);
+        ids.Count.ShouldBeGreaterThanOrEqualTo(12);
+
+        // Presence is counted live per GBIF key, so each species needs its own.
+        var keys = doc.RootElement.GetProperty("species").EnumerateArray().Select(s => s.GetProperty("gbifTaxonKey").GetInt64()).ToList();
+        keys.Distinct().Count().ShouldBe(keys.Count);
     }
 
     [Fact]

@@ -36,44 +36,16 @@ public static class RiskCodes
     };
 }
 
-/// <summary>Species parameters from <c>species.json</c> needed for the presence model (§11.7).</summary>
-public sealed record SpeciesModel(string Id, double MinAltM, double MaxAltM, IReadOnlySet<int> Months, double BaseLikelihood, string Risk);
-
 public sealed record PresenceResult(string SpeciesId, double Score, PresenceClass Class, string Risk);
 
 public static class WildlifePresence
 {
-    public const double AltitudeDecayM = 300;
-    public const double OffSeasonFactor = 0.3;
-
     /// <summary>
-    /// p = base × inRegion × altFactor × monthFactor, then the GBIF boost p + 0.1·log10(1 + records), capped at 1.
-    /// A null altitude means "unknown" and gives altFactor 1.
+    /// Presence comes only from live GBIF records near the cell (§11.7): no records → 0 (unlikely, omitted),
+    /// otherwise p = min(1, 0.15 + 0.25·log10(records)). 1 record → possible, 10 → likely, ≥ 200 → very likely.
     /// </summary>
-    public static double Score(SpeciesModel s, bool inRegion, double? altM, int month, int? gbifRecordsInCell)
-    {
-        ArgumentNullException.ThrowIfNull(s);
-        var p = s.BaseLikelihood * (inRegion ? 1 : 0) * AltFactor(s, altM) * (s.Months.Contains(month) ? 1 : OffSeasonFactor);
-        if (gbifRecordsInCell is > 0 && p > 0)
-        {
-            p = Math.Min(1, p + (0.1 * Math.Log10(1 + gbifRecordsInCell.Value)));
-        }
-
-        return Math.Round(p, 3);
-    }
-
-    /// <summary>1 inside the band, decaying linearly to 0 within 300 m outside it.</summary>
-    public static double AltFactor(SpeciesModel s, double? altM)
-    {
-        ArgumentNullException.ThrowIfNull(s);
-        if (altM is not { } a || (a >= s.MinAltM && a <= s.MaxAltM))
-        {
-            return 1;
-        }
-
-        var outside = a < s.MinAltM ? s.MinAltM - a : a - s.MaxAltM;
-        return Math.Max(0, 1 - (outside / AltitudeDecayM));
-    }
+    public static double Score(int gbifRecordsNearby) =>
+        gbifRecordsNearby <= 0 ? 0 : Math.Round(Math.Min(1, 0.15 + (0.25 * Math.Log10(gbifRecordsNearby))), 3);
 
     public static PresenceClass Classify(double p) => p switch
     {

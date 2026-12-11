@@ -10,38 +10,6 @@
         "en": "Brown bear"
       },
       "gbifTaxonKey": 2433433,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [20.4, 39.3],
-              [21.1, 39.3],
-              [21.2, 38.7],
-              [22.1, 38.7],
-              [21.9, 39.6],
-              [21.9, 40.75],
-              [22.5, 40.75],
-              [22.5, 41.25],
-              [20.9, 41.0],
-              [20.4, 40.5],
-              [20.4, 39.3]
-            ]
-          ],
-          [
-            [
-              [23.5, 41.0],
-              [26.2, 40.95],
-              [26.2, 41.75],
-              [23.5, 41.6],
-              [23.5, 41.0]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [300, 2300],
-      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
-      "baseLikelihood": 0.25,
       "risk": "high_if_close",
       "guidance": [
         {
@@ -57,7 +25,11 @@
           "en": "Never approach cubs or feed bears; keep food sealed and carry all waste out."
         }
       ],
-      "protection": ["EU Habitats Directive Annex II (priority) and IV", "Bern Convention Appendix II", "Strictly protected in Greece (P.D. 67/1981)"]
+      "protection": [
+        "EU Habitats Directive Annex II (priority) and IV",
+        "Bern Convention Appendix II",
+        "Strictly protected in Greece (P.D. 67/1981)"
+      ]
     },
     {
       "id": "canis-lupus",
@@ -67,51 +39,6 @@
         "en": "Wolf"
       },
       "gbifTaxonKey": 5219173,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 2400],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.2,
       "risk": "low",
       "guidance": [
         {
@@ -123,7 +50,10 @@
           "en": "Keep dogs on a lead in wolf areas."
         }
       ],
-      "protection": ["EU Habitats Directive Annex II and IV (populations north of the 39th parallel; Annex V south of it)", "Bern Convention Appendix II"]
+      "protection": [
+        "EU Habitats Directive Annex II and IV (populations north of the 39th parallel; Annex V south of it)",
+        "Bern Convention Appendix II"
+      ]
     },
     {
       "id": "vulpes-vulpes",
@@ -133,68 +63,6 @@
         "en": "Red fox"
       },
       "gbifTaxonKey": 5219243,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ],
-          [
-            [
-              [21.05, 37.95],
-              [21.55, 36.75],
-              [22.1, 36.4],
-              [22.5, 36.35],
-              [23.25, 36.4],
-              [23.25, 37.3],
-              [23.5, 37.5],
-              [23.15, 37.85],
-              [22.95, 38.0],
-              [22.4, 38.22],
-              [21.8, 38.3],
-              [21.3, 38.2],
-              [21.05, 37.95]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 2200],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.35,
       "risk": "low",
       "guidance": [
         {
@@ -212,59 +80,6 @@
         "en": "Golden jackal"
       },
       "gbifTaxonKey": 5219219,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [21.3, 37.0],
-              [21.9, 37.0],
-              [21.9, 37.9],
-              [21.3, 37.9],
-              [21.3, 37.0]
-            ]
-          ],
-          [
-            [
-              [22.2, 38.3],
-              [22.6, 38.3],
-              [22.6, 38.5],
-              [22.2, 38.5],
-              [22.2, 38.3]
-            ]
-          ],
-          [
-            [
-              [22.9, 40.0],
-              [24.0, 40.0],
-              [24.0, 40.8],
-              [22.9, 40.8],
-              [22.9, 40.0]
-            ]
-          ],
-          [
-            [
-              [24.6, 40.8],
-              [26.1, 40.8],
-              [26.1, 41.2],
-              [24.6, 41.2],
-              [24.6, 40.8]
-            ]
-          ],
-          [
-            [
-              [26.5, 37.65],
-              [27.1, 37.65],
-              [27.1, 37.85],
-              [26.5, 37.85],
-              [26.5, 37.65]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 600],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.2,
       "risk": "low",
       "guidance": [
         {
@@ -272,7 +87,9 @@
           "en": "Golden jackals are shy and mostly active at dusk; do not feed them or leave food scraps."
         }
       ],
-      "protection": ["EU Habitats Directive Annex V"]
+      "protection": [
+        "EU Habitats Directive Annex V"
+      ]
     },
     {
       "id": "felis-silvestris",
@@ -282,68 +99,6 @@
         "en": "Wildcat"
       },
       "gbifTaxonKey": 7964291,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ],
-          [
-            [
-              [21.05, 37.95],
-              [21.55, 36.75],
-              [22.1, 36.4],
-              [22.5, 36.35],
-              [23.25, 36.4],
-              [23.25, 37.3],
-              [23.5, 37.5],
-              [23.15, 37.85],
-              [22.95, 38.0],
-              [22.4, 38.22],
-              [21.8, 38.3],
-              [21.3, 38.2],
-              [21.05, 37.95]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 1800],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.08,
       "risk": "low",
       "guidance": [
         {
@@ -351,7 +106,10 @@
           "en": "Wildcats are rarely seen and harmless to hikers; watch from a distance and do not approach."
         }
       ],
-      "protection": ["EU Habitats Directive Annex IV", "Bern Convention Appendix II"]
+      "protection": [
+        "EU Habitats Directive Annex IV",
+        "Bern Convention Appendix II"
+      ]
     },
     {
       "id": "rupicapra-rupicapra-balcanica",
@@ -361,50 +119,6 @@
         "en": "Balkan chamois"
       },
       "gbifTaxonKey": 5706429,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [20.6, 39.35],
-              [21.4, 39.35],
-              [21.4, 40.45],
-              [20.6, 40.45],
-              [20.6, 39.35]
-            ]
-          ],
-          [
-            [
-              [22.2, 39.95],
-              [22.55, 39.95],
-              [22.55, 40.2],
-              [22.2, 40.2],
-              [22.2, 39.95]
-            ]
-          ],
-          [
-            [
-              [22.0, 38.55],
-              [22.4, 38.55],
-              [22.4, 38.85],
-              [22.0, 38.85],
-              [22.0, 38.55]
-            ]
-          ],
-          [
-            [
-              [24.0, 41.25],
-              [24.9, 41.25],
-              [24.9, 41.6],
-              [24.0, 41.6],
-              [24.0, 41.25]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [1200, 2900],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.15,
       "risk": "rockfall",
       "guidance": [
         {
@@ -416,80 +130,19 @@
           "en": "Keep your distance and do not disturb them, especially in late spring when the young are born."
         }
       ],
-      "protection": ["EU Habitats Directive Annex II and IV", "Bern Convention Appendix III"]
-    },
-    {
-      "id": "capra-aegagrus-cretica",
-      "scientificName": "Capra aegagrus cretica",
-      "names": {
-        "el": "Κρι-κρι",
-        "en": "Cretan wild goat (kri-kri)"
-      },
-      "gbifTaxonKey": 4409366,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [23.75, 35.15],
-              [24.3, 35.15],
-              [24.3, 35.45],
-              [23.75, 35.45],
-              [23.75, 35.15]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 2400],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.2,
-      "risk": "rockfall",
-      "guidance": [
-        {
-          "el": "Τα κρι-κρι στα βράχια και στα τοιχώματα των φαραγγιών μπορεί να ρίξουν πέτρες: περάστε σταθερά τα στενά σημεία και φοράτε κράνος όπου υπάρχει σήμανση για πτώση βράχων.",
-          "en": "Kri-kri on cliffs and gorge walls can send rocks down: move steadily through narrow gorge sections and wear a helmet where rockfall is signposted."
-        },
-        {
-          "el": "Μην τα ταΐζετε και μην τα πλησιάζετε· το είδος προστατεύεται.",
-          "en": "Do not feed or approach them; the species is protected."
-        }
-      ],
-      "protection": ["EU Habitats Directive Annex II (priority) and IV"]
+      "protection": [
+        "EU Habitats Directive Annex II and IV",
+        "Bern Convention Appendix III"
+      ]
     },
     {
       "id": "capra-aegagrus",
       "scientificName": "Capra aegagrus",
       "names": {
-        "el": "Αίγαγρος",
-        "en": "Wild goat"
+        "el": "Αίγαγρος (κρι-κρι)",
+        "en": "Wild goat (kri-kri)"
       },
-      "gbifTaxonKey": 4409366,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [23.9, 39.3],
-              [24.1, 39.3],
-              [24.1, 39.45],
-              [23.9, 39.45],
-              [23.9, 39.3]
-            ]
-          ],
-          [
-            [
-              [24.15, 36.72],
-              [24.32, 36.72],
-              [24.32, 36.85],
-              [24.15, 36.85],
-              [24.15, 36.72]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 800],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.3,
+      "gbifTaxonKey": 4262706,
       "risk": "rockfall",
       "guidance": [
         {
@@ -497,11 +150,13 @@
           "en": "Animals on ledges above you can dislodge rocks: do not linger below them and wear a helmet on scree and in gullies."
         },
         {
-          "el": "Παρατηρήστε από απόσταση και μην ενοχλείτε το κοπάδι.",
-          "en": "Watch from a distance and do not disturb the herd."
+          "el": "Μην τα ταΐζετε και μην τα πλησιάζετε· το είδος προστατεύεται.",
+          "en": "Do not feed or approach them; the species is protected."
         }
       ],
-      "protection": ["EU Habitats Directive Annex II (priority) and IV"]
+      "protection": [
+        "EU Habitats Directive Annex II (priority) and IV"
+      ]
     },
     {
       "id": "sus-scrofa",
@@ -511,68 +166,6 @@
         "en": "Wild boar"
       },
       "gbifTaxonKey": 7705930,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ],
-          [
-            [
-              [21.05, 37.95],
-              [21.55, 36.75],
-              [22.1, 36.4],
-              [22.5, 36.35],
-              [23.25, 36.4],
-              [23.25, 37.3],
-              [23.5, 37.5],
-              [23.15, 37.85],
-              [22.95, 38.0],
-              [22.4, 38.22],
-              [21.8, 38.3],
-              [21.3, 38.2],
-              [21.05, 37.95]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 1800],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.25,
       "risk": "moderate",
       "guidance": [
         {
@@ -598,82 +191,6 @@
         "en": "Golden eagle"
       },
       "gbifTaxonKey": 2480506,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ],
-          [
-            [
-              [21.05, 37.95],
-              [21.55, 36.75],
-              [22.1, 36.4],
-              [22.5, 36.35],
-              [23.25, 36.4],
-              [23.25, 37.3],
-              [23.5, 37.5],
-              [23.15, 37.85],
-              [22.95, 38.0],
-              [22.4, 38.22],
-              [21.8, 38.3],
-              [21.3, 38.2],
-              [21.05, 37.95]
-            ]
-          ],
-          [
-            [
-              [23.45, 35.15],
-              [23.5, 35.65],
-              [24.3, 35.65],
-              [25.0, 35.5],
-              [26.0, 35.4],
-              [26.4, 35.35],
-              [26.4, 34.95],
-              [25.0, 34.85],
-              [24.2, 35.05],
-              [23.45, 35.15]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [300, 2600],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.1,
       "risk": "low",
       "guidance": [
         {
@@ -685,7 +202,10 @@
           "en": "Do not fly drones near nesting cliffs."
         }
       ],
-      "protection": ["EU Birds Directive Annex I", "Bern Convention Appendix II"]
+      "protection": [
+        "EU Birds Directive Annex I",
+        "Bern Convention Appendix II"
+      ]
     },
     {
       "id": "gyps-fulvus",
@@ -695,46 +215,6 @@
         "en": "Griffon vulture"
       },
       "gbifTaxonKey": 2480389,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [23.45, 35.15],
-              [23.5, 35.65],
-              [24.3, 35.65],
-              [25.0, 35.5],
-              [26.0, 35.4],
-              [26.4, 35.35],
-              [26.4, 34.95],
-              [25.0, 34.85],
-              [24.2, 35.05],
-              [23.45, 35.15]
-            ]
-          ],
-          [
-            [
-              [20.8, 38.5],
-              [21.3, 38.5],
-              [21.3, 38.95],
-              [20.8, 38.95],
-              [20.8, 38.5]
-            ]
-          ],
-          [
-            [
-              [25.8, 40.95],
-              [26.3, 40.95],
-              [26.3, 41.3],
-              [25.8, 41.3],
-              [25.8, 40.95]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 2400],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "baseLikelihood": 0.15,
       "risk": "low",
       "guidance": [
         {
@@ -746,7 +226,10 @@
           "en": "Report poisoned baits or dead birds to the local forestry service."
         }
       ],
-      "protection": ["EU Birds Directive Annex I", "Bern Convention Appendix II"]
+      "protection": [
+        "EU Birds Directive Annex I",
+        "Bern Convention Appendix II"
+      ]
     },
     {
       "id": "neophron-percnopterus",
@@ -756,32 +239,6 @@
         "en": "Egyptian vulture"
       },
       "gbifTaxonKey": 2480696,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [25.3, 40.9],
-              [26.3, 40.9],
-              [26.3, 41.5],
-              [25.3, 41.5],
-              [25.3, 40.9]
-            ]
-          ],
-          [
-            [
-              [21.4, 39.6],
-              [21.8, 39.6],
-              [21.8, 39.9],
-              [21.4, 39.9],
-              [21.4, 39.6]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 1500],
-      "months": [3, 4, 5, 6, 7, 8, 9],
-      "baseLikelihood": 0.05,
       "risk": "low",
       "guidance": [
         {
@@ -793,7 +250,11 @@
           "en": "Report poisoned baits or dead birds to the local forestry service."
         }
       ],
-      "protection": ["EU Birds Directive Annex I", "Bern Convention Appendix II", "IUCN Red List: Endangered"]
+      "protection": [
+        "EU Birds Directive Annex I",
+        "Bern Convention Appendix II",
+        "IUCN Red List: Endangered"
+      ]
     },
     {
       "id": "vipera-ammodytes",
@@ -803,68 +264,6 @@
         "en": "Nose-horned viper"
       },
       "gbifTaxonKey": 2444308,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [19.9, 39.6],
-              [20.6, 38.8],
-              [21.0, 38.35],
-              [21.8, 38.36],
-              [22.4, 38.3],
-              [22.9, 38.08],
-              [23.05, 37.95],
-              [23.45, 37.85],
-              [23.6, 37.55],
-              [24.1, 37.6],
-              [24.7, 38.0],
-              [24.0, 38.95],
-              [23.4, 39.1],
-              [23.1, 39.6],
-              [22.8, 40.0],
-              [22.6, 40.4],
-              [23.3, 39.9],
-              [24.45, 40.0],
-              [24.1, 40.75],
-              [24.6, 40.8],
-              [25.5, 40.8],
-              [26.1, 40.7],
-              [26.7, 41.3],
-              [26.4, 41.75],
-              [25.2, 41.6],
-              [24.0, 41.55],
-              [23.2, 41.45],
-              [22.4, 41.2],
-              [21.0, 40.95],
-              [20.9, 40.75],
-              [20.6, 40.2],
-              [20.1, 39.8],
-              [19.9, 39.6]
-            ]
-          ],
-          [
-            [
-              [21.05, 37.95],
-              [21.55, 36.75],
-              [22.1, 36.4],
-              [22.5, 36.35],
-              [23.25, 36.4],
-              [23.25, 37.3],
-              [23.5, 37.5],
-              [23.15, 37.85],
-              [22.95, 38.0],
-              [22.4, 38.22],
-              [21.8, 38.3],
-              [21.3, 38.2],
-              [21.05, 37.95]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [0, 2000],
-      "months": [3, 4, 5, 6, 7, 8, 9, 10],
-      "baseLikelihood": 0.15,
       "risk": "high",
       "guidance": [
         {
@@ -880,7 +279,10 @@
           "en": "After a bite keep the person calm and still, remove rings and tight items, do not cut, suck or tie off the wound, and call 112 at once."
         }
       ],
-      "protection": ["EU Habitats Directive Annex IV", "Bern Convention Appendix II"]
+      "protection": [
+        "EU Habitats Directive Annex IV",
+        "Bern Convention Appendix II"
+      ]
     }
   ]
 }

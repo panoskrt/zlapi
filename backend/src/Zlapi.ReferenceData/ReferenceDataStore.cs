@@ -135,12 +135,6 @@ public sealed class ReferenceDataStore
             : null;
     }
 
-    public static bool InRegion(Species species, GeoPoint p)
-    {
-        ArgumentNullException.ThrowIfNull(species);
-        return species.Regions.Covers(Factory.CreatePoint(new Coordinate(p.Lon, p.Lat)));
-    }
-
     /// <summary>The highest-risk herd zone covering the point, if any.</summary>
     public HerdZoneData? HerdZoneAt(GeoPoint p)
     {

@@ -54,7 +54,8 @@ public sealed record SpeciesPresence
 
     public required IReadOnlyList<string> Protection { get; init; }
 
-    public required int? GbifRecordsInCell { get; init; }
+    /// <summary>GBIF records since 2000 in the cell and its 8 neighbours (about 15 × 15 km); presence is derived from it.</summary>
+    public required int GbifRecordsNearby { get; init; }
 }
 
 /// <summary><c>GET /api/wildlife/species</c>. Keyed by cell, never by point (D-10).</summary>

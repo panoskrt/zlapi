@@ -611,7 +611,7 @@
             "en": "Brown bear"
           },
           "presence": "possible",
-          "presenceScore": 0.31,
+          "presenceScore": 0.225,
           "risk": "high_if_close",
           "guidance": [
             {
@@ -627,7 +627,7 @@
             "Habitats Directive Annex II/IV",
             "Law 1335/1983"
           ],
-          "gbifRecordsInCell": 2
+          "gbifRecordsNearby": 2
         },
         {
           "id": "rupicapra-rupicapra",
@@ -636,8 +636,8 @@
             "el": "Αγριόγιδο",
             "en": "Balkan chamois"
           },
-          "presence": "likely",
-          "presenceScore": 0.52,
+          "presence": "possible",
+          "presenceScore": 0.361,
           "risk": "rockfall",
           "guidance": [
             {
@@ -648,7 +648,7 @@
           "protection": [
             "Habitats Directive Annex II/IV"
           ],
-          "gbifRecordsInCell": 7
+          "gbifRecordsNearby": 7
         }
       ],
       "meta": {

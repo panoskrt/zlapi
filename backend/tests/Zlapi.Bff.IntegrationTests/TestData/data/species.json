@@ -10,50 +10,6 @@
         "en": "Brown bear"
       },
       "gbifTaxonKey": 2433433,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                20.0,
-                39.5
-              ],
-              [
-                23.0,
-                39.5
-              ],
-              [
-                23.0,
-                41.0
-              ],
-              [
-                20.0,
-                41.0
-              ],
-              [
-                20.0,
-                39.5
-              ]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [
-        500,
-        2300
-      ],
-      "months": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ],
-      "baseLikelihood": 0.3,
       "risk": "high_if_close",
       "guidance": [
         {
@@ -73,78 +29,6 @@
         "en": "Balkan chamois"
       },
       "gbifTaxonKey": 2441118,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                22.2,
-                39.9
-              ],
-              [
-                22.6,
-                39.9
-              ],
-              [
-                22.6,
-                40.2
-              ],
-              [
-                22.2,
-                40.2
-              ],
-              [
-                22.2,
-                39.9
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                20.6,
-                39.8
-              ],
-              [
-                21.1,
-                39.8
-              ],
-              [
-                21.1,
-                40.2
-              ],
-              [
-                20.6,
-                40.2
-              ],
-              [
-                20.6,
-                39.8
-              ]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [
-        1500,
-        2900
-      ],
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "baseLikelihood": 0.5,
       "risk": "rockfall",
       "guidance": [
         {
@@ -163,50 +47,7 @@
         "el": "Οχιά",
         "en": "Nose-horned viper"
       },
-      "gbifTaxonKey": null,
-      "regions": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                19.4,
-                34.8
-              ],
-              [
-                29.6,
-                34.8
-              ],
-              [
-                29.6,
-                41.7
-              ],
-              [
-                19.4,
-                41.7
-              ],
-              [
-                19.4,
-                34.8
-              ]
-            ]
-          ]
-        ]
-      },
-      "altBandM": [
-        0,
-        1800
-      ],
-      "months": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "baseLikelihood": 0.4,
+      "gbifTaxonKey": 2444308,
       "risk": "high",
       "guidance": [
         {

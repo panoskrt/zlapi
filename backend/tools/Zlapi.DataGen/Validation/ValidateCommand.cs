@@ -132,29 +132,12 @@ internal static class ValidateCommand
             errors.Add("summits: olympus-mytikas missing or altM outside 2900–2920");
         }
 
-        // Species: unique ids, bbox, valid regions, sane bands.
+        // Species: unique ids and GBIF keys (presence is counted live per key, so a shared key would double up).
         var species = JsonOut.ReadFile(Path.Combine(Repo.Data, "species.json"))["species"]!.AsArray();
         UniqueIds("data/species.json", species.Select(s => s!["id"]!.GetValue<string>()), errors);
-        foreach (var s in species)
+        foreach (var dup in species.GroupBy(s => s!["gbifTaxonKey"]!.GetValue<long>()).Where(g => g.Count() > 1))
         {
-            var id = s!["id"]!.GetValue<string>();
-            InBbox($"species {id}", s["regions"]!["coordinates"], errors);
-            var geom = ToGeometry(s["regions"]!, project: false);
-            if (!geom.IsValid)
-            {
-                errors.Add($"species {id}: regions geometry is invalid");
-            }
-
-            var band = s["altBandM"]!.AsArray();
-            if (band[0]!.GetValue<int>() >= band[1]!.GetValue<int>())
-            {
-                errors.Add($"species {id}: altBandM min >= max");
-            }
-
-            if (s["months"]!.AsArray().Select(m => m!.GetValue<int>()).Distinct().Count() != s["months"]!.AsArray().Count)
-            {
-                errors.Add($"species {id}: duplicate months");
-            }
+            errors.Add($"data/species.json: gbifTaxonKey {dup.Key} is used by more than one species");
         }
 
         // Herd zones: unique ids, bbox, validity and the ≥ one 5×5 km cell rule (D-10 / T-402).

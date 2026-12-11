@@ -104,10 +104,21 @@ public sealed class WildlifeEndpointTests : IDisposable
         r.Cell.Id.ShouldBe("E72N887");
         r.Cell.SizeKm.ShouldBe(5);
         r.Cell.Polygon.Coordinates[0].Count.ShouldBe(5);
-        r.Species.Select(s => s.Id).ShouldBe(["ursus-arctos", "rupicapra-rupicapra"]); // high_if_close before rockfall; viper 200 m above its band → unlikely
-        r.Species[0].GbifRecordsInCell.ShouldBe(9);
-        r.Species[0].PresenceScore.ShouldBe(0.4, 0.001); // 0.3 + 0.1·log10(10)
+        r.Species.Select(s => s.Id).ShouldBe(["ursus-arctos", "rupicapra-rupicapra"]); // high_if_close before rockfall; viper has no records → omitted
+        r.Species[0].GbifRecordsNearby.ShouldBe(9);
+        r.Species[0].PresenceScore.ShouldBe(0.389, 0.001); // 0.15 + 0.25·log10(9)
+        r.Species[0].Presence.ShouldBe(Presence.Possible);
+        r.Species[1].GbifRecordsNearby.ShouldBe(20);
+        r.Species[1].Presence.ShouldBe(Presence.Likely);
         r.Meta.Provisional.ShouldBeTrue();
+        r.Meta.Sources.Select(s => s.Name).ShouldContain("GBIF.org");
+
+        // One GBIF request for all species, over the cell and its 8 neighbours (3 × 5 km), since 2000.
+        var url = Uri.UnescapeDataString(_stubs.Urls(UpstreamStubs.GbifCountPath).Single());
+        url.ShouldContain("taxonKey=2433433");
+        url.ShouldContain("taxonKey=2444308");
+        url.ShouldContain("facet=taxonKey");
+        url.ShouldContain("year=2000,*");
 
         // D-10: the input point is never echoed back.
         body.ShouldNotContain("40.08391");
@@ -144,7 +155,7 @@ public sealed class WildlifeEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Gbif503_NullCounts_Warning_Still200()
+    public async Task Gbif503_NoSpecies_Warning_Still200()
     {
         _stubs.Fail(UpstreamStubs.GbifCountPath);
         await using var f = new BffFactory(stubs: _stubs);
@@ -152,12 +163,12 @@ public sealed class WildlifeEndpointTests : IDisposable
 
         var r = await (await c.GetAsync(U(Url(extra: "&alt=1800")), Ct)).ReadStrict<SpeciesAtCell>();
 
-        r.Species.ShouldAllBe(s => s.GbifRecordsInCell == null);
+        r.Species.ShouldBeEmpty(); // presence comes only from GBIF
         r.Meta.Warnings.ShouldContain("gbif.unavailable");
     }
 
     [Fact]
-    public async Task GbifTimeout_NullCounts_Still200()
+    public async Task GbifTimeout_NoSpecies_Still200()
     {
         _stubs.Stall(UpstreamStubs.GbifCountPath, TimeSpan.FromSeconds(5));
         await using var f = new BffFactory(stubs: _stubs);
@@ -177,7 +188,7 @@ public sealed class WildlifeEndpointTests : IDisposable
         await c.GetAsync(U(Url(7, "&alt=1800")), Ct);
         await c.GetAsync(U(Url(8, "&alt=1800")), Ct);
 
-        _stubs.Count(UpstreamStubs.GbifCountPath).ShouldBe(2); // bear + chamois, once each
+        _stubs.Count(UpstreamStubs.GbifCountPath).ShouldBe(1); // one request per cell, whatever the month
     }
 
     [Fact]

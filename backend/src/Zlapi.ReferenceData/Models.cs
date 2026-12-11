@@ -37,18 +37,10 @@ public sealed record Species(
     string Id,
     string ScientificName,
     Text Names,
-    long? GbifTaxonKey,
-    Geometry Regions,
-    int MinAltM,
-    int MaxAltM,
-    IReadOnlySet<int> Months,
-    double BaseLikelihood,
+    long GbifTaxonKey,
     string Risk,
     IReadOnlyList<Text> Guidance,
-    IReadOnlyList<string> Protection)
-{
-    public SpeciesModel Model => new(Id, MinAltM, MaxAltM, Months, BaseLikelihood, Risk);
-}
+    IReadOnlyList<string> Protection);
 
 public sealed record HerdZoneData(
     string Id,

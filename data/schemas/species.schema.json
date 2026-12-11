@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zlapi.invalid/schemas/species.schema.json",
   "title": "Species",
-  "description": "Provisional wildlife presence model inputs (PLAN.md §11.7, human gate H4).",
+  "description": "The species zlAPI can warn about, with names, risk and advice (PLAN.md §11.7, human gate H4). Whether a species is present comes live from GBIF records, not from this file.",
   "type": "object",
   "required": [
     "provisional",
@@ -44,54 +44,6 @@
         }
       }
     },
-    "position": {
-      "type": "array",
-      "prefixItems": [
-        {
-          "type": "number",
-          "minimum": 19.3,
-          "maximum": 29.7
-        },
-        {
-          "type": "number",
-          "minimum": 34.7,
-          "maximum": 41.8
-        }
-      ],
-      "minItems": 2,
-      "maxItems": 2
-    },
-    "ring": {
-      "type": "array",
-      "minItems": 4,
-      "items": {
-        "$ref": "#/$defs/position"
-      }
-    },
-    "multipolygon": {
-      "type": "object",
-      "required": [
-        "type",
-        "coordinates"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "type": {
-          "const": "MultiPolygon"
-        },
-        "coordinates": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/$defs/ring"
-            }
-          }
-        }
-      }
-    },
     "species": {
       "type": "object",
       "additionalProperties": false,
@@ -100,10 +52,6 @@
         "scientificName",
         "names",
         "gbifTaxonKey",
-        "regions",
-        "altBandM",
-        "months",
-        "baseLikelihood",
         "risk",
         "guidance",
         "protection"
@@ -121,46 +69,8 @@
           "$ref": "#/$defs/names"
         },
         "gbifTaxonKey": {
-          "type": [
-            "integer",
-            "null"
-          ],
+          "type": "integer",
           "minimum": 1
-        },
-        "regions": {
-          "$ref": "#/$defs/multipolygon"
-        },
-        "altBandM": {
-          "type": "array",
-          "prefixItems": [
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 3000
-            },
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 3000
-            }
-          ],
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "months": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 12,
-          "items": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 12
-          }
-        },
-        "baseLikelihood": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
         },
         "risk": {
           "enum": [

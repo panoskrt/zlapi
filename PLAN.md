@@ -380,9 +380,11 @@ Agents stop at these and ask with `HUMAN-GATE: H<n>`. They may finish everything
 - Every wildlife/safety response is keyed by cell, never by point. **Property test:** for 10,000 random points, every coordinate in the response is a cell corner.
 
 ### 11.7 Wildlife presence (v1)
-For each species in `species.json` (fields: `regions` (coarse polygons), `altBandM [min,max]`, `months[]`, `baseLikelihood 0..1`):
-`p = baseLikelihood × inRegion × altFactor × monthFactor`, where `inRegion ∈ {0,1}`, `altFactor = 1` inside the band and decays linearly to 0 within 300 m outside it, and `monthFactor = 1` if the month is listed, else 0.3.
-GBIF boost: `p = min(1, p + 0.1 · log10(1 + recordsInCell))` (records counted since 2000).
+*(Changed 2026-12-11: presence is live GBIF data; the hand-drawn `regions`, `altBandM`, `months` and `baseLikelihood` were removed.)*
+`species.json` lists the species zlAPI can warn about (names, `gbifTaxonKey`, `risk`, `guidance`, `protection`); it says nothing about where they live.
+For a cell, one GBIF request counts records since 2000 for every listed taxon inside the cell and its 8 neighbours (3 × 3 cells, about 15 × 15 km).
+`p = 0` with no records, otherwise `p = min(1, 0.15 + 0.25 · log10(records))` (1 record → possible, 10 → likely, ≥ 159 → very likely). Month and altitude no longer affect presence.
+If GBIF fails, no species are listed and `meta.warnings` gets `gbif.unavailable`.
 Mapping: `< 0.15 unlikely`, `< 0.4 possible`, `< 0.7 likely`, otherwise `very_likely`. Species with `unlikely` are omitted. Sort by risk, then p.
 
 ### 11.8 Rescue context
@@ -530,7 +532,7 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
 | Open-Meteo elevation | `GET {OpenMeteo}/elevation?latitude=a,b,…&longitude=a,b,…` (≤ 100 coordinates per call) |
 | Open-Meteo archive (BFF, seasonal outlook) | `GET {OpenMeteoArchive}/archive?latitude&longitude&elevation&start_date&end_date&daily=temperature_2m_max,wind_speed_10m_max&timezone=Europe/Athens`, one request per year 2005–2024 covering the date ±7 days *(live since 2026-12-10; was DataGen)* |
 | OpenRouteService | `POST {ORS}/v2/directions/foot-hiking/geojson`, header `Authorization: <ApiKey>`, body `{"coordinates":[[lon,lat],[lon,lat]]}` |
-| GBIF | `GET {Gbif}/occurrence/search?taxonKey=<k>&geometry=<WKT polygon>&year=2000,*&limit=0` → `count`. Taxon keys are resolved by DataGen through `GET {Gbif}/species/match?name=<scientific name>` and stored in `species.json` (never hard-coded from memory) |
+| GBIF | `GET {Gbif}/occurrence/search?taxonKey=<k1>&taxonKey=<k2>…&geometry=<WKT polygon of 3 × 3 cells>&year=2000,*&limit=0&facet=taxonKey&facetLimit=1000` → per-taxon counts from the `TAXON_KEY` facet, one request per cell *(since 2026-12-11; was one `count` request per taxon)*. Taxon keys are resolved by DataGen through `GET {Gbif}/species/match?name=<scientific name>` and stored in `species.json` (never hard-coded from memory) |
 | EFFIS | Fire danger for a point and date. **Interface found by spike T-007** and documented in `docs/spikes/effis.md` |
 | MET Norway (fallback) | `GET {MetNorway}/locationforecast/2.0/complete?lat&lon&altitude` (4 decimals; identifying User-Agent). Reduced-detail summit forecast used only when Open-Meteo fails; see docs/architecture.md §5.2.1. *(Added 2026-11-29.)* |
 

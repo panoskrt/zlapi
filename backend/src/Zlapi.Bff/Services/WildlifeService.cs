@@ -13,7 +13,8 @@ namespace Zlapi.Bff.Services;
 
 /// <summary>
 /// Wildlife presence and herd safety (§11.6–§11.7). Everything is computed for the generalized cell (its centre),
-/// so responses depend only on cell, month and altitude band, and never echo the input point (D-10).
+/// so responses depend only on the cell (and the month, for herds), and never echo the input point (D-10).
+/// Species presence comes live from GBIF records near the cell; species.json only names the species and their advice.
 /// </summary>
 public sealed class WildlifeService(
     ReferenceDataStore data,
@@ -35,7 +36,7 @@ public sealed class WildlifeService(
         }
 
         var cell = SensitiveGrid.CellFor(new GeoPoint(lat, lon), domain.Value.SensitiveCellKm);
-        return await SpeciesForCellAsync(cell, altM, month, withGbif: true, ct).ConfigureAwait(false);
+        return await SpeciesForCellAsync(cell, ct).ConfigureAwait(false);
     }
 
     public ServiceResult<HerdSafety> GetHerdSafety(double lat, double lon, int month)
@@ -48,54 +49,39 @@ public sealed class WildlifeService(
         return HerdForCell(SensitiveGrid.CellFor(new GeoPoint(lat, lon), domain.Value.SensitiveCellKm), month);
     }
 
-    internal async Task<SpeciesAtCell> SpeciesForCellAsync(GridCell cell, int? altM, int month, bool withGbif, CancellationToken ct)
+    internal async Task<SpeciesAtCell> SpeciesForCellAsync(GridCell cell, CancellationToken ct)
     {
-        var center = cell.Center;
-        var gbifFailed = false;
-
-        // GBIF counts are fetched in parallel, only for species that can be present at all.
-        var perSpecies = await Task.WhenAll(data.Species.Select(async s =>
+        // One live GBIF request per cell: records since 2000 for every listed species in the cell and its 8 neighbours.
+        Dictionary<long, int>? counts = null;
+        try
         {
-            var inRegion = ReferenceDataStore.InRegion(s, center);
-            var baseScore = WildlifePresence.Score(s.Model, inRegion, altM, month, null);
-            int? records = null;
-            if (withGbif && baseScore > 0 && s.GbifTaxonKey is { } taxon)
-            {
-                try
-                {
-                    records = await cache.TrackedAsync(
-"gbif",
-                        string.Create(CultureInfo.InvariantCulture, $"gbif:{cell.Id}:{cell.SizeKm}:{taxon}"),
-                        async token => await gbif.CountAsync(taxon, cell.Ring, token).ConfigureAwait(false),
-                        new HybridCacheEntryOptions { Expiration = TimeSpan.FromDays(cacheOptions.Value.WildlifeDays) },
-                        cancellationToken: ct).ConfigureAwait(false);
-                }
-                catch (Exception ex) when (Upstream.IsFailure(ex, ct))
-                {
-                    gbifFailed = true;
-                }
-            }
-
-            var score = WildlifePresence.Score(s.Model, inRegion, altM, month, records);
-            return (Species: s, Result: new PresenceResult(s.Id, score, WildlifePresence.Classify(score), s.Risk), Records: records);
-        })).ConfigureAwait(false);
-        var results = perSpecies.ToList();
-        List<string> warnings = gbifFailed ? ["gbif.unavailable"] : [];
-
-        var ranked = WildlifePresence.Rank(results.Select(r => r.Result));
-        var byId = results.ToDictionary(r => r.Species.Id, StringComparer.Ordinal);
-        List<Source> sources = [Sources.ReferenceData];
-        if (withGbif)
-        {
-            sources.Add(Sources.Gbif);
+            counts = await cache.TrackedAsync(
+                "gbif",
+                string.Create(CultureInfo.InvariantCulture, $"gbif:area:{cell.Id}:{cell.SizeKm}"),
+                async token => new Dictionary<long, int>(
+                    await gbif.CountsAsync(data.Species.Select(s => s.GbifTaxonKey).ToList(), SensitiveGrid.Neighbourhood(cell), token).ConfigureAwait(false)),
+                new HybridCacheEntryOptions { Expiration = TimeSpan.FromDays(cacheOptions.Value.WildlifeDays) },
+                cancellationToken: ct).ConfigureAwait(false);
         }
+        catch (Exception ex) when (Upstream.IsFailure(ex, ct))
+        {
+            // Without GBIF there is no presence information: list nothing and say so.
+        }
+
+        var records = data.Species.ToDictionary(s => s.Id, s => counts?.GetValueOrDefault(s.GbifTaxonKey) ?? 0, StringComparer.Ordinal);
+        var ranked = WildlifePresence.Rank(data.Species.Select(s =>
+        {
+            var score = WildlifePresence.Score(records[s.Id]);
+            return new PresenceResult(s.Id, score, WildlifePresence.Classify(score), s.Risk);
+        }));
+        var byId = data.Species.ToDictionary(s => s.Id, StringComparer.Ordinal);
 
         return new SpeciesAtCell
         {
             Cell = Mapping.ToDto(cell),
             Species = ranked.Select(r =>
             {
-                var (s, _, records) = byId[r.SpeciesId];
+                var s = byId[r.SpeciesId];
                 return new SpeciesPresence
                 {
                     Id = s.Id,
@@ -106,10 +92,10 @@ public sealed class WildlifeService(
                     Risk = Enum.Parse<SpeciesRisk>(string.Concat(s.Risk.Split('_').Select(p => char.ToUpperInvariant(p[0]) + p[1..]))),
                     Guidance = s.Guidance.Select(Mapping.L).ToList(),
                     Protection = s.Protection,
-                    GbifRecordsInCell = records,
+                    GbifRecordsNearby = records[s.Id],
                 };
             }).ToList(),
-            Meta = Sources.Meta(data.Manifest.DataUpdatedAt, sources, warnings, data.SpeciesProvisional),
+            Meta = Sources.Meta(data.Manifest.DataUpdatedAt, [Sources.ReferenceData, Sources.Gbif], counts is null ? ["gbif.unavailable"] : [], data.SpeciesProvisional),
         };
     }
 

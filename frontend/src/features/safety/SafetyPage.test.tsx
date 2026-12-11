@@ -1,7 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { http } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it } from 'vitest';
 import routeOk from '@contracts/examples/analyzeRoute.ok.json';
+import wildlifeOk from '@contracts/examples/getWildlifeSpecies.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
 import { monthOf } from '../../lib/format';
@@ -55,9 +56,9 @@ describe('/safety', () => {
     expect(cards).toHaveLength(2);
     expect(within(el(cards[0])).getByRole('heading', { name: 'Brown bear' })).toBeInTheDocument();
     expect(within(species).getByText('High if close')).toBeInTheDocument();
-    expect(within(species).getByRole('img', { name: 'Presence: Likely' })).toBeInTheDocument();
+    expect(within(species).getAllByRole('img', { name: 'Presence: Possible' })).toHaveLength(2);
     expect(
-      within(species).getByText('2 records in this cell since 2000 (GBIF)'),
+      within(species).getByText('2 GBIF records within about 7 km since 2000'),
     ).toBeInTheDocument();
 
     expect(
@@ -70,6 +71,25 @@ describe('/safety', () => {
     expect(wildlife?.searchParams.get('lon')).toBe('22.3627');
     expect(wildlife?.searchParams.get('alt')).toBe('2650');
     expect(wildlife?.searchParams.get('month')).toBe(String(monthOf(useTrip.getState().date)));
+  });
+
+  it('says presence is unknown when GBIF is unavailable, not that no species live here', async () => {
+    server.use(
+      http.get('*/api/wildlife/species', () =>
+        HttpResponse.json({
+          ...wildlifeOk,
+          species: [],
+          meta: { ...wildlifeOk.meta, warnings: ['gbif.unavailable'] },
+        }),
+      ),
+    );
+    renderRoute(LINK);
+    expect(
+      await screen.findByText(
+        'Wildlife records could not be loaded from GBIF, so presence is unknown. Stay alert as usual.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/GBIF has no records/)).not.toBeInTheDocument();
   });
 
   it('draws the cell and never lets it shrink below ~40 px (D-10)', async () => {

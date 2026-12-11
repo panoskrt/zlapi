@@ -1702,7 +1702,7 @@
           "risk",
           "guidance",
           "protection",
-          "gbifRecordsInCell"
+          "gbifRecordsNearby"
         ],
         "type": "object",
         "properties": {
@@ -1737,11 +1737,8 @@
               "type": "string"
             }
           },
-          "gbifRecordsInCell": {
-            "type": [
-              "null",
-              "integer"
-            ],
+          "gbifRecordsNearby": {
+            "type": "integer",
             "format": "int32"
           }
         }
