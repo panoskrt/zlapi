@@ -84,6 +84,12 @@ public sealed class UpstreamStubs : IDisposable
     public void Fail(string path, int status = 503) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status));
 
+    /// <summary>Open-Meteo's daily limit as it really answers: 429, Retry-After hours away, and a "daily" reason.</summary>
+    public void RateLimit(string path) =>
+        Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(429).WithHeader("Retry-After", "23681")
+            .WithHeader("Content-Type", "application/json")
+            .WithBody("{\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"));
+
     public void Respond(string path, int status, string json) =>
         Server.Given(Request.Create().WithPath(path)).AtPriority(1).RespondWith(Response.Create().WithStatusCode(status).WithHeader("Content-Type", "application/json").WithBody(json));
 

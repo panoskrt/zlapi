@@ -103,6 +103,123 @@ public sealed class BriefingEndpointTests : IDisposable
         b.Meta.Warnings.ShouldContain("section.degraded.window");
     }
 
+    // MET Norway's recording starts on 2026-11-29 at 21:00 local, so the fallback tests plan for the next morning.
+    private static object NextMorning(string polyline) =>
+        new { polyline, date = "2026-11-30", startTime = "07:00", summitId = "olympus-mytikas" };
+
+    private static void ShouldUseMetNorway(Briefing b)
+    {
+        b.Window.ShouldNotBeNull();
+        b.Window.Kind.ShouldBe(WindowKind.Forecast);
+        b.Window.Score.ShouldNotBeNull();
+        b.Window.Hourly.ShouldNotBeEmpty();
+        b.Window.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        b.Window.Meta.Sources.Select(s => s.Name).ShouldNotContain("Open-Meteo");
+        b.Window.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        b.Sections.Window.ShouldBe(SectionState.Degraded);
+        b.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        b.Meta.Warnings.ShouldContain("section.degraded.window");
+    }
+
+    [Fact]
+    public async Task PlannedRoute_ThenOpenMeteoDailyLimit_StartTimeBriefingUsesMetNorway()
+    {
+        // The user's flow: plan the route (elevations fetched and cached), Open-Meteo then hits its daily limit for
+        // every API (forecast and elevation), then the user picks a start date and time.
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+        var route = await (await c.PostAsJsonAsync(U("/api/routes/analyze"), new { polyline = PrioniaToMytikas() }, Ct)).ReadStrict<RouteAnalysis>();
+        _stubs.RateLimit(UpstreamStubs.ForecastPath);
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        var elevationCalls = _stubs.Count(UpstreamStubs.ElevationPath);
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(route.Polyline), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var b = await res.ReadStrict<Briefing>();
+        ShouldUseMetNorway(b);
+        b.Route.RouteKey.ShouldBe(route.RouteKey);
+        _stubs.Count(UpstreamStubs.ElevationPath).ShouldBe(elevationCalls); // the route's elevations came from the cache
+        _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData(429)]
+    [InlineData(500)]
+    [InlineData(503)]
+    public async Task OpenMeteoForecastFails_WindowUsesMetNorway(int status)
+    {
+        if (status == 429)
+        {
+            _stubs.RateLimit(UpstreamStubs.ForecastPath);
+        }
+        else
+        {
+            _stubs.Fail(UpstreamStubs.ForecastPath, status);
+        }
+
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        ShouldUseMetNorway(await res.ReadStrict<Briefing>());
+    }
+
+    [Fact]
+    public async Task OpenMeteoForecastTimeout_WindowUsesMetNorway_WithinTheSectionTimeout()
+    {
+        // Production's Open-Meteo timeout (8 s): three attempts (24 s) would outlast the 15 s window section, so
+        // MET Norway is reached only because Open-Meteo gets one attempt timeout in all.
+        _stubs.Stall(UpstreamStubs.ForecastPath, TimeSpan.FromSeconds(30));
+        await using var f = new BffFactory(new Dictionary<string, string?> { ["Upstreams:OpenMeteo:TimeoutSeconds"] = "8" }, _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        ShouldUseMetNorway(await res.ReadStrict<Briefing>());
+    }
+
+    [Fact]
+    public async Task OpenMeteo429_AndMetNorwayDown_WindowUnavailable_Still200()
+    {
+        _stubs.RateLimit(UpstreamStubs.ForecastPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayPath, 429);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var b = await res.ReadStrict<Briefing>();
+        b.Window.ShouldBeNull();
+        b.Sections.Window.ShouldBe(SectionState.Unavailable);
+        b.Verdict.ShouldBe(Verdict.Unknown);
+        b.Sections.Rescue.ShouldBe(SectionState.Ok); // the rest of the briefing still answers
+    }
+
+    [Fact]
+    public async Task OpenMeteoDailyLimit_RouteElevationsNotCached_Returns503QuotaProblem()
+    {
+        // MET Norway has no elevation profile; without the route's elevations there are no times or grade, so the
+        // whole briefing fails (§11.9) instead of inventing them. The first refused call is Open-Meteo's own 429.
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        res.Content.Headers.ContentType!.MediaType.ShouldBe("application/problem+json");
+        (await res.ProblemCode()).ShouldBe("upstream.unavailable");
+
+        using var again = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+        again.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        (await again.ProblemCode()).ShouldBe("upstream.quota_exhausted");
+    }
+
     [Fact]
     public async Task GbifFailure_WildlifeDegraded()
     {

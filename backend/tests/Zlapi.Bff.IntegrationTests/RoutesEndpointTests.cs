@@ -156,6 +156,24 @@ public sealed class RoutesEndpointTests : IDisposable
     }
 
     [Fact]
+    public async Task Elevation429_Returns503Problem_ThenQuotaCodeDuringTheCooldown()
+    {
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+        var body = new { polyline = PrioniaToMytikas() };
+
+        using var first = await c.PostAsJsonAsync(U("/api/routes/analyze"), body, Ct);
+        first.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        (await first.ProblemCode()).ShouldBe("upstream.unavailable");
+
+        using var second = await c.PostAsJsonAsync(U("/api/routes/analyze"), body, Ct);
+        second.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        (await second.ProblemCode()).ShouldBe("upstream.quota_exhausted");
+        _stubs.Count(UpstreamStubs.ElevationPath).ShouldBe(1);
+    }
+
+    [Fact]
     public async Task ElevationUpstreamTimeout_Returns503()
     {
         _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);

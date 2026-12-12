@@ -139,8 +139,11 @@ public sealed record SunDay(DateOnly Date, DateTimeOffset Sunrise, DateTimeOffse
 
 /// <summary>
 /// Forecasts cached for <c>Cache:ForecastMinutes</c>; the last good copy is kept in memory for 24 h. When Open-Meteo
-/// fails: a last good copy still within <c>Domain:StaleAfterHours</c> is served first; otherwise MET Norway's
-/// reduced-detail forecast (cached the same way); otherwise an older last good copy (marked stale by age).
+/// fails for any reason (HTTP 429 / daily limit or its local cooldown, a spent local budget, 5xx, a timeout, an open
+/// circuit, an unreadable answer): a last good copy still within <c>Domain:StaleAfterHours</c> is served first;
+/// otherwise MET Norway's reduced-detail forecast (cached the same way); otherwise an older last good copy (marked
+/// stale by age). Open-Meteo gets at most one attempt timeout (<c>Upstreams:OpenMeteo:TimeoutSeconds</c>) in all,
+/// retries included, so a slow Open-Meteo leaves time for the fallback inside the briefing's window-section timeout.
 /// No runtime files or external cache (D-03).
 /// </summary>
 public sealed class ForecastProvider(
@@ -150,7 +153,8 @@ public sealed class ForecastProvider(
     TimeProvider time,
     LastGoodForecasts lastGood,
     Microsoft.Extensions.Options.IOptions<Options.CacheOptions> cacheOptions,
-    Microsoft.Extensions.Options.IOptions<Options.DomainOptions> domainOptions)
+    Microsoft.Extensions.Options.IOptions<Options.DomainOptions> domainOptions,
+    Microsoft.Extensions.Options.IOptions<Options.UpstreamsOptions> upstreams)
 {
     private static readonly TimeSpan LastGoodTtl = TimeSpan.FromHours(24);
     private readonly ConcurrentDictionary<string, ForecastEntry> _lastGood = lastGood.Entries;
@@ -163,6 +167,9 @@ public sealed class ForecastProvider(
             Expiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes),
             LocalCacheExpiration = TimeSpan.FromMinutes(cacheOptions.Value.ForecastMinutes),
         };
+        // Linked to the request: a timeout here is an Open-Meteo failure (falls back); a client abort is not.
+        using var primary = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        primary.CancelAfter(TimeSpan.FromSeconds(upstreams.Value.OpenMeteo.TimeoutSeconds));
         try
         {
             var entry = await cache.TrackedAsync(
@@ -174,7 +181,7 @@ public sealed class ForecastProvider(
                     return new ForecastEntry(time.GetUtcNow(), f.Hours, Sun(f));
                 },
                 options,
-                cancellationToken: ct).ConfigureAwait(false);
+                cancellationToken: primary.Token).ConfigureAwait(false);
             _lastGood[key] = entry;
             Prune();
             return (entry, false);
