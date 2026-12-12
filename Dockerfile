@@ -19,6 +19,8 @@ RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
 COPY contracts/ contracts/
 COPY data/scoring.json data/scoring.json
 COPY frontend/ frontend/
+# Link to the atrapos app on the Plan panel; unset → default URL, empty → hidden.
+ARG VITE_ATRAPOS_URL
 RUN cd frontend && pnpm build
 
 # ── 2. Backend ───────────────────────────────────────────────────────────────

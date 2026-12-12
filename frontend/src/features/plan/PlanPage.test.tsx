@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import routeOk from '@contracts/examples/analyzeRoute.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
+import { DEFAULT_ATRAPOS_URL } from '../../lib/config';
 import { todayInAthens } from '../../lib/format';
 import { decodeToLonLat } from '../../lib/geo/polyline';
 import { useTrip } from '../../state/trip';
@@ -38,6 +39,16 @@ async function start() {
 const lastMap = () => FakeMap.instances.at(-1);
 
 describe('/plan', () => {
+  it('links to atrapos at the bottom of the panel, in a new tab', async () => {
+    await start();
+    const panel = screen.getByRole('complementary', { name: 'Route panel' });
+    const link = within(panel).getByRole('link', { name: /Atrapos/ });
+    expect(link).toHaveAttribute('href', DEFAULT_ATRAPOS_URL);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(panel.lastElementChild).toBe(link);
+  });
+
   it('offers the three ways to bring a route', async () => {
     await start();
     expect(screen.getByRole('button', { name: 'Choose a file' })).toBeInTheDocument();

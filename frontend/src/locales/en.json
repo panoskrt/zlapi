@@ -189,6 +189,10 @@
   },
   "plan": {
     "panel": "Route panel",
+    "atrapos": {
+      "title": "Atrapos",
+      "body": "Plan routes, pin POIs and sync them to your Suunto watch."
+    },
     "mapRegion": "Route map",
     "mapLabel": "Map of the route, coloured by steepness",
     "analysing": "Analysing the route…",
@@ -580,6 +584,7 @@
     "about": "Methodology",
     "data": "Data & licences",
     "disclaimer": "Disclaimer",
+    "newTab": "(opens in a new tab)",
     "footerNote": "Advisory only. In an emergency call 112.",
     "nav": {
       "plan": "Plan",
