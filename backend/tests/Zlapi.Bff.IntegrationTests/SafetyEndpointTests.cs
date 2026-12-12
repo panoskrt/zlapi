@@ -287,6 +287,21 @@ public sealed class RescueEndpointTests : IDisposable
     }
 
     [Fact]
+    public async Task Elevation429_AltNull_Warning_Still200()
+    {
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.GetAsync(U("/api/rescue/context?lat=40.08391&lon=22.3627"), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var r = await res.ReadStrict<RescueContext>();
+        r.Position.AltM.ShouldBeNull();
+        r.Meta.Warnings.ShouldContain("rescue.altitude_unknown");
+    }
+
+    [Fact]
     public async Task ElevationTimeout_AltNull_Still200()
     {
         _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);

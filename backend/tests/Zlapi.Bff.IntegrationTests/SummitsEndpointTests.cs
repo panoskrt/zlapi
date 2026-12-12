@@ -146,6 +146,23 @@ public sealed class SummitsEndpointTests : IDisposable
     }
 
     [Fact]
+    public async Task Window_BeyondHorizon_Archive429_DegradesTo200WithWarning()
+    {
+        _stubs.RateLimit(UpstreamStubs.ArchivePath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-12-20"), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var w = await res.ReadStrict<SummitWindow>();
+        w.Kind.ShouldBe(WindowKind.Climatology);
+        w.Climatology.ShouldBeNull();
+        w.Score.ShouldBeNull();
+        w.Meta.Warnings.ShouldContain("climatology.unavailable");
+    }
+
+    [Fact]
     public async Task Window_EffisFailure_FactorUnknown_Still200()
     {
         _stubs.Fail(UpstreamStubs.EffisPath);
@@ -258,6 +275,79 @@ public sealed class SummitsEndpointTests : IDisposable
         url.ShouldContain("lat=40.0857");
         url.ShouldContain("lon=22.3586");
         url.ShouldContain("altitude=2918");
+    }
+
+    [Fact]
+    public async Task Window_OpenMeteo429_FallsBackToMetNorway_AndKeepsUsingItDuringTheCooldown()
+    {
+        _stubs.RateLimit(UpstreamStubs.ForecastPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var first = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct);
+        first.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var w = await first.ReadStrict<SummitWindow>();
+        w.Kind.ShouldBe(WindowKind.Forecast);
+        w.Score.ShouldNotBeNull();
+        w.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        w.Meta.Sources.Select(s => s.Name).ShouldNotContain("Open-Meteo");
+        w.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(1); // a 429 is not retried
+
+        // Another summit while Open-Meteo's limit is running: no call to Open-Meteo, straight to MET Norway.
+        var second = await (await c.GetAsync(U("/api/summits/olympus-skolio/window?date=2026-11-30"), Ct)).ReadStrict<SummitWindow>();
+        second.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        second.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(1);
+        _stubs.Count(UpstreamStubs.MetNorwayPath).ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Window_OpenMeteoBudgetSpent_FallsBackToMetNorway()
+    {
+        await using var f = new BffFactory(new Dictionary<string, string?> { ["Upstreams:OpenMeteo:DailyBudget"] = "1" }, _stubs);
+        using var c = f.CreateClient();
+        (await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var w = await (await c.GetAsync(U("/api/summits/olympus-skolio/window?date=2026-11-30"), Ct)).ReadStrict<SummitWindow>();
+
+        w.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        w.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        _stubs.Count(UpstreamStubs.ForecastPath).ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Window_OpenMeteoTimeout_FallsBackToMetNorway_WithinOneAttemptTimeout()
+    {
+        _stubs.Stall(UpstreamStubs.ForecastPath, UpstreamStubs.LongerThanAnyTimeout);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        using var res = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct);
+        watch.Stop();
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var w = await res.ReadStrict<SummitWindow>();
+        w.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        w.Meta.Warnings.ShouldContain("forecast.reduced_detail");
+        // Open-Meteo is given one attempt timeout in all (not 3 attempts), then MET Norway answers at once.
+        watch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds((2 * UpstreamStubs.TestTimeoutSeconds) + 2));
+    }
+
+    [Fact]
+    public async Task Window_OpenMeteo429_AndMetNorwayDown_Returns503QuotaProblem()
+    {
+        _stubs.RateLimit(UpstreamStubs.ForecastPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.GetAsync(U("/api/summits/olympus-mytikas/window?date=2026-11-30"), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        res.Content.Headers.ContentType!.MediaType.ShouldBe("application/problem+json");
+        (await res.ProblemCode()).ShouldBe("upstream.unavailable"); // Open-Meteo's own 429 answer, as reported upstream
     }
 
     [Fact]

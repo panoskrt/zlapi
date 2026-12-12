@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Forecasts fall back to MET Norway in time when Open-Meteo is slow. Before, a slow Open-Meteo could take three attempts (up to 24 s), longer than the briefing's 15 s window section, so the briefing showed no weather window instead of the MET Norway forecast. Open-Meteo now gets one attempt timeout in all (`Upstreams:OpenMeteo:TimeoutSeconds`, 8 s), then MET Norway is asked. Every Open-Meteo forecast failure falls back the same way: HTTP 429 / daily limit and the cooldown after it, a spent local budget, 5xx, timeouts, an open circuit. Integration tests now cover each of these for the summit window and the briefing.
+- Known limit: MET Norway has no elevation profile or 20-year archive. When Open-Meteo is rate-limited, a briefing or route analysis whose route elevations are not already cached (24 h, in memory, so lost when the server restarts) still answers 503 (`upstream.unavailable`, then `upstream.quota_exhausted`), because times and grade depend on the profile. Rescue context answers without altitude (`rescue.altitude_unknown`). The seasonal outlook answers without values (`climatology.unavailable`).
 - Two-point routing failed with "openrouteservice answered HTTP 410 Gone". openrouteservice shut down `api.openrouteservice.org` on 2026-11-24 and moved to `api.heigit.org`. `Upstreams:OpenRouteService:BaseUrl` is now `https://api.heigit.org/openrouteservice/`. Existing API keys work unchanged. Deployments that override `Upstreams__OpenRouteService__BaseUrl` can drop the override.
 
 ## 2026-12-11
