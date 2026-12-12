@@ -168,6 +168,7 @@ flowchart TB
 | Offline | `src/lib/offline/*`, `vite.config.ts` (PWA) | Dexie store for saved trips; Cache Storage for basemap ranges; service worker precaches the app shell |
 | Copy | `src/locales/{el,en}.json` | Every UI string; a unit test enforces matching keys and coverage of server codes |
 | Mocks | `src/mocks/*` | MSW handlers serving `contracts/examples`; used in dev (`VITE_MOCKS=1`), unit tests and CI e2e |
+| Build-time settings | `src/lib/config.ts`, `src/vite-env.d.ts` | `VITE_ATRAPOS_URL`: the Atrapos link at the bottom of the Plan panel (`src/features/plan/AtraposLink.tsx`); see §9 |
 
 ---
 
@@ -541,6 +542,7 @@ Configuration comes **only** from `appsettings*.json` and environment variables 
 
 - **Development:** `appsettings.Development.json` points every upstream at WireMock on `http://localhost:9091`.
 - **Secrets:** the only secret is the ORS key. Set it with `dotnet user-secrets` in development, or with an environment variable / `.env` file (see `.env.example`) for Docker. CI greps the repository and the built image for non-empty `ApiKey` values.
+- **Frontend build-time setting (exception to ADR-003):** `VITE_ATRAPOS_URL` sets the Atrapos link on the Plan panel. Unset → `https://atrapos-1mgb.onrender.com/`; empty → the link is hidden; anything that is not an absolute http(s) URL → the default. Vite inlines it at build time, so it is not a BFF setting: in Docker it is the `VITE_ATRAPOS_URL` build arg, which Compose fills from `ATRAPOS_URL` in `.env`, and changing it needs a rebuild. It is a plain link (`target="_blank"`, `rel="noopener noreferrer"`); the browser fetches nothing from Atrapos (the logo is inline SVG), so D-08 and the CSP are unaffected.
 - **Exposed to clients:** `/api/config` exposes only `Features`, `Client` and two `Domain` values. A test asserts that no `Upstreams` settings leak.
 
 ---
@@ -590,7 +592,7 @@ Health: `/health` for liveness; `/health/ready` reports ready once reference dat
 | **Production** | Deploy the `make docker` image (T-507, pending hosting decision H6) | Real services | baked into the image |
 
 **Image build (multi-stage `Dockerfile`):**
-1. `node:24-alpine` with pinned pnpm builds the SPA. The type check covers tests that import the contract examples.
+1. `node:24-alpine` with pinned pnpm builds the SPA. The type check covers tests that import the contract examples. The optional `VITE_ATRAPOS_URL` build arg sets the Atrapos link (§9).
 2. The .NET 10 SDK publishes the BFF.
 3. The `aspnet:10.0-alpine` runtime gets ICU (for Greek normalisation) and tzdata (for `Europe/Athens`), the SPA in `wwwroot`, and `/data`.
 
@@ -629,6 +631,7 @@ Upstreams are never called from tests: the BFF tests use in-process WireMock and
 
 ## 14. Known limitations and pending work
 
+- **Atrapos link is build-time.** `VITE_ATRAPOS_URL` is baked into the SPA, so changing it means rebuilding the image. Serving it at run time would mean adding it to the `Client` section of `/api/config`, which is a contract change (a `C-` task).
 - **Open-Meteo quota.** The free tier (10,000 weighted calls/day per IP) is shared by the BFF and DataGen on the same machine. DataGen now stops at a per-run budget (`--om-budget=N`, default 3,000) so the app keeps most of it. Still pending, and resumable with `dotnet run --project backend/tools/Zlapi.DataGen -- all`:
   - DEM altitudes for 2,974 springs and all 19,851 road access points;
   - fixture ascent values.
