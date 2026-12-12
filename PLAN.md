@@ -509,7 +509,7 @@ type Briefing = { route: RouteAnalysis; window: SummitWindow | null; fire: FireD
     "UserAgent": "zlapi-bff/0.1 (+https://example.invalid/zlapi)",
     "OpenMeteo":        { "BaseUrl": "https://api.open-meteo.com/v1/", "TimeoutSeconds": 8, "DailyBudget": 8000 },
     "OpenMeteoArchive": { "BaseUrl": "https://archive-api.open-meteo.com/v1/", "TimeoutSeconds": 10, "DailyBudget": 2000 },
-    "OpenRouteService": { "BaseUrl": "https://api.openrouteservice.org/", "Profile": "foot-hiking", "ApiKey": "", "TimeoutSeconds": 10, "DailyBudget": 1500 },
+    "OpenRouteService": { "BaseUrl": "https://api.heigit.org/openrouteservice/", "Profile": "foot-hiking", "ApiKey": "", "TimeoutSeconds": 10, "DailyBudget": 1500 },
     "Effis":            { "BaseUrl": "", "TimeoutSeconds": 10, "DailyBudget": 0 },          // filled by T-007 spike; 0 = unlimited
     "Gbif":             { "BaseUrl": "https://api.gbif.org/v1/", "TimeoutSeconds": 8, "DailyBudget": 0 }
   },

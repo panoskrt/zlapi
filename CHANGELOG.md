@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12
+
+### Fixed
+
+- Two-point routing failed with "openrouteservice answered HTTP 410 Gone". openrouteservice shut down `api.openrouteservice.org` on 2026-11-24 and moved to `api.heigit.org`. `Upstreams:OpenRouteService:BaseUrl` is now `https://api.heigit.org/openrouteservice/`. Existing API keys work unchanged. Deployments that override `Upstreams__OpenRouteService__BaseUrl` can drop the override.
+
 ## 2026-12-11
 
 ### Changed
