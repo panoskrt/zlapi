@@ -27,7 +27,8 @@ Then open http://localhost:8080.
 - **Optional settings:** copy `.env.example` to `.env`. It sets:
   - `ZLAPI_PORT`, the host port;
   - the openrouteservice key, which only the two-waypoint mode on `/plan` needs;
-  - an OpenTelemetry endpoint.
+  - an OpenTelemetry endpoint;
+  - `ATRAPOS_URL`, the link to the [atrapos](https://atrapos-1mgb.onrender.com/) app at the bottom of the Plan panel (set at image build time; empty hides it). For `pnpm dev`/`pnpm build` use `VITE_ATRAPOS_URL`.
 - **Health:** `GET /health/ready` reports readiness once the reference data has loaded. The container health check uses it.
 - **Basemap:** the map shows OpenStreetMap tiles loaded by the browser from `tile.openstreetmap.org` (online only; nothing is downloaded at build time). If `make tiles` has written `frontend/public/tiles/greece.pmtiles` and it is served (Compose mounts that folder), the app uses that local vector basemap instead, and offline trips also save its map tiles.
 

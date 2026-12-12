@@ -10,7 +10,11 @@ name: zlapi
 
 services:
   bff:
-    build: .
+    build:
+      context: .
+      args:
+        # Link to the atrapos app on the Plan panel (build time); empty hides it.
+        VITE_ATRAPOS_URL: ${ATRAPOS_URL-https://atrapos-1mgb.onrender.com/}
     image: zlapi:local
     ports:
       - "${ZLAPI_PORT:-8080}:8080"

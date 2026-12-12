@@ -8,6 +8,7 @@ import { ElevationChart } from '../../ui/ElevationChart';
 import { ErrorState, LoadingBlock } from '../../ui/domain';
 import { Card } from '../../ui/primitives';
 import { useSummits } from '../summits/api';
+import { AtraposLink } from './AtraposLink';
 import { useAnalyzeRoute, useRouteAnalysis, type AnalyzeBody } from './api';
 import { nearestSummit } from './nearestSummit';
 import { parseRouteFile } from './parseRouteFile';
@@ -157,6 +158,7 @@ export function PlanPage() {
             }}
           />
         )}
+        <AtraposLink />
       </aside>
 
       <section

@@ -2,6 +2,10 @@
 
 ## 2026-12-12
 
+### Added
+
+- The Plan panel ends with a link to [Atrapos](https://atrapos-1mgb.onrender.com/), the route and POI manager for Suunto watches, with its logo. It opens in a new tab. Set the URL with `VITE_ATRAPOS_URL` (frontend build) or `ATRAPOS_URL` (Docker build arg via Compose); an empty value hides the link.
+
 ### Fixed
 
 - Forecasts fall back to MET Norway in time when Open-Meteo is slow. Before, a slow Open-Meteo could take three attempts (up to 24 s), longer than the briefing's 15 s window section, so the briefing showed no weather window instead of the MET Norway forecast. Open-Meteo now gets one attempt timeout in all (`Upstreams:OpenMeteo:TimeoutSeconds`, 8 s), then MET Norway is asked. Every Open-Meteo forecast failure falls back the same way: HTTP 429 / daily limit and the cooldown after it, a spent local budget, 5xx, timeouts, an open circuit. Integration tests now cover each of these for the summit window and the briefing.
