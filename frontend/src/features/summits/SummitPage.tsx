@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, useSearchParams } from 'react-router';
 import {
@@ -14,6 +14,7 @@ import { useLanguage, useLocalized } from '../../lib/i18n';
 import { MapCanvas } from '../../map/MapCanvas';
 import { useTrip } from '../../state/trip';
 import { useConfig } from '../config/api';
+import { useRouteView } from '../plan/useRouteView';
 import { useSavedSummits, useToggleSummit } from '../saved/api';
 import { Icon } from '../../ui/Icon';
 import {
@@ -28,8 +29,15 @@ import {
 } from '../../ui/domain';
 import { Badge, Button, Card, CardTitle, LinkButton, cx } from '../../ui/primitives';
 import { DayWeather } from './DayWeather';
+import { SuggestedRoutes } from './SuggestedRoutes';
 import { WeatherDetailsBody } from './WeatherDetails';
-import { useSummit, useSummitWindow, useSummitWindows, type SummitWindow } from './api';
+import {
+  useSummit,
+  useSummitWindow,
+  useSummitWindows,
+  type SuggestedRoute,
+  type SummitWindow,
+} from './api';
 
 function DateStrip({
   id,
@@ -181,6 +189,11 @@ export function SummitPage() {
   const saved = useSavedSummits();
   const toggle = useToggleSummit();
   const isSaved = Boolean(saved.data?.some((s) => s.id === id));
+  const [picked, setPicked] = useState<SuggestedRoute | null>(null);
+  // A route picked for another summit (navigating between summits) is not shown.
+  const route = picked && summit.data?.summit.id === id ? picked : null;
+  const labels = useMemo(() => ({ start: t('plan.map.start'), end: t('plan.map.end') }), [t]);
+  const routeView = useRouteView(route?.analysis, labels);
 
   const setDate = (d: string) =>
     setParams((p) => ({ ...Object.fromEntries(p), date: d }), { replace: true });
@@ -270,13 +283,29 @@ export function SummitPage() {
               <MapCanvas
                 className="h-64"
                 label={t('decide.summit.mapLabel')}
+                route={routeView?.segments ?? null}
                 points={[
+                  ...(routeView?.start
+                    ? [
+                        {
+                          id: 'start',
+                          kind: 'start' as const,
+                          position: routeView.start,
+                          label: route ? loc(route.start.names) : '',
+                        },
+                      ]
+                    : []),
                   { id: s.id, kind: 'summit', position: [s.lon, s.lat], label: loc(s.names) },
                 ]}
+                fit={routeView?.bounds ?? null}
+                fitKey={route?.start.id ?? ''}
                 center={[s.lon, s.lat]}
                 zoom={11.5}
               />
             </Card>
+          ) : null}
+          {s ? (
+            <SuggestedRoutes summit={s} selectedId={route?.start.id ?? null} onSelect={setPicked} />
           ) : null}
           <Card>
             <CardTitle icon="route">{t('decide.summit.nextTitle')}</CardTitle>

@@ -23,6 +23,22 @@ public sealed class SpatialIndexTests
         }
     }
 
+    [Fact]
+    public void Within_MatchesBruteForce_NearestFirst()
+    {
+        var store = RepoData.Store;
+        var rng = new Random(11);
+        for (var i = 0; i < 100; i++)
+        {
+            var p = new GeoPoint(35.0 + (rng.NextDouble() * 6.5), 20.0 + (rng.NextDouble() * 6.5));
+            var g = Projections.ToGrid(p);
+            var expected = store.Points.Where(x => x.Kind == PointKind.Roadhead && x.Grid.DistanceTo(g) <= 5_000)
+                .OrderBy(x => x.Grid.DistanceTo(g)).ThenBy(x => x.Id, StringComparer.Ordinal).Select(x => x.Id).ToList();
+
+            store.Within(PointKind.Roadhead, p, 5_000).Select(x => x.Id).ShouldBe(expected, $"at {p}");
+        }
+    }
+
     /// <summary>T-303: p95 &lt; 20 ms in-process for 1,000 lookups (all four kinds + coordinate formats).</summary>
     [Fact]
     public void Nearest_P95Under20Ms()

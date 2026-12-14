@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14
+
+### Added
+
+- Suggested routes on the summit page. A new panel lists up to three ascents to the selected peak, each from a nearby road access point (trailhead, parking or village from `roadheads.geojson`) on a different side of the mountain. Starts lie 0.3–10 km from the summit in a straight line and at least 60° apart as seen from it; a village counts as 1.5× farther when ranking, so a trailhead or parking nearby wins. Each start is routed to the summit with openrouteservice and analysed like an uploaded route (distance, ascent, moving time, grade), shortest time first. Tap a route to draw it on the summit map; "Open in Plan" makes it the trip.
+- API: `GET /api/summits/{id}/routes` → `SuggestedRouteList`. Routing or elevation failures never fail the request: fewer or no routes come back with a warning (`routes.partial`, `routes.unavailable`, `routes.none_found`, `routes.no_roadhead`). Results are provisional and cached with the routing and elevation caches (24 h). The endpoint shares the route-analysis rate limit.
+
 ## 2026-12-12
 
 ### Added

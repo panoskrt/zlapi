@@ -126,6 +126,24 @@ public sealed class ReferenceDataStore
         return null;
     }
 
+    /// <summary>Every point of a kind within <paramref name="maxMetres"/> (projected distance), nearest first.</summary>
+    public IReadOnlyList<RefPoint> Within(PointKind kind, GeoPoint from, double maxMetres)
+    {
+        if (!_trees.TryGetValue(kind, out var tree))
+        {
+            return [];
+        }
+
+        var g = Projections.ToGrid(from);
+        return tree.Query(new Envelope(g.X - maxMetres, g.X + maxMetres, g.Y - maxMetres, g.Y + maxMetres))
+            .Select(p => (Point: p, D: p.Grid.DistanceTo(g)))
+            .Where(x => x.D <= maxMetres)
+            .OrderBy(x => x.D)
+            .ThenBy(x => x.Point.Id, StringComparer.Ordinal)
+            .Select(x => x.Point)
+            .ToList();
+    }
+
     /// <summary>Brute-force nearest (used to verify the index in tests).</summary>
     internal RefPoint? NearestBruteForce(PointKind kind, GeoPoint from)
     {

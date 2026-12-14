@@ -22,6 +22,7 @@ import windowStale from '@contracts/examples/getSummitWindow.stale.json';
 import windowClimatology from '@contracts/examples/getSummitWindow.climatology.json';
 import wildlifeOk from '@contracts/examples/getWildlifeSpecies.ok.json';
 import summitsOk from '@contracts/examples/listSummits.ok.json';
+import suggestedRoutesOk from '@contracts/examples/getSuggestedRoutes.ok.json';
 
 const PROBLEM = { 'Content-Type': 'application/problem+json' };
 
@@ -108,6 +109,13 @@ export const handlers = [
     if (!summit) return problem(summitNotFound);
     const date = new URL(request.url).searchParams.get('date') ?? todayInAthens();
     return HttpResponse.json({ ...windowFor(date), summit });
+  }),
+
+  http.get('*/api/summits/:id/routes', ({ params }) => {
+    if (getScenario() === 'error') return problem(unavailable);
+    const summit = summits.find((s) => s.id === String(params.id));
+    if (!summit) return problem(summitNotFound);
+    return HttpResponse.json({ ...suggestedRoutesOk, summit });
   }),
 
   http.get('*/api/summits/:id', ({ params }) => {

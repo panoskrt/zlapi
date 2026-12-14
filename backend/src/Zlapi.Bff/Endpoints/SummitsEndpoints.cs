@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Zlapi.Bff.Dtos;
 using Zlapi.Bff.Errors;
+using Zlapi.Bff.Hosting;
 using Zlapi.Bff.Services;
 
 namespace Zlapi.Bff.Endpoints;
@@ -28,6 +29,12 @@ public static class SummitsEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
 
+        group.MapGet("/{id}/routes", GetRoutes)
+            .WithName("getSuggestedRoutes")
+            .WithSummary("Suggested ascents: up to three routes from nearby road access points on different sides of the summit.")
+            .RequireRateLimiting(RateLimiting.AnalyzePolicy)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return app;
     }
 
@@ -47,4 +54,10 @@ public static class SummitsEndpoints
         [FromServices] ISummitService service,
         CancellationToken ct) =>
         (await service.GetWindowAsync(id, date, ct)).ToHttp();
+
+    internal static async Task<Results<Ok<SuggestedRouteList>, ProblemHttpResult>> GetRoutes(
+        string id,
+        [FromServices] ISuggestedRoutesService service,
+        CancellationToken ct) =>
+        (await service.GetAsync(id, ct)).ToHttp();
 }

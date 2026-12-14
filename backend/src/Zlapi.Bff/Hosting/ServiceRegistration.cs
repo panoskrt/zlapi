@@ -47,12 +47,14 @@ public static class ServiceRegistration
         services.AddTransient<RescueService>();
         services.AddTransient<RouteAnalysisService>();
         services.AddTransient<BriefingService>();
+        services.AddTransient<SuggestedRoutesService>();
         services.AddTransient<IFireService>(sp => sp.GetRequiredService<FireService>());
         services.AddTransient<ISummitService>(sp => sp.GetRequiredService<SummitService>());
         services.AddTransient<IWildlifeService>(sp => sp.GetRequiredService<WildlifeService>());
         services.AddTransient<IRescueService>(sp => sp.GetRequiredService<RescueService>());
         services.AddTransient<IRouteAnalysisService>(sp => sp.GetRequiredService<RouteAnalysisService>());
         services.AddTransient<IBriefingService>(sp => sp.GetRequiredService<BriefingService>());
+        services.AddTransient<ISuggestedRoutesService>(sp => sp.GetRequiredService<SuggestedRoutesService>());
         return services;
     }
 

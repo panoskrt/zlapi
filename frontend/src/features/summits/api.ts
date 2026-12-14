@@ -5,6 +5,7 @@ import { unwrap } from '../../api/errors';
 export type SummitRef = Schemas['SummitRef'];
 export type SummitWindow = Schemas['SummitWindow'];
 export type Factor = Schemas['Factor'];
+export type SuggestedRoute = Schemas['SuggestedRoute'];
 
 export function useSummits(params: { q?: string; featured?: boolean }) {
   const q = params.q?.trim() ?? '';
@@ -64,6 +65,17 @@ export function useSummit(id: string | undefined) {
       unwrap(api.GET('/api/summits/{id}', { params: { path: { id: id ?? '' } }, signal })),
     enabled: Boolean(id),
     staleTime: 60 * 60 * 1000,
+  });
+}
+
+/** Suggested ascents to a summit from nearby road access points (routed and analysed server-side). */
+export function useSuggestedRoutes(id: string | undefined) {
+  return useQuery({
+    queryKey: ['summitRoutes', id],
+    queryFn: ({ signal }) =>
+      unwrap(api.GET('/api/summits/{id}/routes', { params: { path: { id: id ?? '' } }, signal })),
+    enabled: Boolean(id),
+    staleTime: 24 * 60 * 60 * 1000,
   });
 }
 

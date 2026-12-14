@@ -151,6 +151,12 @@
         "safety": "Herd and sheepdog information is unavailable or incomplete.",
         "rescue": "Rescue context is unavailable or incomplete."
       }
+    },
+    "routes": {
+      "no_roadhead": "No road access point lies within 10 km of this summit.",
+      "none_found": "No path to the summit was found from the nearby road access points.",
+      "partial": "Routing was unavailable for some starts, so fewer routes are shown. Try again later.",
+      "unavailable": "Route finding (openrouteservice) is unavailable right now. Try again later."
     }
   },
   "disclaimer": {
@@ -660,6 +666,22 @@
       "toBriefing": "Briefing for this date",
       "toPlan": "Plan a route",
       "toSafety": "Wildlife & herds here"
+    },
+    "routes": {
+      "title": "Suggested routes",
+      "body": "Ascents from the nearest road access on different sides of the mountain, routed on mapped paths. Tap one to see it on the map.",
+      "loading": "Finding routes to the summit…",
+      "none": "No suggested route for this summit yet. You can draw one on the Plan page.",
+      "from": "From {{start}}",
+      "name": "{{start}} → {{summit}}",
+      "side": "{{side}} side",
+      "time": "Moving time",
+      "open": "Open in Plan",
+      "source": {
+        "trailhead": "Trailhead",
+        "parking": "Parking",
+        "settlement": "Village"
+      }
     }
   },
   "info": {

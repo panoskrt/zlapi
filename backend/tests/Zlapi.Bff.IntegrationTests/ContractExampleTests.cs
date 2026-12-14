@@ -14,6 +14,7 @@ public sealed class ContractExampleTests
         ["listSummits"] = typeof(SummitList),
         ["getSummit"] = typeof(SummitDetail),
         ["getSummitWindow"] = typeof(SummitWindow),
+        ["getSuggestedRoutes"] = typeof(SuggestedRouteList),
         ["getFireDanger"] = typeof(FireDanger),
         ["getWildlifeSpecies"] = typeof(SpeciesAtCell),
         ["getHerdSafety"] = typeof(HerdSafety),

@@ -21,7 +21,7 @@ import {
 
 type RouteAnalysis = Schemas['RouteAnalysis'];
 
-const GRADE_TONE: Record<RouteAnalysis['grade']['code'], Tone> = {
+export const GRADE_TONE: Record<RouteAnalysis['grade']['code'], Tone> = {
   T1: 'go',
   T2: 'go',
   T3: 'caution',

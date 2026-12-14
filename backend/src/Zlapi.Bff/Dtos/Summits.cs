@@ -149,3 +149,49 @@ public sealed record FireDanger
 
     public required Meta Meta { get; init; }
 }
+
+[JsonConverter(typeof(JsonStringEnumConverter<RoadheadSource>))]
+public enum RoadheadSource
+{
+    [JsonStringEnumMemberName("trailhead")] Trailhead,
+    [JsonStringEnumMemberName("parking")] Parking,
+    [JsonStringEnumMemberName("settlement")] Settlement,
+}
+
+/// <summary>Where a suggested route starts: a road access point from the reference data (§11.8).</summary>
+public sealed record RouteStartPoint
+{
+    public required string Id { get; init; }
+
+    public required LocalizedText Names { get; init; }
+
+    public required RoadheadSource Source { get; init; }
+
+    public required double Lat { get; init; }
+
+    public required double Lon { get; init; }
+
+    public required int? AltM { get; init; }
+}
+
+/// <summary>One suggested ascent: from a road access point to the summit, routed on OSM paths.</summary>
+public sealed record SuggestedRoute
+{
+    public required RouteStartPoint Start { get; init; }
+
+    /// <summary>Bearing from the summit towards the start, 0–359: the side of the mountain the route climbs.</summary>
+    public required int ApproachBearingDeg { get; init; }
+
+    /// <summary>The ascent only (start → summit), analysed like <c>POST /api/routes/analyze</c>.</summary>
+    public required RouteAnalysis Analysis { get; init; }
+}
+
+/// <summary><c>GET /api/summits/{id}/routes</c>: up to three ascents from different sides, shortest time first.</summary>
+public sealed record SuggestedRouteList
+{
+    public required SummitRef Summit { get; init; }
+
+    public required IReadOnlyList<SuggestedRoute> Items { get; init; }
+
+    public required Meta Meta { get; init; }
+}
