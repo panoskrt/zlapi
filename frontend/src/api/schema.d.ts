@@ -88,6 +88,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/summits/{id}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggested ascents: up to three routes from nearby road access points on different sides of the summit. */
+        get: operations["getSuggestedRoutes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/fire/danger": {
         parameters: {
             query?: never;
@@ -412,6 +429,8 @@ export interface components {
         };
         /** @enum {unknown} */
         RiskLevel: "low" | "moderate" | "high";
+        /** @enum {unknown} */
+        RoadheadSource: "trailhead" | "parking" | "settlement";
         RouteAnalysis: {
             routeKey: string;
             polyline: string;
@@ -436,6 +455,17 @@ export interface components {
             exposed: components["schemas"]["ExposedSection"][];
             grade: components["schemas"]["Grade"];
             meta: components["schemas"]["Meta"];
+        };
+        RouteStartPoint: {
+            id: string;
+            names: components["schemas"]["LocalizedText"];
+            source: components["schemas"]["RoadheadSource"];
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lon: number;
+            /** Format: int32 */
+            altM: null | number;
         };
         RouteTime: {
             /** Format: int32 */
@@ -488,6 +518,17 @@ export interface components {
             band: components["schemas"]["Band"];
             /** Format: double */
             sharePct: number;
+        };
+        SuggestedRoute: {
+            start: components["schemas"]["RouteStartPoint"];
+            /** Format: int32 */
+            approachBearingDeg: number;
+            analysis: components["schemas"]["RouteAnalysis"];
+        };
+        SuggestedRouteList: {
+            summit: components["schemas"]["SummitRef"];
+            items: components["schemas"]["SuggestedRoute"][];
+            meta: components["schemas"]["Meta"];
         };
         SummitDetail: {
             summit: components["schemas"]["SummitRef"];
@@ -740,6 +781,37 @@ export interface operations {
             };
             /** @description Service Unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getSuggestedRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestedRouteList"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

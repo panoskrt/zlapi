@@ -17,6 +17,11 @@ public interface ISummitService
     Task<ServiceResult<SummitWindow>> GetWindowAsync(string id, DateOnly date, CancellationToken ct);
 }
 
+public interface ISuggestedRoutesService
+{
+    Task<ServiceResult<SuggestedRouteList>> GetAsync(string id, CancellationToken ct);
+}
+
 public interface IFireService
 {
     Task<ServiceResult<FireDanger>> GetAsync(double lat, double lon, DateOnly date, CancellationToken ct);

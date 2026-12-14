@@ -261,6 +261,47 @@
         }
       }
     },
+    "/api/summits/{id}/routes": {
+      "get": {
+        "tags": [
+          "Summits"
+        ],
+        "summary": "Suggested ascents: up to three routes from nearby road access points on different sides of the summit.",
+        "operationId": "getSuggestedRoutes",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestedRouteList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/fire/danger": {
       "get": {
         "tags": [
@@ -1488,6 +1529,13 @@
           "high"
         ]
       },
+      "RoadheadSource": {
+        "enum": [
+          "trailhead",
+          "parking",
+          "settlement"
+        ]
+      },
       "RouteAnalysis": {
         "required": [
           "routeKey",
@@ -1575,6 +1623,43 @@
           },
           "meta": {
             "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "RouteStartPoint": {
+        "required": [
+          "id",
+          "names",
+          "source",
+          "lat",
+          "lon",
+          "altM"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "source": {
+            "$ref": "#/components/schemas/RoadheadSource"
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "altM": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -1773,6 +1858,48 @@
           "sharePct": {
             "type": "number",
             "format": "double"
+          }
+        }
+      },
+      "SuggestedRoute": {
+        "required": [
+          "start",
+          "approachBearingDeg",
+          "analysis"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/RouteStartPoint"
+          },
+          "approachBearingDeg": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/RouteAnalysis"
+          }
+        }
+      },
+      "SuggestedRouteList": {
+        "required": [
+          "summit",
+          "items",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "summit": {
+            "$ref": "#/components/schemas/SummitRef"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedRoute"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
           }
         }
       },
