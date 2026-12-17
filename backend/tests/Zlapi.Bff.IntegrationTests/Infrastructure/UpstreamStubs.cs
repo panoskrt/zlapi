@@ -22,6 +22,9 @@ public sealed class UpstreamStubs : IDisposable
     public const string GbifCountPath = "/gbif/occurrence/search";
     public const string MetNorwayPath = "/metno/locationforecast/2.0/complete";
 
+    /// <summary>MET Norway's compact forecast, used only for its point altitude (the elevation fallback).</summary>
+    public const string MetNorwayCompactPath = "/metno/locationforecast/2.0/compact";
+
     public UpstreamStubs()
     {
         Server = WireMockServer.Start();
@@ -48,6 +51,14 @@ public sealed class UpstreamStubs : IDisposable
         Server.Given(Request.Create().WithPath(MetNorwayPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(File.ReadAllText(Recording("metno-locationforecast.json"))));
+        Server.Given(Request.Create().WithPath(MetNorwayCompactPath).UsingGet())
+            .AtPriority(10)
+            .RespondWith(Response.Create().WithCallback(req => new WireMock.ResponseMessage
+            {
+                StatusCode = 200,
+                Headers = new Dictionary<string, WireMockList<string>> { ["Content-Type"] = new("application/json") },
+                BodyData = new BodyData { BodyAsString = MetPoint(req.Query), DetectedBodyType = BodyType.String },
+            }));
         Server.Given(Request.Create().WithPath(GbifCountPath).UsingGet())
             .AtPriority(10)
             .RespondWith(Response.Create().WithHeader("Content-Type", "application/json").WithBody(GbifFacets));
@@ -123,6 +134,17 @@ public sealed class UpstreamStubs : IDisposable
     {
         var dKm = Math.Sqrt(Math.Pow((lat - 40.08571) * 111.0, 2) + Math.Pow((lon - 22.35861) * 85.0, 2));
         return Math.Round(Math.Max(300, 2900 - (240 * dKm)));
+    }
+
+    /// <summary>MET's coarse terrain: the synthetic DEM lowered by <see cref="MetDemOffsetM"/> (as MET's smooths peaks).</summary>
+    public const double MetDemOffsetM = 150;
+
+    private static string MetPoint(IDictionary<string, WireMockList<string>>? query)
+    {
+        static double Get(IDictionary<string, WireMockList<string>>? q, string key) =>
+            double.Parse(q![key][0], CultureInfo.InvariantCulture);
+        var (lat, lon) = (Get(query, "lat"), Get(query, "lon"));
+        return JsonSerializer.Serialize(new { type = "Feature", geometry = new { type = "Point", coordinates = new[] { lon, lat, Dem(lat, lon) - MetDemOffsetM } } });
     }
 
     private static string Elevations(IDictionary<string, WireMockList<string>>? query)

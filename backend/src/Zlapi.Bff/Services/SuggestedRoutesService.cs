@@ -48,8 +48,8 @@ public sealed class SuggestedRoutesService(
                 From = new LatLon { Lat = a.Start.Point.Lat, Lon = a.Start.Point.Lon },
                 To = new LatLon { Lat = summit.Lat, Lon = summit.Lon },
             };
-            var (result, problem, _) = await routes.AnalyzeCoreAsync(request, ct).ConfigureAwait(false);
-            return (Approach: a, Result: result, UpstreamFailed: problem is { Status: >= 500 });
+            var o = await routes.AnalyzeCoreAsync(request, ct).ConfigureAwait(false);
+            return (Approach: a, o.Result, o.Elevation, UpstreamFailed: o.Problem is { Status: >= 500 });
         })).ConfigureAwait(false);
 
         var items = results
@@ -58,24 +58,30 @@ public sealed class SuggestedRoutesService(
             {
                 Start = ToStart(byId[r.Approach.Start.Id], r.Approach.Start.Source),
                 ApproachBearingDeg = (int)Math.Round(r.Approach.BearingDeg) % 360,
-                Analysis = routes.ToDto(r.Result!, viaOrs: true),
+                Analysis = routes.ToDto(r.Result!, viaOrs: true, r.Elevation),
             })
             .OrderBy(r => r.Analysis.Time.RangeMin[0])
             .ThenBy(r => r.Analysis.DistanceKm)
             .ToList();
 
         var failed = results.Count(r => r.UpstreamFailed);
-        string[] warnings = approaches.Count == 0 ? [SuggestedRouteWarnings.NoRoadhead]
+        IReadOnlyList<string> warnings = approaches.Count == 0 ? [SuggestedRouteWarnings.NoRoadhead]
             : failed == results.Length ? [SuggestedRouteWarnings.Unavailable]
             : failed > 0 ? [SuggestedRouteWarnings.Partial]
             : items.Count == 0 ? [SuggestedRouteWarnings.NoneFound]
             : [];
+        List<Source> sources = [Sources.Osm, Sources.Ors, Sources.OpenMeteo, Sources.ReferenceData];
+        if (results.Any(r => r.Result is not null && r.Elevation == ElevationSource.MetNorway))
+        {
+            warnings = [.. warnings, RouteAnalysisService.RoughElevationWarning];
+            sources.Insert(3, Sources.MetNorway);
+        }
 
         return new SuggestedRouteList
         {
             Summit = Mapping.ToRef(summit),
             Items = items,
-            Meta = Sources.Meta(time.GetUtcNow(), [Sources.Osm, Sources.Ors, Sources.OpenMeteo, Sources.ReferenceData], warnings, provisional: true),
+            Meta = Sources.Meta(time.GetUtcNow(), sources, warnings, provisional: true),
         };
     }
 

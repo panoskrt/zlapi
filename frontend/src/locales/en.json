@@ -127,7 +127,8 @@
       "unavailable": "Wildlife records (GBIF) are currently unavailable, so no species can be listed. Try again later."
     },
     "rescue": {
-      "altitude_unknown": "Your altitude is unknown; times assume flat terrain."
+      "altitude_unknown": "Your altitude is unknown; times assume flat terrain.",
+      "altitude_rough": "Your altitude comes from MET Norway's coarse terrain model and may be a few hundred metres off, so the times are rough."
     },
     "briefing": {
       "turnaround_before_summit": "The safe turnaround time is before you would reach the highest point. Start earlier or choose a shorter route."
@@ -157,6 +158,9 @@
       "none_found": "No path to the summit was found from the nearby road access points.",
       "partial": "Routing was unavailable for some starts, so fewer routes are shown. Try again later.",
       "unavailable": "Route finding (openrouteservice) is unavailable right now. Try again later."
+    },
+    "elevation": {
+      "reduced_detail": "Open-Meteo's elevation data is unavailable, so heights come from MET Norway (yr), whose terrain model is coarse and can be a few hundred metres off on steep ground. Ascent, moving time, steepness and grade are rough (≈) and usually understated: allow more time and expect steeper ground."
     }
   },
   "disclaimer": {

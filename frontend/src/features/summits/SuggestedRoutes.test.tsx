@@ -71,6 +71,32 @@ describe('/summits/:id suggested routes', () => {
     ).toBeInTheDocument();
   });
 
+  it('marks routes with a MET Norway profile as rough', async () => {
+    const [first] = routesOk.items;
+    if (!first) throw new Error('example');
+    const warnings = ['elevation.reduced_detail'];
+    server.use(
+      http.get('*/api/summits/:id/routes', () =>
+        HttpResponse.json({
+          ...routesOk,
+          items: [
+            {
+              ...first,
+              analysis: { ...first.analysis, meta: { ...first.analysis.meta, warnings } },
+            },
+          ],
+          meta: { ...routesOk.meta, warnings },
+        }),
+      ),
+    );
+    renderRoute('/summits/olympus-mytikas');
+    const option = await screen.findByRole('button', { name: /From Prionia/ });
+    expect(option).toHaveTextContent('≈ T2');
+    const item = option.closest('li') as HTMLElement;
+    expect(within(item).getByText(/≈.*55 min/)).toBeInTheDocument();
+    expect(within(panel()).getByText(/heights come from MET Norway \(yr\)/)).toBeInTheDocument();
+  });
+
   it('shows a loading state', async () => {
     server.use(http.get('*/api/summits/:id/routes', () => new Promise<never>(() => undefined)));
     renderRoute('/summits/olympus-mytikas');

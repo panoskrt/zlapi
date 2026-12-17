@@ -7,7 +7,6 @@ using Zlapi.Bff.Options;
 using Zlapi.Domain.Geo;
 using Zlapi.Domain.Rescue;
 using Zlapi.Domain.Weather;
-using Zlapi.Integrations.OpenMeteo;
 using Zlapi.ReferenceData;
 
 namespace Zlapi.Bff.Services;
@@ -15,10 +14,8 @@ namespace Zlapi.Bff.Services;
 /// <summary>Rescue context (§11.8). In-process when the client sends <c>alt</c>; otherwise one cached elevation call.</summary>
 public sealed class RescueService(
     ReferenceDataStore data,
-    OpenMeteoClient openMeteo,
-    HybridCache cache,
-    TimeProvider time,
-    IOptions<CacheOptions> cacheOptions) : IRescueService
+    ElevationProvider elevation,
+    TimeProvider time) : IRescueService
 {
     private static readonly (PointKind Kind, Dtos.PlaceKind Dto)[] Kinds =
         [(PointKind.Refuge, PlaceKind.Refuge), (PointKind.Water, PlaceKind.Water), (PointKind.Helipad, PlaceKind.Helipad), (PointKind.Roadhead, PlaceKind.Roadhead)];
@@ -43,13 +40,15 @@ public sealed class RescueService(
             try
             {
                 usedElevation = true;
-                var elev = await cache.TrackedAsync(
-"elevation",
+                var elev = await elevation.GetAsync(
                     string.Create(CultureInfo.InvariantCulture, $"pos-elev:{lat:F4}:{lon:F4}"),
-                    async token => (await openMeteo.GetElevationsAsync([new GeoPoint(Math.Round(lat, 4), Math.Round(lon, 4))], token).ConfigureAwait(false))[0],
-                    new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.ElevationHours) },
-                    cancellationToken: ct).ConfigureAwait(false);
-                altM = (int)Math.Round(elev);
+                    [new GeoPoint(Math.Round(lat, 4), Math.Round(lon, 4))],
+                    ct).ConfigureAwait(false);
+                altM = (int)Math.Round(elev.Values[0]);
+                if (elev.Source == ElevationSource.MetNorway)
+                {
+                    warnings.Add("rescue.altitude_rough");
+                }
             }
             catch (Exception ex) when (Upstream.IsFailure(ex, ct))
             {
@@ -101,7 +100,7 @@ public sealed class RescueService(
         List<Source> sources = [Sources.Osm, Sources.ReferenceData];
         if (usedElevation)
         {
-            sources.Add(Sources.OpenMeteo);
+            sources.Add(warnings.Contains("rescue.altitude_rough") ? Sources.MetNorway : Sources.OpenMeteo);
         }
 
         return new RescueContext
