@@ -274,9 +274,25 @@ public sealed class RescueEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Elevation503_AltNull_Warning_Still200()
+    public async Task Elevation503_UsesMetNorwayAltitude_WithRoughWarning()
     {
         _stubs.Fail(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        var r = await (await c.GetAsync(U("/api/rescue/context?lat=40.08391&lon=22.3627"), Ct)).ReadStrict<RescueContext>();
+
+        r.Position.AltM.ShouldBe((int)(UpstreamStubs.Dem(40.0839, 22.3627) - UpstreamStubs.MetDemOffsetM));
+        r.Meta.Warnings.ShouldContain("rescue.altitude_rough");
+        r.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        _stubs.Count(UpstreamStubs.MetNorwayCompactPath).ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task Elevation503_AndMetNorwayDown_AltNull_Warning_Still200()
+    {
+        _stubs.Fail(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -287,9 +303,10 @@ public sealed class RescueEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Elevation429_AltNull_Warning_Still200()
+    public async Task Elevation429_AndMetNorwayDown_AltNull_Warning_Still200()
     {
         _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -302,9 +319,10 @@ public sealed class RescueEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task ElevationTimeout_AltNull_Still200()
+    public async Task ElevationTimeout_AndMetNorwayDown_AltNull_Still200()
     {
         _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

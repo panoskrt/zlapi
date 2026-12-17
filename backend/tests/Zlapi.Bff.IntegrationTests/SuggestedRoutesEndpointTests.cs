@@ -87,12 +87,27 @@ public sealed class SuggestedRoutesEndpointTests : IDisposable
         list.Meta.Warnings.ShouldBe(["routes.none_found"]);
     }
 
+    [Fact]
+    public async Task Elevation5xx_FallsBackToMetNorway_MarkedRough()
+    {
+        _stubs.Fail(UpstreamStubs.ElevationPath, 503);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        var list = await (await c.GetAsync(U("/api/summits/olympus-mytikas/routes"), Ct)).ReadStrict<SuggestedRouteList>();
+
+        list.Items.ShouldHaveSingleItem().Analysis.Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+        list.Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+        list.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+    }
+
     [Theory]
     [InlineData(UpstreamStubs.OrsPath)]
     [InlineData(UpstreamStubs.ElevationPath)]
     public async Task Upstream5xx_DegradesTo200WithWarning(string path)
     {
         _stubs.Fail(path, 503);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath, 503);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

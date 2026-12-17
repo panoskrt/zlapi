@@ -143,9 +143,33 @@ public sealed class RoutesEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task ElevationUpstream503_Returns503()
+    public async Task ElevationUpstream503_FallsBackToMetNorway_MarkedRough()
     {
         _stubs.Fail(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { polyline = PrioniaToMytikas() }, Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var r = await res.ReadStrict<RouteAnalysis>();
+        r.Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+        r.Meta.Sources.Select(s => s.Name).ShouldContain("MET Norway");
+        r.Meta.Sources.Select(s => s.Name).ShouldNotContain("Open-Meteo");
+        r.MaxAltM.ShouldBeGreaterThan(2500);
+        r.AscentM.ShouldBeGreaterThan(1000);
+        _stubs.Count(UpstreamStubs.MetNorwayCompactPath).ShouldBe(40); // 274 samples → 40 looked up, the rest interpolated
+
+        // Not cached under the route: the next request asks Open-Meteo again; MET points come from the cache.
+        (await c.PostAsJsonAsync(U("/api/routes/analyze"), new { polyline = PrioniaToMytikas() }, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        _stubs.Count(UpstreamStubs.MetNorwayCompactPath).ShouldBe(40);
+    }
+
+    [Fact]
+    public async Task ElevationAndMetNorway503_Returns503()
+    {
+        _stubs.Fail(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -156,9 +180,23 @@ public sealed class RoutesEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Elevation429_Returns503Problem_ThenQuotaCodeDuringTheCooldown()
+    public async Task Elevation429_FallsBackToMetNorway()
     {
         _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { polyline = PrioniaToMytikas() }, Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await res.ReadStrict<RouteAnalysis>()).Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+    }
+
+    [Fact]
+    public async Task Elevation429_AndMetNorwayDown_Returns503Problem_ThenQuotaCodeDuringTheCooldown()
+    {
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
         var body = new { polyline = PrioniaToMytikas() };
@@ -174,9 +212,23 @@ public sealed class RoutesEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task ElevationUpstreamTimeout_Returns503()
+    public async Task ElevationUpstreamTimeout_FallsBackToMetNorway()
     {
         _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/routes/analyze"), new { polyline = PrioniaToMytikas() }, Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await res.ReadStrict<RouteAnalysis>()).Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+    }
+
+    [Fact]
+    public async Task ElevationTimeout_AndMetNorwayDown_Returns503()
+    {
+        _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -202,8 +254,9 @@ public sealed class RoutesEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task ElevationBudgetExhausted_Returns503QuotaCode()
+    public async Task ElevationBudgetExhausted_AndMetNorwayDown_Returns503QuotaCode()
     {
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(new Dictionary<string, string?> { ["Upstreams:OpenMeteo:DailyBudget"] = "1" }, _stubs);
         using var c = f.CreateClient();
 

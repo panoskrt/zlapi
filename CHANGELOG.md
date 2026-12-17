@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17
+
+### Changed
+
+- Route elevations fall back to MET Norway (yr) when Open-Meteo's elevation API fails (HTTP 429 / daily limit and its cooldown, a spent local budget, 5xx, timeouts, an open circuit), like forecasts already do. Before, route analysis on Plan, suggested routes and briefings for a route whose elevations were not cached answered 503. MET Norway has no elevation API: the fallback reads the ground altitude MET returns with a point forecast, for at most 40 points per route, and interpolates in between. Its terrain model is coarse (often 100–400 m off on steep ground), so the profile is smoother than the terrain: ascent, moving time, steepness and grade are rough and usually understated. Such results carry `elevation.reduced_detail`, list MET Norway as the source, and Plan and the suggested-routes panel mark those figures with "≈" and say why. Only Open-Meteo profiles are cached under the route, so the next request tries Open-Meteo again.
+- Rescue context without `alt` uses MET Norway's altitude for the position when Open-Meteo fails, with `rescue.altitude_rough`. `rescue.altitude_unknown` now only appears when both fail.
+- Known limit: the seasonal outlook (Open-Meteo archive) still has no fallback; MET Norway has no climate archive. It still answers without values (`climatology.unavailable`).
+
 ## 2026-12-14
 
 ### Added

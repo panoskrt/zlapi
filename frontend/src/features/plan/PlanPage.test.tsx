@@ -226,6 +226,23 @@ describe('/plan', () => {
     expect(screen.getByText('T4 · Alpine hike')).toBeInTheDocument();
   });
 
+  it('marks a profile from MET Norway as rough, with the reason first', async () => {
+    server.use(
+      http.post('*/api/routes/analyze', () =>
+        HttpResponse.json({
+          ...routeOk,
+          meta: { ...routeOk.meta, warnings: ['elevation.reduced_detail'] },
+        }),
+      ),
+    );
+    renderRoute(`/plan#r=${encodeURIComponent(routeOk.polyline)}`);
+    const warnings = await screen.findByRole('list', { name: 'Warnings' });
+    expect(warnings).toHaveTextContent(/heights come from MET Norway \(yr\)/);
+    expect(screen.getAllByRole('list', { name: 'Warnings' })).toHaveLength(1);
+    expect(screen.getByText('≈ 1,866')).toBeInTheDocument();
+    expect(screen.getByText(/≈.*T\d/)).toBeInTheDocument();
+  });
+
   it('shows a loading state while a shared route is restored', async () => {
     server.use(http.post('*/api/routes/analyze', () => new Promise<never>(() => undefined)));
     renderRoute(`/plan#r=${encodeURIComponent(routeOk.polyline)}`);

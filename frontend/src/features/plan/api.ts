@@ -6,6 +6,16 @@ export type RouteAnalysis = Schemas['RouteAnalysis'];
 export type LatLon = Schemas['LatLon'];
 export type AnalyzeBody = { polyline: string } | { from: LatLon; to: LatLon };
 
+/** The profile came from MET Norway's coarse terrain model: elevation-based figures are rough. */
+export const ROUGH_ELEVATION = 'elevation.reduced_detail';
+
+export function isRoughElevation(a: RouteAnalysis): boolean {
+  return a.meta.warnings.includes(ROUGH_ELEVATION);
+}
+
+/** Prefix for a figure derived from a rough profile. */
+export const roughMark = (rough: boolean) => (rough ? '≈ ' : '');
+
 export const routeKey = (polyline: string) => ['route', polyline] as const;
 
 function analyze(body: AnalyzeBody, signal?: AbortSignal): Promise<RouteAnalysis> {

@@ -40,6 +40,25 @@ public sealed class MetNorwayClient(HttpClient http)
         return Map(dto, lat, lon, elevationM);
     }
 
+    /// <summary>
+    /// Ground altitude (m) of a point from MET Norway's own terrain model: the third coordinate of a
+    /// <c>compact</c> answer asked without <c>altitude</c>. Coarse in steep terrain (often 100–400 m off);
+    /// only a fallback when Open-Meteo's elevation API fails.
+    /// </summary>
+    public async Task<double> GetAltitudeAsync(double lat, double lon, CancellationToken ct)
+    {
+        if (http.BaseAddress is null)
+        {
+            throw new HttpRequestException("MET Norway is not configured.");
+        }
+
+        var url = string.Create(CultureInfo.InvariantCulture, $"locationforecast/2.0/compact?lat={Math.Round(lat, 4):F4}&lon={Math.Round(lon, 4):F4}");
+        var dto = await http.GetFromJsonAsync<PointDto>(url, ct).ConfigureAwait(false);
+        return dto?.Geometry?.Coordinates is { Count: >= 3 } c
+            ? c[2]
+            : throw new HttpRequestException("MET Norway response has no altitude.");
+    }
+
     internal static Forecast Map(ResponseDto dto, double lat, double lon, double elevationM)
     {
         var series = dto.Properties?.Timeseries ?? throw new HttpRequestException("MET Norway response has no timeseries.");
@@ -87,6 +106,10 @@ public sealed class MetNorwayClient(HttpClient http)
 
         return new Forecast(hours, sun);
     }
+
+    internal sealed record PointDto([property: JsonPropertyName("geometry")] GeometryDto? Geometry);
+
+    internal sealed record GeometryDto([property: JsonPropertyName("coordinates")] IReadOnlyList<double>? Coordinates);
 
     internal sealed record ResponseDto([property: JsonPropertyName("properties")] PropertiesDto? Properties);
 

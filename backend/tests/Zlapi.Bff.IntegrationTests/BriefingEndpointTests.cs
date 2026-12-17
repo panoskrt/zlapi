@@ -201,11 +201,30 @@ public sealed class BriefingEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task OpenMeteoDailyLimit_RouteElevationsNotCached_Returns503QuotaProblem()
+    public async Task OpenMeteoDailyLimit_RouteElevationsNotCached_UsesMetNorwayAltitudes_MarkedRough()
     {
-        // MET Norway has no elevation profile; without the route's elevations there are no times or grade, so the
-        // whole briefing fails (§11.9) instead of inventing them. The first refused call is Open-Meteo's own 429.
+        // Open-Meteo refuses both the forecast and the elevations: the forecast and the profile both come from MET Norway.
+        _stubs.RateLimit(UpstreamStubs.ForecastPath);
         _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        await using var f = new BffFactory(stubs: _stubs);
+        using var c = f.CreateClient();
+
+        using var res = await c.PostAsJsonAsync(U("/api/briefings"), NextMorning(PrioniaToMytikas()), Ct);
+
+        res.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var b = await res.ReadStrict<Briefing>();
+        ShouldUseMetNorway(b);
+        b.Meta.Warnings.ShouldContain("elevation.reduced_detail");
+        b.Route.Meta.Warnings.ShouldBe(["elevation.reduced_detail"]);
+    }
+
+    [Fact]
+    public async Task OpenMeteoDailyLimit_AndMetNorwayAltitudesDown_Returns503QuotaProblem()
+    {
+        // Without the route's elevations there are no times or grade, so the whole briefing fails (§11.9) instead
+        // of inventing them. The first refused call is Open-Meteo's own 429.
+        _stubs.RateLimit(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -237,6 +256,7 @@ public sealed class BriefingEndpointTests : IDisposable
     public async Task RouteFailure_FailsWholeRequest()
     {
         _stubs.Fail(UpstreamStubs.ElevationPath);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 
@@ -250,6 +270,7 @@ public sealed class BriefingEndpointTests : IDisposable
     public async Task RouteTimeout_FailsWholeRequest()
     {
         _stubs.Stall(UpstreamStubs.ElevationPath, UpstreamStubs.LongerThanAnyTimeout);
+        _stubs.Fail(UpstreamStubs.MetNorwayCompactPath);
         await using var f = new BffFactory(stubs: _stubs);
         using var c = f.CreateClient();
 

@@ -40,6 +40,7 @@ public static class ServiceRegistration
         services.AddSingleton<AthensClock>();
         services.AddSingleton<LastGoodForecasts>();
         services.AddTransient<ForecastProvider>();
+        services.AddTransient<ElevationProvider>();
         services.AddTransient<ClimatologyProvider>();
         services.AddTransient<FireService>();
         services.AddTransient<SummitService>();

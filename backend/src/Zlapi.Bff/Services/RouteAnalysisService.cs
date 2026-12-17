@@ -24,7 +24,7 @@ public static class RouteProblemCodes
 
 /// <summary>Route analysis (§11.1–§11.3): validate → prepare → DEM elevations (cached by routeKey) → metrics.</summary>
 public sealed class RouteAnalysisService(
-    OpenMeteoClient openMeteo,
+    ElevationProvider elevationProvider,
     OpenRouteServiceClient ors,
     HybridCache cache,
     ReferenceDataStore data,
@@ -35,19 +35,19 @@ public sealed class RouteAnalysisService(
 {
     public async Task<ServiceResult<RouteAnalysis>> AnalyzeAsync(AnalyzeRouteRequest request, CancellationToken ct)
     {
-        var (result, problem, viaOrs) = await AnalyzeCoreAsync(request, ct).ConfigureAwait(false);
-        return problem is not null ? problem : ToDto(result!, viaOrs);
+        var a = await AnalyzeCoreAsync(request, ct).ConfigureAwait(false);
+        return a.Problem is not null ? a.Problem : ToDto(a.Result!, a.ViaOrs, a.Elevation);
     }
 
-    /// <summary>Domain result for reuse by the briefing.</summary>
-    internal async Task<(RouteResult? Result, ApiProblem? Problem, bool ViaOrs)> AnalyzeCoreAsync(AnalyzeRouteRequest request, CancellationToken ct)
+    /// <summary>Domain result for reuse by the briefing and suggested routes.</summary>
+    internal async Task<RouteOutcome> AnalyzeCoreAsync(AnalyzeRouteRequest request, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(request);
         var hasPolyline = !string.IsNullOrEmpty(request.Polyline);
         var hasWaypoints = request.From is not null || request.To is not null;
         if (hasPolyline == hasWaypoints || (hasWaypoints && (request.From is null || request.To is null)))
         {
-            return (null, ApiProblem.Invalid("Send either 'polyline' or both 'from' and 'to'."), false);
+            return new(null, ApiProblem.Invalid("Send either 'polyline' or both 'from' and 'to'."), false);
         }
 
         IReadOnlyList<GeoPoint>? points = null;
@@ -57,7 +57,7 @@ public sealed class RouteAnalysisService(
             var to = new GeoPoint(request.To!.Lat, request.To.Lon);
             if (!GreeceBounds.Contains(from) || !GreeceBounds.Contains(to))
             {
-                return (null, Problem(RouteError.OutOfArea), false);
+                return new(null, Problem(RouteError.OutOfArea), false);
             }
 
             try
@@ -71,47 +71,43 @@ public sealed class RouteAnalysisService(
             }
             catch (RouteNotFoundException ex)
             {
-                return (null, new ApiProblem(StatusCodes.Status422UnprocessableEntity, RouteProblemCodes.NoRoute, "No route found", ex.Message), true);
+                return new(null, new ApiProblem(StatusCodes.Status422UnprocessableEntity, RouteProblemCodes.NoRoute, "No route found", ex.Message), true);
             }
             catch (Exception ex) when (Upstream.IsFailure(ex, ct))
             {
-                return (null, Upstream.ToProblem(ex, "OpenRouteService"), true);
+                return new(null, Upstream.ToProblem(ex, "OpenRouteService"), true);
             }
         }
         else if (request.Polyline!.Length > domain.Value.MaxUploadBytes)
         {
-            return (null, Problem(RouteError.TooLarge), false);
+            return new(null, Problem(RouteError.TooLarge), false);
         }
 
         var (prepared, error) = points is null ? RoutePreparation.Prepare(request.Polyline!) : RoutePreparation.Prepare(points);
         if (error != RouteError.None)
         {
-            return (null, Problem(error), hasWaypoints);
+            return new(null, Problem(error), hasWaypoints);
         }
 
         var key = RouteAnalyzer.RouteKey(Polyline.Encode(prepared!.Simplified));
-        IReadOnlyList<double> elevations;
+        ElevationResult elevations;
         try
         {
-            elevations = await cache.TrackedAsync(
-                "elevation",
-                "elev:" + key,
-                async token => (await openMeteo.GetElevationsAsync(prepared.Samples, token).ConfigureAwait(false)).ToArray(),
-                new HybridCacheEntryOptions { Expiration = TimeSpan.FromHours(cacheOptions.Value.ElevationHours) },
-                cancellationToken: ct).ConfigureAwait(false);
+            elevations = await elevationProvider.GetAsync("elev:" + key, prepared.Samples, ct).ConfigureAwait(false);
         }
         catch (Exception ex) when (Upstream.IsFailure(ex, ct))
         {
-            return (null, Upstream.ToProblem(ex, "OpenMeteo"), hasWaypoints);
+            return new(null, Upstream.ToProblem(ex, "OpenMeteo"), hasWaypoints);
         }
 
         CalibratedModel? calibrated = features.Value.CalibratedTimeModel ? new CalibratedModel(data.Scoring.TimeModelA, data.Scoring.TimeModelB) : null;
-        return (RouteAnalyzer.Analyze(prepared, elevations, data.Grades, calibrated), null, hasWaypoints);
+        return new(RouteAnalyzer.Analyze(prepared, elevations.Values, data.Grades, calibrated), null, hasWaypoints, elevations.Source);
     }
 
-    internal RouteAnalysis ToDto(RouteResult r, bool viaOrs)
+    internal RouteAnalysis ToDto(RouteResult r, bool viaOrs, ElevationSource elevation = ElevationSource.OpenMeteo)
     {
-        List<Source> sources = [Sources.Osm, Sources.OpenMeteo];
+        var rough = elevation == ElevationSource.MetNorway;
+        List<Source> sources = [Sources.Osm, rough ? Sources.MetNorway : Sources.OpenMeteo];
         if (viaOrs)
         {
             sources.Add(Sources.Ors);
@@ -146,9 +142,12 @@ public sealed class RouteAnalysisService(
                 Severity = e.Level == ExposureLevel.High ? ExposureSeverity.High : ExposureSeverity.Caution,
             }).ToList(),
             Grade = new Grade { Code = Enum.Parse<GradeCode>(r.GradeCode), Reasons = r.GradeReasons },
-            Meta = Sources.Meta(time.GetUtcNow(), sources, provisional: true),
+            Meta = Sources.Meta(time.GetUtcNow(), sources, rough ? [RoughElevationWarning] : [], provisional: true),
         };
     }
+
+    /// <summary>The profile comes from MET Norway's coarse terrain model: ascent, time, steepness and grade are rough.</summary>
+    public const string RoughElevationWarning = "elevation.reduced_detail";
 
     internal static ApiProblem Problem(RouteError e) => e switch
     {
@@ -167,3 +166,6 @@ public sealed class RouteAnalysisService(
         _ => Dtos.Band.Gt40,
     };
 }
+
+/// <summary>A route analysis outcome: the result or a problem, whether ORS routed it, and where elevations came from.</summary>
+internal sealed record RouteOutcome(RouteResult? Result, ApiProblem? Problem, bool ViaOrs, ElevationSource Elevation = ElevationSource.OpenMeteo);

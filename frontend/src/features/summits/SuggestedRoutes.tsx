@@ -8,7 +8,7 @@ import { useTrip } from '../../state/trip';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, LoadingBlock, Sources, Warnings } from '../../ui/domain';
 import { Badge, Button, Card, CardTitle, cx } from '../../ui/primitives';
-import { routeKey } from '../plan/api';
+import { isRoughElevation, roughMark, routeKey } from '../plan/api';
 import { GRADE_TONE } from '../plan/RouteResults';
 import { useSuggestedRoutes, type SuggestedRoute, type SummitRef } from './api';
 
@@ -31,6 +31,7 @@ function RouteOption({
   const trip = useTrip();
   const a = route.analysis;
   const [lo, hi] = a.time.rangeMin as [number, number];
+  const r = roughMark(isRoughElevation(a));
   const start = loc(route.start.names);
 
   const openInPlan = () => {
@@ -69,6 +70,7 @@ function RouteOption({
           </span>
         </span>
         <Badge tone={GRADE_TONE[a.grade.code]} icon={false} size="sm">
+          {r}
           {a.grade.code}
         </Badge>
       </button>
@@ -83,6 +85,7 @@ function RouteOption({
         <div>
           <dt className="text-muted">{t('plan.result.ascent')}</dt>
           <dd className="font-mono font-semibold">
+            {r}
             {formatNumber(a.ascentM, lang)}
             <span className="ml-0.5 text-muted">m</span>
           </dd>
@@ -90,6 +93,7 @@ function RouteOption({
         <div>
           <dt className="text-muted">{t('decide.routes.time')}</dt>
           <dd className="font-mono font-semibold">
+            {r}
             {formatDuration(lo, t)}
             {hi !== lo ? `–${formatDuration(hi, t)}` : ''}
           </dd>

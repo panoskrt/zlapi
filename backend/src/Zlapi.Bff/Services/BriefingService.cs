@@ -51,7 +51,7 @@ public sealed class BriefingService(
             return ApiProblem.NotFound($"Summit '{request.SummitId}' not found.");
         }
 
-        var (route, problem, viaOrs) = await routes.AnalyzeCoreAsync(new AnalyzeRouteRequest { Polyline = request.Polyline }, ct).ConfigureAwait(false);
+        var (route, problem, viaOrs, elevation) = await routes.AnalyzeCoreAsync(new AnalyzeRouteRequest { Polyline = request.Polyline }, ct).ConfigureAwait(false);
         if (problem is not null)
         {
             return problem;
@@ -130,7 +130,12 @@ public sealed class BriefingService(
             warnings.Add("section.degraded.safety");
         }
 
-        var routeDto = routes.ToDto(r, viaOrs);
+        if (elevation == ElevationSource.MetNorway)
+        {
+            warnings.Add(RouteAnalysisService.RoughElevationWarning);
+        }
+
+        var routeDto = routes.ToDto(r, viaOrs, elevation);
         var allSources = routeDto.Meta.Sources
             .Concat(window?.Dto.Meta.Sources ?? []).Concat(fireResult?.Meta.Sources ?? [])
             .Concat(wild?.Species.SelectMany(x => x.Meta.Sources) ?? []).Concat(rescueResult?.Meta.Sources ?? []);

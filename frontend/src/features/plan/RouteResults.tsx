@@ -7,6 +7,7 @@ import { useTrip } from '../../state/trip';
 import { ElevationChart } from '../../ui/ElevationChart';
 import { Icon } from '../../ui/Icon';
 import { Sources, SteepnessBar, Warnings } from '../../ui/domain';
+import { ROUGH_ELEVATION, isRoughElevation, roughMark } from './api';
 import {
   Badge,
   Button,
@@ -54,6 +55,8 @@ export function RouteResults({
   const timeId = useId();
   const n = (v: number, d = 0) => formatNumber(v, lang, d);
   const [lo, hi] = a.time.rangeMin as [number, number];
+  const rough = isRoughElevation(a);
+  const r = roughMark(rough);
 
   return (
     <div className="space-y-4">
@@ -77,14 +80,16 @@ export function RouteResults({
         </Button>
       </div>
 
+      {rough ? <Warnings codes={[ROUGH_ELEVATION]} /> : null}
+
       <div className="grid grid-cols-2 gap-2.5">
         <Stat icon="ruler" label={t('plan.result.distance')} value={n(a.distanceKm, 1)} unit="km" />
-        <Stat icon="up" label={t('plan.result.ascent')} value={n(a.ascentM)} unit="m" />
-        <Stat icon="down" label={t('plan.result.descent')} value={n(a.descentM)} unit="m" />
+        <Stat icon="up" label={t('plan.result.ascent')} value={r + n(a.ascentM)} unit="m" />
+        <Stat icon="down" label={t('plan.result.descent')} value={r + n(a.descentM)} unit="m" />
         <Stat
           icon="peak"
           label={t('plan.result.maxAlt')}
-          value={n(a.maxAltM)}
+          value={r + n(a.maxAltM)}
           unit="m"
           hint={t('plan.result.minAlt', { alt: n(a.minAltM) })}
         />
@@ -93,6 +98,7 @@ export function RouteResults({
       <Card>
         <CardTitle icon="clock">{t('plan.result.timeTitle')}</CardTitle>
         <p className="font-mono text-3xl font-semibold tracking-tight">
+          {r}
           {formatDuration(lo, t)}
           {hi !== lo ? <span className="text-muted"> – </span> : null}
           {hi !== lo ? formatDuration(hi, t) : null}
@@ -125,6 +131,7 @@ export function RouteResults({
           icon="mountain"
           action={
             <Badge tone={GRADE_TONE[a.grade.code]} icon={false}>
+              {r}
               {t(`plan.grade.${a.grade.code}`)}
             </Badge>
           }
@@ -218,7 +225,7 @@ export function RouteResults({
         </div>
       </Card>
 
-      <Warnings codes={a.meta.warnings} />
+      <Warnings codes={a.meta.warnings.filter((w) => w !== ROUGH_ELEVATION)} />
       <Sources meta={a.meta} />
     </div>
   );
