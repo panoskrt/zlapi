@@ -12,6 +12,11 @@ import { resetMapMock } from './maplibreMock';
 
 vi.mock('maplibre-gl', () => import('./maplibreMock'));
 
+// jsdom does not implement scrollIntoView; tests spy on this no-op where scrolling matters.
+Element.prototype.scrollIntoView = function scrollIntoView() {
+  return undefined;
+};
+
 // Role queries on full screens are slow when every test file runs in parallel.
 configure({ asyncUtilTimeout: 4000 });
 

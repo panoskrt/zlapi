@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import routeOk from '@contracts/examples/analyzeRoute.ok.json';
 import { server } from '../../mocks/node';
 import { setScenario } from '../../mocks/scenario';
@@ -157,9 +157,14 @@ describe('/plan', () => {
   it('draws a route from two points picked on the map', async () => {
     const analyze = captureAnalyze();
     const { user } = await start();
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
     await user.click(screen.getByRole('button', { name: /Draw it on the map/ }));
     expect(screen.getByRole('heading', { name: 'Pick start and finish' })).toBeInTheDocument();
     expect(screen.getByText('Tap the start point')).toBeInTheDocument();
+    // On phones the map is above the panel: drawing brings it back into view.
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest' });
+    expect(scroll.mock.contexts.at(-1)).toBe(screen.getByRole('region', { name: 'Route map' }));
+    scroll.mockRestore();
     const find = screen.getByRole('button', { name: 'Find route' });
     expect(find).toBeDisabled();
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20
+
+### Fixed
+
+- On phones, "Draw it on the map" left the map scrolled partly under the sticky header, with its "Tap the start point" hint out of sight, so a tap on the map could land on the header instead. This happened once the Atrapos link made the Plan panel taller. Starting to draw now scrolls the map back into view, just below the header. Wide screens are unchanged.
+
 ## 2026-12-14
 
 ### Added
