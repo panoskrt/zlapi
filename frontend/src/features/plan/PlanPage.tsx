@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocalized } from '../../lib/i18n';
 import type { LonLat } from '../../lib/geo/polyline';
@@ -37,6 +37,7 @@ export function PlanPage() {
   const [picks, setPicks] = useState<LonLat[]>([]);
   const [hoverKm, setHoverKm] = useState<number | null>(null);
   const [parseError, setParseError] = useState<unknown>(null);
+  const mapRef = useRef<HTMLElement>(null);
 
   const labels = useMemo(() => ({ start: t('plan.map.start'), end: t('plan.map.end') }), [t]);
   const view = useRouteView(analysis.data, labels);
@@ -146,6 +147,9 @@ export function PlanPage() {
             onStartDrawing={() => {
               setDrawing(true);
               setPicks([]);
+              // On phones the map sits above this panel: bring it (and its tap hint) back into view,
+              // clear of the sticky header. A no-op on wide screens, where the map is always shown.
+              mapRef.current?.scrollIntoView({ block: 'nearest' });
             }}
             onCancelDrawing={() => {
               setDrawing(false);
@@ -162,7 +166,8 @@ export function PlanPage() {
       </aside>
 
       <section
-        className="relative order-1 h-[46vh] min-h-[300px] lg:order-2 lg:h-auto"
+        ref={mapRef}
+        className="relative order-1 h-[46vh] min-h-[300px] scroll-mt-16 lg:order-2 lg:h-auto"
         aria-label={t('plan.mapRegion')}
       >
         <MapCanvas
